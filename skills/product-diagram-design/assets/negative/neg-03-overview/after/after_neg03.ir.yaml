@@ -1,0 +1,74 @@
+diagram:
+  purpose: 跨境运营 Agent 端到端 7 阶段 Overview
+  audience: 方案评审
+  target_surface: proposal
+  type: flowchart
+  detail_level: overview
+  notation_mode: editorial_product
+nodes:
+- id: st0
+  type: start
+  title: 发起排查 → 解析意图
+  importance: primary
+  path_role: happy_path
+- id: st1
+  type: task
+  title: 取数 · 充分性校验
+  importance: primary
+  path_role: happy_path
+- id: st2
+  type: task
+  title: 指标计算 → 双层归因
+  importance: primary
+  path_role: happy_path
+- id: st3
+  type: task
+  title: 调价风控规则集
+  importance: primary
+  path_role: happy_path
+- id: st4
+  type: task
+  title: 运营确认调价
+  importance: primary
+  path_role: happy_path
+- id: st5
+  type: task
+  title: 改价 → 回读 → 撤回窗口
+  importance: primary
+  path_role: happy_path
+- id: st6
+  type: end
+  title: 效果追踪 · 归档
+  importance: primary
+  path_role: happy_path
+edges:
+- from: st0
+  to: st1
+  type: control
+  label: ''
+  handoff: false
+- from: st1
+  to: st2
+  type: control
+  label: ''
+  handoff: false
+- from: st2
+  to: st3
+  type: control
+  label: ''
+  handoff: false
+- from: st3
+  to: st4
+  type: control
+  label: ''
+  handoff: false
+- from: st4
+  to: st5
+  type: control
+  label: ''
+  handoff: false
+- from: st5
+  to: st6
+  type: control
+  label: ''
+  handoff: false

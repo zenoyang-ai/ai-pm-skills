@@ -1,0 +1,4 @@
+interface:
+  display_name: "反馈归类与问题复现"
+  short_description: "整理群消息与内测反馈，拆分问题并写清复现条件、预期依据和下一步"
+  default_prompt: "请使用 $product-feedback-reproduce，独立完成我提供的这项工作；复用已知资料，只追问影响本次交付的缺口。"

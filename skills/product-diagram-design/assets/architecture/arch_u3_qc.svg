@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1080" viewBox="0 0 1200 1080" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<rect x="0" y="0" width="1200" height="1080" fill="#FAFAFB"/>
+<defs>
+<marker id="a-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker>
+<marker id="a-control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1D4ED8"/></marker>
+</defs>
+<style>
+.n-box{fill:#FFFFFF;stroke:#C7D0DC;stroke-width:1.2}
+.n-title{fill:#1F2937;font-size:14px;font-weight:600}
+.n-desc{fill:#374151;font-size:11.5px}
+.n-rule{fill:#334155;font-size:10.5px}
+.n-box.primary{fill:#EAF2FF;stroke:#1D4ED8}
+.n-box.startend{fill:#EEF2F7;stroke:#64748B}
+.n-box.decision{fill:#FFFBEB;stroke:#D97706}
+.n-box.exception{fill:#FEF2F2;stroke:#DC2626}
+.n-box.rule_group{fill:#FFFFFF;stroke:#64748B;stroke-dasharray:4 3}
+.edge{fill:none;stroke-width:1.6}
+.edge.control{stroke:#1D4ED8}
+.edge.data{stroke:#64748B;stroke-dasharray:5 3}
+.edge.exception{stroke:#DC2626;stroke-dasharray:5 3}
+.edge.timeout{stroke:#D97706;stroke-dasharray:5 3}
+.edge.rollback{stroke:#DC2626;stroke-dasharray:6 3}
+.elabel{fill:#374151;font-size:10.5px}
+.clabel{fill:#FFFFFF;stroke:#C7D0DC}
+.lane-head{fill:#EEF2F7}
+.lane-title{fill:#1F2937;font-size:12.5px;font-weight:600}
+.lane-sub{fill:#334155;font-size:10.5px}
+.lane-panel{stroke:#C7D0DC;stroke-width:1}
+.phase{fill:none;stroke:#C7D0DC}
+.phase-title{fill:#334155;font-size:12px;font-weight:600}
+.phase-goal{fill:#374151;font-size:10.5px}
+.gtitle{fill:#1F2937;font-size:20px;font-weight:700}
+.refnote{fill:#334155;font-size:10.5px;font-weight:600}
+.layer-band{stroke:#C7D0DC;stroke-width:1}
+.layer-title{fill:#1F2937;font-size:12.0px;font-weight:600}
+.container{fill:none;rx:6}
+.cross-cutting{fill:#FFFBEB;stroke:#D97706;stroke-width:1;stroke-dasharray:6 3}
+.cross-title{fill:#B45309;font-size:10.5px;font-weight:600}
+</style>
+<g id="background">
+<rect x="0" y="90" width="1200" height="140" class="layer-band" data-layer="l_in" fill="#EEF2F7" opacity="0.22"/>
+<text x="14" y="110" class="layer-title">产线接入</text>
+<text x="14" y="126" class="lane-sub">摄像头 · 传感器</text>
+<rect x="0" y="360" width="1200" height="140" class="layer-band" data-layer="l_agent" fill="#EEF2F7" opacity="0.22"/>
+<text x="14" y="380" class="layer-title">质检Agent</text>
+<text x="14" y="396" class="lane-sub">视觉检测 · 缺陷分类</text>
+<rect x="0" y="630" width="1200" height="140" class="layer-band" data-layer="l_rule" fill="#EEF2F7" opacity="0.22"/>
+<text x="14" y="650" class="layer-title">判定与反馈</text>
+<text x="14" y="666" class="lane-sub">规则判定 · 品种模型</text>
+<rect x="0" y="900" width="1200" height="140" class="layer-band" data-layer="l_out" fill="#EEF2F7" opacity="0.22"/>
+<text x="14" y="920" class="layer-title">执行与数据</text>
+<text x="14" y="936" class="lane-sub">剔除 · 良率统计</text>
+<text x="24" y="38" class="gtitle">制造业自动化质检</text>
+<text x="24" y="62" class="lane-sub" data-arch-sub="1" font-size="12">视觉检测、规则判定与执行/数据回流的质检链路</text>
+</g>
+<g id="edges">
+<path class="edge data" data-kind="data" data-relation-id="r_n_cam__n_detect" data-from="n_cam" data-to="n_detect" marker-end="url(#a-data)" d="M 240 188 L 240 228 L 346 228 L 346 354 L 240 354 L 240 372 L 240 402"/>
+<g data-relation-id="r_n_cam__n_detect"><rect data-role="edge-label" data-relation-id="r_n_cam__n_detect" x="318.0" y="294.0" width="56.0" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="346" y="305" class="elabel" text-anchor="middle" font-size="11.5">图像</text></g>
+<path class="edge data" data-kind="data" data-relation-id="r_n_sensor__n_judge" data-from="n_sensor" data-to="n_judge" marker-end="url(#a-data)" d="M 800 188 L 800 228 L 906 228 L 906 624 L 240 624 L 240 642 L 240 672"/>
+<g data-relation-id="r_n_sensor__n_judge"><rect data-role="edge-label" data-relation-id="r_n_sensor__n_judge" x="545.0" y="601" width="56.0" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="573" y="612" class="elabel" text-anchor="middle" font-size="11.5">参数</text></g>
+<path class="edge data" data-kind="data" data-relation-id="r_n_detect__n_class" data-from="n_detect" data-to="n_class" marker-end="url(#a-data)" d="M 330 430 L 430 430"/>
+<g data-relation-id="r_n_detect__n_class"><rect data-role="edge-label" data-relation-id="r_n_detect__n_class" x="352.0" y="407.0" width="56.0" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="380" y="418" class="elabel" text-anchor="middle" font-size="11.5">检出</text></g>
+<path class="edge data" data-kind="data" data-relation-id="r_n_class__n_judge" data-from="n_class" data-to="n_judge" marker-end="url(#a-data)" d="M 520 458 L 520 498 L 626 498 L 626 608 L 120 608 L 120 700 L 150 700"/>
+<g data-relation-id="r_n_class__n_judge"><rect data-role="edge-label" data-relation-id="r_n_class__n_judge" x="345.0" y="585" width="56.0" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="373" y="596" class="elabel" text-anchor="middle" font-size="11.5">类别</text></g>
+<path class="edge data" data-kind="data" data-relation-id="r_n_models__n_judge" data-from="n_models" data-to="n_judge" marker-end="url(#a-data)" d="M 710 700 L 330 700"/>
+<g data-relation-id="r_n_models__n_judge"><rect data-role="edge-label" data-relation-id="r_n_models__n_judge" x="492.0" y="677.0" width="56.0" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="520" y="688" class="elabel" text-anchor="middle" font-size="11.5">标准</text></g>
+<path class="edge control" data-kind="control" data-relation-id="r_n_judge__n_reject" data-from="n_judge" data-to="n_reject" marker-end="url(#a-control)" d="M 240 728 L 240 768 L 346 768 L 346 894 L 240 894 L 240 912 L 240 942"/>
+<g data-relation-id="r_n_judge__n_reject"><rect data-role="edge-label" data-relation-id="r_n_judge__n_reject" x="318.0" y="834.0" width="56.0" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="346" y="845" class="elabel" text-anchor="middle" font-size="11.5">剔除</text></g>
+<path class="edge data" data-kind="data" data-relation-id="r_n_judge__n_stat" data-from="n_judge" data-to="n_stat" marker-end="url(#a-data)" d="M 330 700 L 368 700 L 368 894 L 520 894 L 520 912 L 520 942"/>
+<g data-relation-id="r_n_judge__n_stat"><rect data-role="edge-label" data-relation-id="r_n_judge__n_stat" x="340.0" y="800.0" width="56.0" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="368" y="811" class="elabel" text-anchor="middle" font-size="11.5">记录</text></g>
+<path class="edge data" data-kind="data" data-relation-id="r_n_judge__n_feedback" data-from="n_judge" data-to="n_feedback" marker-end="url(#a-data)" d="M 150 700 L 104 700 L 104 878 L 800 878 L 800 912 L 800 942"/>
+<g data-relation-id="r_n_judge__n_feedback"><rect data-role="edge-label" data-relation-id="r_n_judge__n_feedback" x="424.0" y="855" width="56.0" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="452" y="866" class="elabel" text-anchor="middle" font-size="11.5">回流</text></g>
+</g>
+<g id="nodes">
+<g class="node" data-id="n_cam" data-type="ui" data-layer="l_in">
+<rect x="150.0" y="132.0" width="180" height="56" rx="8" class="n-box "/>
+<text x="240" y="153.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">工业相机</text>
+<text x="240" y="168.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">采图</text>
+</g>
+<g class="node" data-id="n_sensor" data-type="ui" data-layer="l_in">
+<rect x="710.0" y="132.0" width="180" height="56" rx="8" class="n-box "/>
+<text x="800" y="153.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">传感器</text>
+<text x="800" y="168.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">工艺参数</text>
+</g>
+<g class="node" data-id="n_detect" data-type="agent" data-layer="l_agent">
+<rect x="150.0" y="402.0" width="180" height="56" rx="8" class="n-box "/>
+<text x="240" y="423.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">视觉检测</text>
+<text x="240" y="438.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">缺陷识别</text>
+</g>
+<g class="node" data-id="n_class" data-type="agent" data-layer="l_agent">
+<rect x="430.0" y="402.0" width="180" height="56" rx="8" class="n-box primary"/>
+<text x="520" y="423.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">缺陷分类</text>
+<text x="520" y="438.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">缺陷分级</text>
+</g>
+<g class="node" data-id="n_judge" data-type="rule" data-layer="l_rule">
+<rect x="150.0" y="672.0" width="180" height="56" rx="8" class="n-box primary"/>
+<text x="240" y="693.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">规则判定</text>
+<text x="240" y="708.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">阈值与放行</text>
+</g>
+<g class="node" data-id="n_models" data-type="rule" data-layer="l_rule">
+<rect x="710.0" y="672.0" width="180" height="56" rx="8" class="n-box "/>
+<text x="800" y="693.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">品种模型</text>
+<text x="800" y="708.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">分品类模型</text>
+</g>
+<g class="node" data-id="n_reject" data-type="service" data-layer="l_out">
+<rect x="150.0" y="942.0" width="180" height="56" rx="8" class="n-box "/>
+<text x="240" y="963.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">自动剔除</text>
+<text x="240" y="978.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">物理分拣</text>
+</g>
+<g class="node" data-id="n_stat" data-type="data" data-layer="l_out">
+<rect x="430.0" y="942.0" width="180" height="56" rx="8" class="n-box rule_group"/>
+<text x="520" y="963.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">良率统计</text>
+<text x="520" y="978.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">指标报表</text>
+</g>
+<g class="node" data-id="n_feedback" data-type="service" data-layer="l_out">
+<rect x="710.0" y="942.0" width="180" height="56" rx="8" class="n-box "/>
+<text x="800" y="963.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">特征回流</text>
+<text x="800" y="978.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">样本回流再训</text>
+</g>
+</g>
+</svg>

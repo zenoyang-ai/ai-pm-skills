@@ -1,0 +1,211 @@
+# references/diagram-contract.yaml — 机器可加载单一真源 (Machine SSOT)
+
+# 这是**所有生成器与校验器共享的几何 / 排版 / 视觉门唯一真源**。
+# 以下脚本运行时必须读取本文件的数值，不得各自硬编码一份：
+#   scripts/svgkit.py        （画布 / 锚点 / 文本预算 / 排版档位）
+#   scripts/qa_geometry.py   （画布边界 / 锚点容差 / 重叠容差 / 文本预算）
+#   scripts/qa_layout.py     （走廊 / handoff / backward-edge 阈值）
+#   scripts/qa_relations.py  （IR edge ↔ SVG path/label 关系追踪）
+#   scripts/render_svg.py    （surface-aware visual gate：缩放后正文最小 pt）
+#
+# 人类可读说明见 references/layout-system.md 与 references/svg-contract.md；
+# 两者都指向本文件，禁止在 md 里复制魔法数字。
+
+canvas:
+  width: 1400            # 固定逻辑像素宽
+  x_min: 50              # 左安全边
+  x_max: 1350            # 右安全边 = width - 50
+  y_min: 16              # 顶部安全边（节点 / 连线顶部不得高于此）
+  safe_bottom: 28        # 底部安全边：node.bottom / edge 任意点 ≤ height - safe_bottom
+
+geometry:
+  anchor_tolerance: 3    # 连线端点吸附到锚点的容差 (px)
+  overlap_tolerance: 4   # 两节点包围盒允许的最小间距 (px)
+  orthogonal_tol: 1.5    # 判定“斜线”的 dx/dy 阈值
+  # ---- Route Quality（RC3 新增：连线路由门槛）----
+  stub_min: 24           # 多折线首/尾水平或垂直短棒最小长度，防 micro-jog（一出去就转弯）
+  near_overlap_gap: 16   # 两条平行边最近间距 (px)，低于此且重叠较长 → edge_near_overlap
+  near_overlap_len: 60   # 平行边判定“长距离重叠”的最小重叠长度 (px)
+  ingress_tol: 1.5       # target_ingress：除最后锚点外，边进入目标 bbox 的判定容差 (px)
+  label_edge_max_distance: 32  # 边标签包围盒到其关联线段的最大间距 (px)
+  t_junction_gap: 3      # 声明的 T 接头与任一必经边的最大允许断距 (px)
+
+lane:
+  # ---- Swimlane Visual Container v2（RC3 新增）----
+  header_height: 42      # Owner Header 高度
+  header_gap: 20         # Header 底边到该泳道第一个节点的最小间距
+  inner_padding: 24      # 节点距泳道框架四边（左/右/底）最小内边距
+  gutter: 20             # 相邻泳道之间的最小间距
+  border_width: 1        # 泳道完整外框线宽
+
+typography:
+  scale:                 # 排版层级（逻辑字号）
+    title: 20
+    body: 14             # 节点主标题 T1
+    desc: 11.5           # 节点描述 / lane 标题 T2
+    edge_label: 10.5     # 边标签 / 辅助 T3
+    note: 10             # 注释 T4（尽量少用）
+  text_margin: 24        # 卡片内左+右文本预算留白
+  title_max_full: 12     # 标题最大全宽单位
+  weights:               # 文本宽度预算的字符权重
+    full: 1.0            # CJK 汉字
+    ascii: 0.55          # 半角字母数字
+    symbol: 1.2          # 箭头 / 圆点 / ✓✕ 等符号
+
+visual_gate:
+  # 各文字角色缩放到目标显示宽度后的“目标渲染尺寸”阈值（px）。
+  # 这是像素可读性检查，不是印刷 pt。渲染框图时按角色分别检查：任一角色存在且
+  # rendered size < 阈值 → Hard-Fail（即便正文/标题达标，小字仍不可读也不行）。
+  min_rendered_px:
+    title: 16            # 大标题 .gtitle（设计 20px）
+    node_title: 11       # 节点主标题 .n-title / .n-rule（设计 body=14px / edge_label=10.5px）
+    node_desc: 9.5       # 节点描述 / 泳道标题 .n-desc / .lane-title（设计 desc=11.5px）
+    edge_label: 9        # 边标签 / 附注 .elabel / .refnote / .phase-goal（设计 edge_label=10.5px）
+    lane_sub: 9          # 泳道副标题 .lane-sub / 阶段标题 .phase-title（设计 edge_label=10.5px）
+  min_scale_warn: 0.85   # 缩放比低于此且仍达标时给 WARN（提醒复核密度/重叠）
+  surfaces:              # 常用目标显示宽度（流程图/泳道图的宽度真源）
+    prd: 1100
+    deck: 1100
+    readme: 900
+    proposal: 1200
+  surface_boxes:         # 仅声明需要二维展示位约束的流程图/泳道图档位
+    # deck 按 1100px 内容宽度放入 16:9 画布时，内容高度不得超过 660px。
+    # 超出时应重排或拆图，不能靠继续缩小字体“塞进去”。
+    deck:
+      max_height: 660
+
+composition:
+  # Composition Gate：内容相对画布是否“偏置/浪费留白”。全部为软 WARN（不阻断交付），
+  # 但内容中心偏移过大或利用率极低时提示：优先重新居中 / 让 Canvas 服务信息。
+  center_offset_ratio: 0.08   # 内容水平中心与画布中心偏差 > 8% canvas width → WARN
+  utilization_min: 0.40       # 内容宽度利用率 < 40%（图太瘦）→ WARN
+  utilization_max: 0.92       # > 92%（贴边几乎无留白）→ WARN
+
+layout:
+  snake_jitter: 30       # 主路径蛇形判定忽略的横向抖动 (px)
+  corridor_pad: 12       # “中心走廊”判断的横向外扩 (px)
+  handoff_max_span: 480  # 单次跨 Owner handoff 的可接受横向跨度 (px)
+  backward_overlap_tol: 12  # 反向边与中心脊柱重合判定的容差 (px)
+
+swimlane:
+  # 泳道专项布局契约。数值只在这里维护；通用原则见
+  # references/swimlane-routing.md，不把任何一个项目的坐标写进 Skill。
+  max_lanes: 7
+  decision_gap_min: 36             # 菱形出口到下一节点的绝对最小呼吸距离
+  decision_gap_preferred:
+    min: 44
+    max: 52
+  edge_label:
+    min_width: 56
+    horizontal_padding: 16
+    height: 16
+    baseline_offset: 11
+    segment_ratio_min: 0.40        # 标签应落在所属线段的中部区间
+    segment_ratio_max: 0.60
+    min_line_clearance: 7          # 标签盒与线段的默认视觉偏移
+  route:
+    visible_geometry_junction: false
+    bend_warning_threshold: 4
+    feedback_corridor_gap: 24
+
+architecture:
+  # ---- Architecture v1.1（qa_arch.py / build_arch.py 共享；与 Flow/Swimlane 隔离）----
+  design_width: 1200     # 架构图独立设计画布宽（≠ canvas.width 1400）。定为 1200 →
+                         # proposal(1200) scale=1.0、prd/deck(1100) scale≈0.917，正文/边标签
+                         # 均稳过 visual gate，避免"Proposal 能过、PPT/PRD 必挂"。README(900)
+                         # scale=0.75 属 Nice-to-have，RC2 不强求。
+  layer_gap_min: 8       # 相邻层带最小间距 (px)
+  band_pad: 12           # 组件距其所属层带上下边的最小内边距 (px)
+  max_per_layer: 6       # 单层组件上限（超限应下沉 / 拆“支撑层详图”）
+  max_total: 24          # 总组件上限
+  max_relation_total: 30 # 关系数量上限，system_ai 档（防“满屏箭头”）
+  max_relation_total_product: 8  # product_capability 档关系预算：产品架构图表达 Hierarchy/
+                         # Group/Container，箭头稀疏，不得画成满屏依赖图（P0-B）
+  max_fanout: 6          # 单个组件出/入度之和上限（防“所有模块全连接”）
+  max_layer_jump: 2      # 关系两端层索引差 > 此值 → cross-layer FAIL；但关系显式声明
+                         # cross_layer: true / justification 时豁免（真实系统允许 UI→外部依赖）
+  anchor_stub: 30        # 法向进出：源/目标沿锚点法向的进出短棒长度（≥ stub_min 24，防 tangent）
+  crosscut_band:         # 底部横向 cross-cutting 治理条（P0-A）
+    height: 56           # 每条治理条高度
+    gap: 16              # 相邻治理条/到底边的间距
+    x_pad: 40            # 治理条左右留白
+  surfaces:              # RC2.1 P0-4 Surface Box Gate（替代"只规定宽度"的标量）
+    # 目标盒 = (目标显示宽, max 目标高)。缩放后高度(scaled_h) 超 max_height → 硬 FAIL，
+    # 必须横向重排/减层间距/拆 Overview·Detail，**禁止缩小字体硬过**。
+    # 仅 Architecture 自身使用（qa_arch.check_surface_box / build_arch 交付校验）；
+    # v1.0 Flowchart/Swimlane 仍走上面 visual_gate.surfaces 标量，不在此盒内。
+    deck:                # 16:9 PPT 直立档：1100 宽 → 高 ≤660（约 8:5，含标题/字幕余量）
+      width: 1100
+      max_height: 660
+    prd:                 # PRD 是长文档，允许很高
+      width: 1100
+      max_height: 1800
+    proposal:            # 方案文档，允许很高
+      width: 1200
+      max_height: 1800
+    readme:              # 压缩档（nice-to-have）
+      width: 900
+      max_height: 1200
+
+  # ================= RC3 Product Grammar Reset（Q K–O 锁死顺序）=================
+  # 根因：5545f1e 修好了「IR↔SVG 真值闭环」，但 Product ARchitecture 仍被 system 依赖图
+  # 的 renderer（rel()/正交边）主导，产出「节点+连线」而非图1/图2那类「分层能力矩阵」。
+  # RC3 把图型语法正式路由，product 与 system 各自拥有独立 renderer / QA / marker runner。
+  presentation_grammar:          # RC3 P0-1：三种最终图型语法（不再靠 style 猜）
+    capability_matrix:           # 分层能力总览（图1/图2）：大层容器 × 能力矩阵；默认 0 依赖线
+      description: "Layered Capability Matrix / 产品能力分层总览"
+    dependency_graph:            # 分层系统依赖图（Technical/System）：节点+正交依赖线
+      description: "Layered Dependency Graph"
+    system_boundary:             # 边界 + 接口图
+      description: "Boundary + Interface Graph"
+  default_mode_grammar:          # architecture_mode → 默认图型
+    product_capability: capability_matrix
+    system_ai: dependency_graph
+
+  product_capability:            # RC3 P0-2/P0-3/P0-5：capability_matrix 几何预算（支持图1语法）
+    design_width: 1200           # 同设计宽，proposal(1200)=scale1.0 / prd(1100)=0.917 均可读
+    layer_count: 4               # 参考图固定四层业务视图；允许 3–5
+    group_per_layer: 3           # 每层 2–4 个能力域纵列（A/B/C）
+    capability_per_group: 3      # 每组 2–4 张能力卡
+    dependency_edge_count_must_be: 0   # 产品总览**禁止业务依赖线**（出现 Agent→RAG→DB 即 wrong grammar）
+    layer_progression_arrows: -1       # -1 = 自适应为 layer_count-1；>=0 固定数量
+    cross_cutting_placement: right_rail  # 横切治理必须右侧纵向 Rail（图1/图2 同源）
+    cross_cutting_min_items: 1
+    column_width_variance_max: 2       # 同层各能力域列宽差 ≤2px
+    inter_layer_gap_min: 16
+    inter_layer_gap_max: 28
+    layer_header_h: 40
+    layer_body_pad: 20
+    group_pad_lr: 16
+    card_h: 44
+    card_gap: 12
+    main_content_utilization_min: 0.78 # 主内容宽度利用率 ≥78%（防内容在左上角一小坨）
+    rail:
+      width: 150
+      header_h: 40
+      item_w: 124
+      item_h: 44
+      item_gap: 14
+    palette:                   # 层分类主色（Header 实色 / Body 同色淡底 / 卡片边框 @15%）
+      - header: '#2563EB'      # L1 蓝
+        body:   '#EFF6FF'
+      - header: '#10B981'      # L2 绿
+        body:   '#ECFDF5'
+      - header: '#8B5CF6'      # L3 紫
+        body:   '#F5F3FF'
+      - header: '#64748B'      # L4 石板灰
+        body:   '#F1F5F9'
+    rail_palette:
+      governance:              # 图1：安全与治理（橙）
+        header: '#EA580C'
+        body:   '#FFF7ED'
+        emphasis: '#C2410C'
+      product_rule:            # 图2：6大转人工治理（红）
+        header: '#DC2626'
+        body:   '#FEF2F2'
+
+  product_surfaces:            # Product Overview 是长文档产物；deck 档(16:9) 不允许
+    prd:      {width: 1100, max_height: 1800}
+    proposal: {width: 1200, max_height: 1800}
+    readme:   {width: 900,  max_height: 1400}
+    deck:     null             # 产品总览不支持 deck 缩；qa_product.surface_gate 强制非 deck

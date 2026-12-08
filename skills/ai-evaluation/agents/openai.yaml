@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 评测"
+  short_description: "设计并审查 AI 系统评测、回归、Badcase 与发布门禁"
+  default_prompt: "使用 ai-evaluation 设计或审查一份可复算的 AI 评测。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "PM Prototype Studio"
+  short_description: "从需求与参考图生成可交互原型并完成 Figma/墨刀交付"
+  default_prompt: "Use $pm-prototype-studio to turn this product brief or reference image into a validated HTML prototype and an honest Figma/MoDao handoff."

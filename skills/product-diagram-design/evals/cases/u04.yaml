@@ -1,0 +1,22 @@
+id: u04
+title: Agent Tool Calling
+diagram_type: swimlane
+surface: 工程 / Agent 平台
+scenario: Agent 解析用户意图拟定工具序列，按需调用外部工具（API），聚合结果回复；调用失败经重试仍失败转人工接管。
+lanes:
+  - {owner: Agent, 职责: 意图解析 · 汇总回复}
+  - {owner: 工具执行层, 职责: 并行调用 · 失败重试}
+  - {owner: 外部系统, 职责: 工具实现宿主}
+happy_path: Agent(解析意图·拟定工具序列) → Agent(需调用工具? 是) → 工具执行层(并行调用工具/API) → Agent(生成并回复用户) → Agent(回复完成)
+branches:
+  - {trigger: 需调用工具?(否), path: Agent(生成并回复用户), type: happy}
+  - {trigger: 并行调用 失败, path: 外部系统(重试后仍失败) → 转人工接管, type: exception}
+key_disciplines:
+  - 跨泳道 handoff 标签写明交谁/交什么
+  - 工具返回走底部走廊，不横切主路径
+  - 外部调用带失败出口；决策出边闭合
+expect: 自动 QA（几何 / 语义 / 布局 / 目标尺寸可读性）全 PASS，无 Hard Fail，总分 ≥88
+artifacts:
+  svg: assets/unseen/u04_tools/u04_tools.svg
+  png: assets/unseen/u04_tools/u04_tools.png
+  ir:  assets/unseen/u04_tools/u04.ir.yaml

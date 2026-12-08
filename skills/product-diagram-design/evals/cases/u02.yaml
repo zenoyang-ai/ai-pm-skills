@@ -1,0 +1,19 @@
+id: u02
+title: RAG 文档入库流水线
+diagram_type: flowchart
+surface: 工程 / 数据团队
+scenario: 接收待入库文档，格式与权限校验后解析清洗、分块切分，再向量化写入向量库。
+happy_path: 接收待入库文档 → 格式与权限校验?(是) → 解析与清洗 → 分块切分 → 块质量达标?(是) → 调用向量化服务 → 写入向量库 → 入库完成
+branches:
+  - {trigger: 格式与权限校验?(否), path: 格式不支持·拒收 → 拒收归档, type: exception}
+  - {trigger: 块质量达标?(否), path: 返回 → 分块切分, type: loop}
+  - {trigger: 调用向量化服务 失败, path: 服务失败·重试已尽 → 失败归档, type: exception}
+key_disciplines:
+  - 处理循环边（否→重新切分）用回切语义，且保持主脊柱竖直不蛇形
+  - 外部服务调用（向量化）必须有失败出口
+  - 异常/失败节点走外围走廊
+expect: 自动 QA（几何 / 语义 / 布局 / 目标尺寸可读性）全 PASS，无 Hard Fail，总分 ≥88
+artifacts:
+  svg: assets/unseen/u02_ingest/u02_ingest.svg
+  png: assets/unseen/u02_ingest/u02_ingest.png
+  ir:  assets/unseen/u02_ingest/u02.ir.yaml

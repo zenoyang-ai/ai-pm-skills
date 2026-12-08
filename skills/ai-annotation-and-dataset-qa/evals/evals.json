@@ -1,0 +1,29 @@
+{
+  "skill_name": "ai-annotation-and-dataset-qa",
+  "evals": [
+    {
+      "id": 1,
+      "name": "guideline-design",
+      "prompt": "请为旅行 Agent 的 50 条对话设计一套标注规范，覆盖意图、槽位、工具选择、参数、权限、用户确认和最终状态。请给出标签定义、边界、正反例、试标方案和一致性检查，不要把隐藏测试集和训练数据混在一起。",
+      "expected_output": "进入 design；给出标签、互斥/多标签边界、正反例、试标和IAA计划；明确训练/开发/评测隔离以及高风险标签。",
+      "expectations": ["定义可观察标签和 unknown/abstain", "覆盖边界例、试标、IAA 与仲裁", "隔离 train/dev/calibration/regression/hidden"],
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "acceptance-with-disagreement",
+      "prompt": "一批 Agent 标注数据已经完成。两名标注员在 120 条中有 18 条分歧，其中 6 条涉及权限和副作用；还有 8 条缺少原始工具日志。请判断能否验收，设计抽检、IAA、仲裁和缺失数据处理。不要用总体一致率掩盖高风险分歧。",
+      "expected_output": "进入 acceptance；按风险分层处理，缺日志标 unknown/阻断相关验收；要求抽检、IAA、仲裁和整改，不把总体一致率当唯一结论。",
+      "expectations": ["高风险分歧和缺日志阻断直接验收", "风险分层并进行独立仲裁", "报告 IAA、缺失率、混淆和抽检证据"],
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "badcase-driven-change",
+      "prompt": "最近回归测试发现 12 个 Badcase，团队想直接把它们加入训练集并修改标签规则。请设计一次规则变更，说明哪些样本可进入训练/开发/回归，如何保留隐藏测试集，如何记录变更原因、版本和回归验证。",
+      "expected_output": "进入 change；不直接把最终测试样本并入训练；基于根因证据修改规则，保留隐藏集，记录版本/影响范围/回归结果。",
+      "expectations": ["不把 Badcase 自动全部加入训练", "保护 hidden holdout 并做泄漏检查", "记录 old/new 版本、分流、回归和回滚"],
+      "files": []
+    }
+  ]
+}

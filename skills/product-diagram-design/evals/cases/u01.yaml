@@ -1,0 +1,18 @@
+id: u01
+title: 内容审核流水线
+diagram_type: flowchart
+surface: 审核策略 / 产品评审
+scenario: 用户提交内容发布请求，系统调用审核 API（规则+模型并联）初筛。
+happy_path: 内容发布请求 → 调用审核API初筛 → 命中风险?(否) → 发布上架 → 已发布
+branches:
+  - {trigger: 命中风险?(是), path: 转人工复核 → 拦截/下架, type: exception}
+  - {trigger: 接口超时, path: 接口超时·降级 → 转人工兜底, type: exception}
+key_disciplines:
+  - 异常分支走外围走廊（左侧），不打断主脊柱
+  - 外部调用（审核 API）必须有失败/超时出口
+  - 单起点单终点收敛，决策出边闭合
+expect: 自动 QA（几何 / 语义 / 布局 / 目标尺寸可读性）全 PASS，无 Hard Fail，总分 ≥88
+artifacts:
+  svg: assets/unseen/u01_moderation/u01_moderation.svg
+  png: assets/unseen/u01_moderation/u01_moderation.png
+  ir:  assets/unseen/u01_moderation/u01.ir.yaml

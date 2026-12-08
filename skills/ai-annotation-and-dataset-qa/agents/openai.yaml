@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 数据标注与数据集 QA"
+  short_description: "制定 AI 标注规则并审查数据质量、分歧与数据集切分"
+  default_prompt: "使用 ai-annotation-and-dataset-qa 审查一批 AI 数据的标注规则、分歧和切分。"

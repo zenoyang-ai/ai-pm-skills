@@ -1,0 +1,163 @@
+diagram:
+  type: architecture
+  presentation_grammar: capability_matrix
+  architecture_mode: product_capability
+  style: layered
+  title: 跨境电商智能客服 · 产品架构总览
+  subtitle: 四层业务总览架构 × 横切 6 大转人工治理 · 与系统工程实现架构互为承接与映射
+  target_surface: proposal
+  category: golden
+layers:
+- id: L1
+  title: L1 · 用户触达与全渠道接入层
+  groups:
+  - id: L1-A
+    title: 独立站与渠道端
+    tag:
+      text: 渠道
+      color: '#2563EB'
+    capabilities:
+    - title: 独立站 Web / H5 咨询悬浮窗
+    - title: 移动 App 嵌入式客服 SDK
+    - title: 多平台买家消息中心接入
+  - id: L1-B
+    title: 智能交互界面
+    tag:
+      text: AI
+      color: '#8B5CF6'
+    capabilities:
+    - title: 自然语言多轮对话卡片
+    - title: 结构化订单/物流轨迹渲染
+    - title: 政策引用来源与依据展开
+  - id: L1-C
+    title: 人机协同与坐席端
+    tag:
+      text: 人工
+      color: '#EA580C'
+    capabilities:
+    - title: 一键转接人工客服入口
+    - title: 工单摘要与历史会话流转
+    - title: 坐席辅助建议与快捷回复
+- id: L2
+  title: L2 · 智能网关与意图调度层
+  groups:
+  - id: L2-A
+    title: Query 理解与槽位
+    tag:
+      text: AI
+      color: '#8B5CF6'
+    capabilities:
+    - title: 实体抽取（订单号/商品/时间）
+    - title: 多轮指代消解与上下文维护
+    - title: 关键槽位缺失单轮反问补全
+  - id: L2-B
+    title: 意图分类与链路路由
+    tag:
+      text: 路由
+      color: '#64748B'
+    capabilities:
+    - title: 36 个核心业务意图分类器
+    - title: 动静链路分流判定（RAG/SQL）
+    - title: 混合多意图并行并发调度
+  - id: L2-C
+    title: 安全前置与情绪分析
+    tag:
+      text: 安全
+      color: '#EA580C'
+    capabilities:
+    - title: 敏感词过滤与超权数据阻断
+    - title: 买家负向情绪识别（>0.85）
+    - title: 6 大转人工前置策略判定
+- id: L3
+  title: L3 · 双核心业务与编排执行层
+  groups:
+  - id: L3-A
+    title: RAG 知识检索链路
+    tag:
+      text: AI
+      color: '#8B5CF6'
+    capabilities:
+    - title: Milvus 密集向量检索（Top-20）
+    - title: BM25 稀疏关键词精确倒排
+    - title: BGE Rerank 重排与 Chunk 过滤
+  - id: L3-B
+    title: 双链整合与风控校验
+    tag:
+      text: 风控
+      color: '#EA580C'
+    capabilities:
+    - title: 事实一致性检查与幻觉过滤
+    - title: 模板化结构响应与证据绑定
+    - title: 置信度评分（阈值 0.75 门禁）
+  - id: L3-C
+    title: SQL 业务查询链路
+    tag:
+      text: 数据
+      color: '#64748B'
+    capabilities:
+    - title: 受限 Text-to-SQL 模板化生成
+    - title: OMS / TMS 只读 API 适配
+    - title: 租户权限与买家身份校验
+- id: L4
+  title: L4 · 数据底座与基础设施层
+  groups:
+  - id: L4-A
+    title: 知识与内容底座
+    tag:
+      text: 知识
+      color: '#64748B'
+    capabilities:
+    - title: 商品规格·尺码对照·保养知识库
+    - title: 促销活动规则·跨境税费政策
+    - title: 售后退换货与客服 SOP 手册
+  - id: L4-B
+    title: 结构化业务数据源
+    tag:
+      text: 数据
+      color: '#64748B'
+    capabilities:
+    - title: OMS 订单状态与历史交易库
+    - title: TMS 跨境物流与海关轨迹数据库
+    - title: ERP 售后工单与退款流水中台
+  - id: L4-C
+    title: 评测与可观测性
+    tag:
+      text: 质量
+      color: '#64748B'
+    capabilities:
+    - title: OpenTelemetry 会话级 Trace 打点
+    - title: 60 Case 结构化沙盘基准评测集
+    - title: 7 层 Badcase 归因与排障池
+cross_cutting:
+  placement: right_rail
+  kind: product_rule
+  title: 横切 · 6大转人工治理
+  items:
+  - title: ① 主动转人工
+    sub: 用户显式要求找人类，0 阻拦立即转接
+    anchor_layer: L1
+  - title: ② 追问衰减
+    sub: 连续 2 轮反问槽位仍不完整，防死锁转接
+    anchor_layer: L2
+  - title: ③ 置信度不足
+    sub: RAG 相似度 <0.75 或意图分值相当，禁止猜测
+    span_layers:
+    - L3
+  - title: ④ 高危写操作硬锁
+    sub: 退款改址赔偿零写权限，100% 结构化工单
+    span_layers:
+    - L2
+    - L3
+  - title: ⑤ 接口熔断降级
+    sub: ERP/TMS 超时或模型 500，优雅话术转人工
+    anchor_layer: L4
+  - title: ⑥ 差评反思排障
+    sub: 点踩辱骂自动触发危机干预，主管级质检归因
+    span_layers:
+    - L3
+    - L4
+    emph: true
+mechanism: null
+dependency_edges: []
+_build:
+  canonical: fig2

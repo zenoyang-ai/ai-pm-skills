@@ -1,0 +1,37 @@
+diagram:
+  purpose: 阶段6 执行·回读·回滚：幂等写 · 回读确认 · 乐观锁回滚闭环
+  audience: 产品评审
+  target_surface: proposal
+  type: swimlane
+  detail_level: detail
+  notation_mode: editorial_product
+lanes:
+  - {id: agent, owner: Agent 编排引擎}
+  - {id: detr, owner: 确定性计算层}
+  - {id: data, owner: 数据与业务系统}
+nodes:
+  - {id: a0, lane: agent, type: start, title: 阶段5 已确认, importance: primary, path_role: happy_path}
+  - {id: a1, lane: agent, type: task, title: 校验 SKU 锁与幂等键, importance: primary, path_role: happy_path}
+  - {id: a2, lane: agent, type: task, title: 调用业务系统改价, importance: primary, path_role: happy_path}
+  - {id: b1, lane: data, type: task, title: 价格写入, importance: primary, path_role: happy_path}
+  - {id: a3, lane: agent, type: task, title: 回读确认平台实价, importance: primary, path_role: happy_path}
+  - {id: a4, lane: agent, type: task, title: 生效·开撤回窗口, importance: primary, path_role: happy_path}
+  - {id: a5, lane: agent, type: decision, title: "窗口内撤回?", importance: primary, path_role: happy_path}
+  - {id: rb, lane: detr, type: task, title: 乐观锁回滚, importance: secondary, path_role: rollback}
+  - {id: rbend, lane: detr, type: end, title: 已回滚, importance: secondary, path_role: rollback}
+  - {id: to7, lane: agent, type: end, title: 进入阶段7 效果追踪, importance: primary, path_role: happy_path}
+  - {id: hu, lane: data, type: task, title: 接口失败/无法判定, importance: secondary, path_role: exception}
+  - {id: huend, lane: data, type: end, title: 转人工处理, importance: secondary, path_role: exception}
+edges:
+  - {from: a0, to: a1, type: control, label: "", handoff: false}
+  - {from: a1, to: a2, type: control, label: "", handoff: false}
+  - {from: a2, to: b1, type: control, label: 交业务系统, handoff: true}
+  - {from: b1, to: a3, type: data, label: 回读实价, handoff: false}
+  - {from: a2, to: a3, type: control, label: "", handoff: false}
+  - {from: a3, to: a4, type: control, label: "", handoff: false}
+  - {from: a4, to: a5, type: control, label: "", handoff: false}
+  - {from: a5, to: to7, type: control, label: 不撤回, handoff: false}
+  - {from: a5, to: rb, type: exception, label: "是 → 回滚至生效前", handoff: true}
+  - {from: rb, to: rbend, type: exception, label: 回滚成功, handoff: false}
+  - {from: a3, to: hu, type: exception, label: 失败/超时, handoff: false}
+  - {from: hu, to: huend, type: exception, label: "", handoff: false}

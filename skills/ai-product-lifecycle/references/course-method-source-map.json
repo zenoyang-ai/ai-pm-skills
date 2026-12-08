@@ -1,0 +1,1487 @@
+{
+  "schema_version": "ai-product-lifecycle-course-method-source-map.v1",
+  "source_inventory_ref": "references/course-material-inventory.json (package-internal material inventory)",
+  "source_ids": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S25",
+    "S26",
+    "S27"
+  ],
+  "records": [
+    {
+      "source_id": "S01",
+      "source_locator": "https://my.feishu.cn/docx/OUUmdXd1soD0ihxFReLcfqkxnGh",
+      "source_location": "主题 7–8：四问框架与探索/验证/迭代调研",
+      "method_id": "M01",
+      "content_class": "normative_method",
+      "adoption": "adopt",
+      "target_stages": [
+        "F01",
+        "F02",
+        "F03"
+      ],
+      "target_artifacts": [
+        "problem_statement",
+        "research_plan",
+        "research_findings"
+      ],
+      "reason": "把需求从技术方案前置到用户、场景、问题和 AI 适配性判断。",
+      "evidence_boundary": "只迁移提问顺序和调研动作，不迁移腾讯会议等案例事实。",
+      "freshness_requirement": "无；具体用户事实仍需当前项目来源",
+      "material_ids": [
+        "17",
+        "18"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "source_locator": "https://my.feishu.cn/docx/OUUmdXd1soD0ihxFReLcfqkxnGh",
+      "source_location": "主题 8：需求探索、验证、迭代",
+      "method_id": "M02",
+      "content_class": "normative_method",
+      "adoption": "adapt",
+      "target_stages": [
+        "F03",
+        "F04",
+        "F14"
+      ],
+      "target_artifacts": [
+        "research_plan",
+        "research_findings",
+        "feedback_loop"
+      ],
+      "reason": "将调研设计、验证和反馈回流接入生命周期阶段，而不是生成孤立调研报告。",
+      "evidence_boundary": "不能把课程中已有访谈或结果写成当前项目调研。",
+      "freshness_requirement": "每个项目需重新确定样本、时间和责任人",
+      "material_ids": [
+        "17",
+        "18"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "source_locator": "https://my.feishu.cn/docx/OUUmdXd1soD0ihxFReLcfqkxnGh",
+      "source_location": "主题 2–5：三看一测与评测五步法",
+      "method_id": "M03",
+      "content_class": "normative_method",
+      "adoption": "adapt",
+      "target_stages": [
+        "F06"
+      ],
+      "target_artifacts": [
+        "model_selection",
+        "ai_fit_matrix"
+      ],
+      "reason": "把榜单/训练数据/客户案例作为候选输入，把真实业务评测作为决策依据。",
+      "evidence_boundary": "课程中的模型、榜单、客户案例和能力判断不是当前事实。",
+      "freshness_requirement": "模型、榜单、价格和客户案例需运行时复核",
+      "material_ids": [
+        "17",
+        "18"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "source_locator": "https://my.feishu.cn/docx/OUUmdXd1soD0ihxFReLcfqkxnGh",
+      "source_location": "主题 5：评测集五原则",
+      "method_id": "M04",
+      "content_class": "normative_method",
+      "adoption": "adopt",
+      "target_stages": [
+        "F08",
+        "F13"
+      ],
+      "target_artifacts": [
+        "evaluation_set",
+        "success_thresholds",
+        "evaluation_report"
+      ],
+      "reason": "将准、广、真、难、稳转成评测集设计和覆盖检查。",
+      "evidence_boundary": "课程示例数据量和准确率不迁移。",
+      "freshness_requirement": "评测集必须绑定当前任务、版本和样本权利",
+      "material_ids": [
+        "17",
+        "18"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "source_locator": "https://my.feishu.cn/docx/OUUmdXd1soD0ihxFReLcfqkxnGh",
+      "source_location": "主题 6：Agent 推理/执行数据集",
+      "method_id": "M12",
+      "content_class": "normative_method",
+      "adoption": "adapt",
+      "target_stages": [
+        "F06",
+        "F10",
+        "F13"
+      ],
+      "target_artifacts": [
+        "data_availability",
+        "intent_slot_design",
+        "evaluation_set"
+      ],
+      "reason": "明确推理数据与工具调用数据的不同目标、字段和评测方式。",
+      "evidence_boundary": "订房助手案例不是通用训练事实。",
+      "freshness_requirement": "数据权利、工具日志和模型版本需当前项目确认",
+      "material_ids": [
+        "17",
+        "18"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "source_locator": "https://my.feishu.cn/docx/OUUmdXd1soD0ihxFReLcfqkxnGh",
+      "source_location": "主题 9：竞品与替代方案",
+      "method_id": "M11",
+      "content_class": "normative_method",
+      "adoption": "adapt",
+      "target_stages": [
+        "F01",
+        "F05",
+        "F06",
+        "F15"
+      ],
+      "target_artifacts": [
+        "brd_draft",
+        "alternative_decision",
+        "cost_latency_budget",
+        "roi_tco"
+      ],
+      "reason": "把成本和商业判断作为产品决策约束，而不是只做技术选型。",
+      "evidence_boundary": "课程公司的商业数据和案例不能迁移。",
+      "freshness_requirement": "外部价格和成本需重新验证",
+      "material_ids": [
+        "17",
+        "18"
+      ]
+    },
+    {
+      "source_id": "S01",
+      "source_locator": "https://my.feishu.cn/docx/OUUmdXd1soD0ihxFReLcfqkxnGh",
+      "source_location": "术语表/易错点中的模型榜单、厂商能力和价格",
+      "method_id": "M03",
+      "content_class": "time_sensitive_claim",
+      "adoption": "exclude",
+      "target_stages": [
+        "F06"
+      ],
+      "target_artifacts": [
+        "model_selection"
+      ],
+      "reason": "具体榜单、厂商优势、模型参数和价格会变化，只保留运行时复核要求。",
+      "evidence_boundary": "不得把课程中的厂商与能力矩阵当作当前事实。",
+      "freshness_requirement": "必须联网或使用当前可核验来源",
+      "material_ids": [
+        "17",
+        "18"
+      ]
+    },
+    {
+      "source_id": "S02",
+      "source_locator": "https://my.feishu.cn/file/RQ8zbVpGvoKar8xh0nYcPPvDniw",
+      "source_location": "PRD 业务背景至详细功能与埋点章节",
+      "method_id": "M10",
+      "content_class": "few_shot_example",
+      "adoption": "adapt",
+      "target_stages": [
+        "F11",
+        "F12"
+      ],
+      "target_artifacts": [
+        "prd",
+        "acceptance_criteria",
+        "test_cases"
+      ],
+      "reason": "作为脱敏 PRD 结构参考，强调背景—目标—流程—功能—NFR—验收链路。",
+      "evidence_boundary": "客户、产品名、业务数字、模型名和历史结果不得复制。",
+      "freshness_requirement": "不适用；当前项目字段和验收需重新定义",
+      "material_ids": [
+        "19"
+      ]
+    },
+    {
+      "source_id": "S02",
+      "source_locator": "https://my.feishu.cn/file/RQ8zbVpGvoKar8xh0nYcPPvDniw",
+      "source_location": "OCR/校对/抽取/人工复核/入库流程",
+      "method_id": "M06",
+      "content_class": "solution_pattern",
+      "adoption": "adapt",
+      "target_stages": [
+        "F04",
+        "F06",
+        "F09",
+        "F10",
+        "F11",
+        "F13",
+        "F14"
+      ],
+      "target_artifacts": [
+        "as_is_process",
+        "architecture",
+        "data_flow",
+        "prd",
+        "evaluation_set",
+        "feedback_loop"
+      ],
+      "reason": "形成文档智能流水线模式，并补齐来源、状态、版本、引用和回滚。",
+      "evidence_boundary": "材料流转是模式，不证明该案例系统已按此生产运行。",
+      "freshness_requirement": "OCR、解析器和接口能力需当前验证",
+      "material_ids": [
+        "19"
+      ]
+    },
+    {
+      "source_id": "S02",
+      "source_locator": "https://my.feishu.cn/file/RQ8zbVpGvoKar8xh0nYcPPvDniw",
+      "source_location": "产品/系统架构和功能范围章节",
+      "method_id": "M09",
+      "content_class": "normative_method",
+      "adoption": "adapt",
+      "target_stages": [
+        "F09",
+        "F11"
+      ],
+      "target_artifacts": [
+        "product_structure",
+        "architecture",
+        "prd"
+      ],
+      "reason": "支持按决策选择业务、产品、系统、数据和 AI 视图。",
+      "evidence_boundary": "架构图是参考表达，不是历史系统事实。",
+      "freshness_requirement": "系统边界和第三方接口需当前核验",
+      "material_ids": [
+        "19"
+      ]
+    },
+    {
+      "source_id": "S03",
+      "source_locator": "https://my.feishu.cn/file/QSumbHCjGovO44x3rkOcrK5Un3g",
+      "source_location": "文档处理、知识来源和 RAG 引用章节",
+      "method_id": "M06",
+      "content_class": "solution_pattern",
+      "adoption": "adopt",
+      "target_stages": [
+        "F04",
+        "F06",
+        "F09",
+        "F10",
+        "F13",
+        "F14"
+      ],
+      "target_artifacts": [
+        "data_availability",
+        "architecture",
+        "retrieval_spec",
+        "evaluation_report",
+        "knowledge_release_record"
+      ],
+      "reason": "补充文档来源、解析、标签、版本、检索、引用和知识更新闭环。",
+      "evidence_boundary": "不迁移金融项目客户和数据规模。",
+      "freshness_requirement": "版权、权限、索引版本和删除策略需当前确认",
+      "material_ids": [
+        "20"
+      ]
+    },
+    {
+      "source_id": "S03",
+      "source_locator": "https://my.feishu.cn/file/QSumbHCjGovO44x3rkOcrK5Un3g",
+      "source_location": "PRD 六块、NFR 与系统集成章节",
+      "method_id": "M10",
+      "content_class": "normative_method",
+      "adoption": "adapt",
+      "target_stages": [
+        "F11",
+        "F12"
+      ],
+      "target_artifacts": [
+        "prd",
+        "field_and_state_spec",
+        "acceptance_criteria"
+      ],
+      "reason": "把需求、流程、用户旅程、原型、功能和详细功能点与验收追溯连接。",
+      "evidence_boundary": "不能将案例需求当作当前项目需求。",
+      "freshness_requirement": "接口和 NFR 必须由当前工程边界确认",
+      "material_ids": [
+        "20"
+      ]
+    },
+    {
+      "source_id": "S03",
+      "source_locator": "https://my.feishu.cn/file/QSumbHCjGovO44x3rkOcrK5Un3g",
+      "source_location": "规则审核和内容生成章节",
+      "method_id": "M07",
+      "content_class": "solution_pattern",
+      "adoption": "adapt",
+      "target_stages": [
+        "F03",
+        "F06S",
+        "F09",
+        "F10",
+        "F13",
+        "F14"
+      ],
+      "target_artifacts": [
+        "scenario_analysis",
+        "privacy_and_security_assessment",
+        "architecture",
+        "state_machine",
+        "evaluation_report"
+      ],
+      "reason": "把规则、模型、人工审核和引用边界纳入合规模式。",
+      "evidence_boundary": "不形成法律结论；需行业专家审阅。",
+      "freshness_requirement": "法律与行业规则必须当前复核",
+      "material_ids": [
+        "20"
+      ]
+    },
+    {
+      "source_id": "S04",
+      "source_locator": "https://my.feishu.cn/file/HnxGbW1ygotdqwxoOq8cey1pn0b",
+      "source_location": "一页评测表的任务、参考、输出和评分列",
+      "method_id": "M04",
+      "content_class": "few_shot_example",
+      "adoption": "adapt",
+      "target_stages": [
+        "F08",
+        "F13"
+      ],
+      "target_artifacts": [
+        "evaluation_set",
+        "labeling_guideline",
+        "evaluation_report"
+      ],
+      "reason": "提供案例问询评测的字段形状和人工评分记录方式。",
+      "evidence_boundary": "样例问题和评分不能成为当前项目的结果。",
+      "freshness_requirement": "需当前任务重采样和标注校准",
+      "material_ids": [
+        "21"
+      ]
+    },
+    {
+      "source_id": "S04",
+      "source_locator": "https://my.feishu.cn/file/HnxGbW1ygotdqwxoOq8cey1pn0b",
+      "source_location": "评测样例结果列",
+      "method_id": "M13",
+      "content_class": "counterexample",
+      "adoption": "counterexample",
+      "target_stages": [
+        "F08",
+        "F13"
+      ],
+      "target_artifacts": [
+        "evaluation_set",
+        "evaluation_report"
+      ],
+      "reason": "用来说明只有样例输出/分数、没有独立复算和分母时不能宣称质量。",
+      "evidence_boundary": "不得把表格样例当作稳定性、泛化或生产效果。",
+      "freshness_requirement": "需采用当前评测协议",
+      "material_ids": [
+        "21"
+      ]
+    },
+    {
+      "source_id": "S05",
+      "source_locator": "https://my.feishu.cn/file/Zxf4bXsQmoAcrbxJ7tqcve33n4e",
+      "source_location": "主题/目标、参考资料、输出和七类评分列",
+      "method_id": "M04",
+      "content_class": "few_shot_example",
+      "adoption": "adapt",
+      "target_stages": [
+        "F08",
+        "F13"
+      ],
+      "target_artifacts": [
+        "evaluation_set",
+        "labeling_guideline",
+        "success_thresholds"
+      ],
+      "reason": "将主题匹配、准确、相关、完整、语言、合规和引用拆成可观察维度。",
+      "evidence_boundary": "不迁移样例资料、输出或评分。",
+      "freshness_requirement": "评测维度和权重需当前预注册",
+      "material_ids": [
+        "23"
+      ]
+    },
+    {
+      "source_id": "S05",
+      "source_locator": "https://my.feishu.cn/file/Zxf4bXsQmoAcrbxJ7tqcve33n4e",
+      "source_location": "引用与合规评分列",
+      "method_id": "M13",
+      "content_class": "normative_method",
+      "adoption": "adapt",
+      "target_stages": [
+        "F08",
+        "F13"
+      ],
+      "target_artifacts": [
+        "evaluation_set",
+        "evaluation_report",
+        "badcase_register"
+      ],
+      "reason": "把检索/生成/审核/分类任务分开选择评测包，避免一个总分掩盖关键失败。",
+      "evidence_boundary": "当前项目必须重新定义任务和分母。",
+      "freshness_requirement": "需专项评测 Skill 复核",
+      "material_ids": [
+        "23"
+      ]
+    },
+    {
+      "source_id": "S06",
+      "source_locator": "https://my.feishu.cn/file/CpSvb2QfAofQ8Bxzi2IcgoiNnmd",
+      "source_location": "五类对外核查场景和材料字段",
+      "method_id": "M02",
+      "content_class": "solution_pattern",
+      "adoption": "adapt",
+      "target_stages": [
+        "F03",
+        "F04"
+      ],
+      "target_artifacts": [
+        "research_plan",
+        "scenario_analysis",
+        "as_is_process"
+      ],
+      "reason": "提供 ToB 复杂流程调研的场景—材料—动作—控制点结构。",
+      "evidence_boundary": "不迁移审计结论和客户流程。",
+      "freshness_requirement": "当前行业和客户流程需专家确认",
+      "material_ids": [
+        "24"
+      ]
+    },
+    {
+      "source_id": "S06",
+      "source_locator": "https://my.feishu.cn/file/CpSvb2QfAofQ8Bxzi2IcgoiNnmd",
+      "source_location": "合同、函证、访谈和现金流核查内容",
+      "method_id": "M07",
+      "content_class": "domain_claim_needs_expert",
+      "adoption": "exclude",
+      "target_stages": [
+        "F06S",
+        "F10",
+        "F13"
+      ],
+      "target_artifacts": [
+        "privacy_and_security_assessment",
+        "state_machine",
+        "evaluation_report"
+      ],
+      "reason": "领域审核标准需要法律/审计专家，不把案例规则直接写成通用合规标准。",
+      "evidence_boundary": "只保留专家复核入口和人工责任，不保留案例结论。",
+      "freshness_requirement": "必须专家复核",
+      "material_ids": [
+        "24"
+      ]
+    },
+    {
+      "source_id": "S07",
+      "source_locator": "https://my.feishu.cn/file/WgDcbzV0moW1CyxCTMfcmFj1nXe",
+      "source_location": "调研信息、人工流程、场景材料、逻辑检查和归档",
+      "method_id": "M02",
+      "content_class": "solution_pattern",
+      "adoption": "adapt",
+      "target_stages": [
+        "F03",
+        "F04",
+        "F14"
+      ],
+      "target_artifacts": [
+        "research_plan",
+        "research_findings",
+        "feedback_loop"
+      ],
+      "reason": "将调研报告转成可回放的流程、资料和人工交接记录。",
+      "evidence_boundary": "不迁移客户业务、监管结论和历史上线状态。",
+      "freshness_requirement": "当前流程和材料版本需确认",
+      "material_ids": [
+        "25"
+      ]
+    },
+    {
+      "source_id": "S07",
+      "source_locator": "https://my.feishu.cn/file/WgDcbzV0moW1CyxCTMfcmFj1nXe",
+      "source_location": "逻辑检查与控制表生成",
+      "method_id": "M08",
+      "content_class": "solution_pattern",
+      "adoption": "adapt",
+      "target_stages": [
+        "F09",
+        "F10",
+        "F14"
+      ],
+      "target_artifacts": [
+        "architecture",
+        "tool_contract",
+        "monitoring_plan"
+      ],
+      "reason": "把规则、数据源和人工控制表的协同写入架构和运营。",
+      "evidence_boundary": "规则效果和审计意见需独立验证。",
+      "freshness_requirement": "需当前规则版本和数据源清单",
+      "material_ids": [
+        "25"
+      ]
+    },
+    {
+      "source_id": "S08",
+      "source_locator": "https://my.feishu.cn/docx/K6VAd1eUuoyJUkx7xrAcDgeEngf",
+      "source_location": "事前/事中/事后三大流程、三看四审、文章分类",
+      "method_id": "M07",
+      "content_class": "solution_pattern",
+      "adoption": "adapt",
+      "target_stages": [
+        "F03",
+        "F06S",
+        "F09",
+        "F10",
+        "F14"
+      ],
+      "target_artifacts": [
+        "scenario_analysis",
+        "privacy_and_security_assessment",
+        "architecture",
+        "state_machine",
+        "feedback_loop"
+      ],
+      "reason": "形成审核生命周期和人机协同模式。",
+      "evidence_boundary": "课程中的团队人数、处理量、节省比例不迁移。",
+      "freshness_requirement": "法律/版权/行业规则需当前复核",
+      "material_ids": [
+        "26"
+      ]
+    },
+    {
+      "source_id": "S08",
+      "source_locator": "https://my.feishu.cn/docx/K6VAd1eUuoyJUkx7xrAcDgeEngf",
+      "source_location": "大模型选型、Prompt 和审核点拆解",
+      "method_id": "M08",
+      "content_class": "normative_method",
+      "adoption": "adapt",
+      "target_stages": [
+        "F06",
+        "F10",
+        "F13"
+      ],
+      "target_artifacts": [
+        "ai_fit_matrix",
+        "prompt_spec",
+        "evaluation_report"
+      ],
+      "reason": "把模型、规则、分类、Prompt 和人工复核拆为不同职责。",
+      "evidence_boundary": "不迁移课程中的模型能力结论和结果数字。",
+      "freshness_requirement": "需当前评测和专家审阅",
+      "material_ids": [
+        "26"
+      ]
+    },
+    {
+      "source_id": "S09",
+      "source_locator": "https://my.feishu.cn/docx/NU8pdFa3hoEaRwxE1xEcuz5FnEc",
+      "source_location": "三层架构、规则引擎、场景管理、权限和 NFR",
+      "method_id": "M08",
+      "content_class": "solution_pattern",
+      "adoption": "adopt",
+      "target_stages": [
+        "F09",
+        "F10",
+        "F14"
+      ],
+      "target_artifacts": [
+        "architecture",
+        "tool_contract",
+        "permission_spec",
+        "monitoring_plan"
+      ],
+      "reason": "明确数据源/规则层/应用层分工以及规则版本、权限、审计和回滚。",
+      "evidence_boundary": "架构是参考模式，不证明案例项目生产可用。",
+      "freshness_requirement": "当前系统边界和权限需工程确认",
+      "material_ids": [
+        "27"
+      ]
+    },
+    {
+      "source_id": "S09",
+      "source_locator": "https://my.feishu.cn/docx/NU8pdFa3hoEaRwxE1xEcuz5FnEc",
+      "source_location": "产品规划和一期/二期/三期章节",
+      "method_id": "M10",
+      "content_class": "few_shot_example",
+      "adoption": "adapt",
+      "target_stages": [
+        "F07",
+        "F11",
+        "F12"
+      ],
+      "target_artifacts": [
+        "version_roadmap",
+        "prd",
+        "acceptance_criteria"
+      ],
+      "reason": "参考如何把规则库、场景管理和审核节点拆成版本化需求。",
+      "evidence_boundary": "不复制案例路线图、客户需求和交付承诺。",
+      "freshness_requirement": "需当前项目优先级和资源确认",
+      "material_ids": [
+        "27"
+      ]
+    },
+    {
+      "source_id": "S10",
+      "source_locator": "https://my.feishu.cn/file/QKolbdC8AoaETMxSUOccwkTCnmg",
+      "source_location": "三看四审、审核流程与文章类型",
+      "method_id": "M07",
+      "content_class": "normative_method",
+      "adoption": "adapt",
+      "target_stages": [
+        "F03",
+        "F06S",
+        "F10",
+        "F13"
+      ],
+      "target_artifacts": [
+        "scenario_analysis",
+        "privacy_and_security_assessment",
+        "prompt_spec",
+        "evaluation_set"
+      ],
+      "reason": "补充审核点拆分和风险分层的通用框架。",
+      "evidence_boundary": "不把课程中的法律判断、客户或结果当作事实。",
+      "freshness_requirement": "必须专家复核",
+      "material_ids": [
+        "28"
+      ]
+    },
+    {
+      "source_id": "S11",
+      "source_locator": "https://my.feishu.cn/file/UGHZbN03mojRkTxskcnc69UOnGc",
+      "source_location": "规则引擎、权限、NFR、接口和精度提升",
+      "method_id": "M08",
+      "content_class": "solution_pattern",
+      "adoption": "adapt",
+      "target_stages": [
+        "F09",
+        "F10",
+        "F13",
+        "F14"
+      ],
+      "target_artifacts": [
+        "architecture",
+        "permission_spec",
+        "acceptance_criteria",
+        "monitoring_plan"
+      ],
+      "reason": "把审核规则的生命周期、调度和人审入口转成产品契约。",
+      "evidence_boundary": "不迁移课程中的模型效果和商业结果。",
+      "freshness_requirement": "规则、权限和接口需当前验证",
+      "material_ids": [
+        "29"
+      ]
+    },
+    {
+      "source_id": "S12",
+      "source_locator": "https://my.feishu.cn/docx/BZmkdqpRoo5yp6xbrVbcETaLnqf",
+      "source_location": "章节：Agent/Workflow/RPA/MCP 对比和客服链路",
+      "method_id": "M05",
+      "content_class": "normative_method",
+      "adoption": "adapt",
+      "target_stages": [
+        "F04",
+        "F05",
+        "F06",
+        "F09"
+      ],
+      "target_artifacts": [
+        "pain_and_intervention_matrix",
+        "alternative_decision",
+        "ai_fit_matrix",
+        "architecture"
+      ],
+      "reason": "以复杂度和重复性比较自动化形态，保留人工和不自动化选项。",
+      "evidence_boundary": "演示和业务效果不迁移为生产事实。",
+      "freshness_requirement": "工具能力和动作权限需当前确认",
+      "material_ids": [
+        "30"
+      ]
+    },
+    {
+      "source_id": "S12",
+      "source_locator": "https://my.feishu.cn/docx/BZmkdqpRoo5yp6xbrVbcETaLnqf",
+      "source_location": "章节：MCP 协议和工具服务开发",
+      "method_id": "M08",
+      "content_class": "normative_method",
+      "adoption": "adapt",
+      "target_stages": [
+        "F09",
+        "F10",
+        "F14"
+      ],
+      "target_artifacts": [
+        "architecture",
+        "tool_contract",
+        "monitoring_plan"
+      ],
+      "reason": "提醒 MCP 只解决工具接入，不替代 Agent 状态、权限和回执契约。",
+      "evidence_boundary": "不把 MCP 接入描述成已经有 Agent 或外部动作。",
+      "freshness_requirement": "需当前协议和工具实现验证",
+      "material_ids": [
+        "30"
+      ]
+    },
+    {
+      "source_id": "S12",
+      "source_locator": "https://my.feishu.cn/docx/BZmkdqpRoo5yp6xbrVbcETaLnqf",
+      "source_location": "章节：Manus/客服演示及效果总结",
+      "method_id": "M05",
+      "content_class": "counterexample",
+      "adoption": "counterexample",
+      "target_stages": [
+        "F04",
+        "F06",
+        "F08",
+        "F14"
+      ],
+      "target_artifacts": [
+        "alternative_decision",
+        "poc_report",
+        "runtime_evidence"
+      ],
+      "reason": "用来阻止把演示、工具协议或局部体验写成实时生产效果。",
+      "evidence_boundary": "仅作为反例，不使用其中客户、数字和效果。",
+      "freshness_requirement": "不适用",
+      "material_ids": [
+        "30"
+      ]
+    },
+    {
+      "source_id": "S13",
+      "source_locator": "https://my.feishu.cn/docx/AIrKdr2YAoVH8lxoudzcRIVGnzh",
+      "source_location": "产品架构案例与架构共性",
+      "method_id": "M09",
+      "content_class": "normative_method",
+      "adoption": "adapt",
+      "target_stages": [
+        "F09",
+        "F11"
+      ],
+      "target_artifacts": [
+        "product_structure",
+        "architecture",
+        "prd"
+      ],
+      "reason": "提供按业务、产品、系统、数据和 AI 视图表达边界的判断方法。",
+      "evidence_boundary": "案例架构和六层图不作为固定历史系统模板。",
+      "freshness_requirement": "当前项目边界和组件需核验",
+      "material_ids": [
+        "31"
+      ]
+    },
+    {
+      "source_id": "S13",
+      "source_locator": "https://my.feishu.cn/docx/AIrKdr2YAoVH8lxoudzcRIVGnzh",
+      "source_location": "商业模式六要素、部署和成本章节",
+      "method_id": "M11",
+      "content_class": "normative_method",
+      "adoption": "adapt",
+      "target_stages": [
+        "F01",
+        "F05",
+        "F06",
+        "F15"
+      ],
+      "target_artifacts": [
+        "brd_draft",
+        "alternative_decision",
+        "cost_latency_budget",
+        "roi_tco"
+      ],
+      "reason": "将客户、产品、收入、成本、渠道、关系和部署成本纳入可验证商业分析。",
+      "evidence_boundary": "价格、成本、收入、利润和客户不迁移。",
+      "freshness_requirement": "价格、云资源、模型和市场信息需当前验证",
+      "material_ids": [
+        "31"
+      ]
+    },
+    {
+      "source_id": "S13",
+      "source_locator": "https://my.feishu.cn/docx/AIrKdr2YAoVH8lxoudzcRIVGnzh",
+      "source_location": "商业画布、OTC/LTC/毛利和人日成本章节",
+      "method_id": "M11",
+      "content_class": "time_sensitive_claim",
+      "adoption": "exclude",
+      "target_stages": [
+        "F15"
+      ],
+      "target_artifacts": [
+        "roi_tco",
+        "metric_claim_card"
+      ],
+      "reason": "具体金额、比例和利润案例依赖公司与时期，不能作为通用事实。",
+      "evidence_boundary": "只保留变量、公式和待验证假设，不保留案例数值。",
+      "freshness_requirement": "必须使用当前财务和成本数据",
+      "material_ids": [
+        "31"
+      ]
+    },
+    {
+      "source_id": "S15",
+      "source_locator": "https://my.feishu.cn/file/PnY1bQIUTon3NoxtNKWckVnynVh",
+      "source_location": "22、-法律法规数据评测集：法律/法规/规则评测切片、版本和人工审阅",
+      "method_id": "M07",
+      "content_class": "evaluation_asset",
+      "adoption": "adapt",
+      "target_stages": [
+        "F06S",
+        "F08",
+        "F13"
+      ],
+      "target_artifacts": [
+        "data_rights_register",
+        "privacy_and_security_assessment",
+        "evaluation_set",
+        "labeling_guideline",
+        "evaluation_report"
+      ],
+      "reason": "将法律法规材料登记为高风险评测资产，要求规则版本、专家复核、分母和失败切片可追溯。",
+      "evidence_boundary": "只迁移评测资产的字段与审阅契约，不形成法律结论，不把样例通过率当作当前合规或产品质量。",
+      "freshness_requirement": "法律法规、行业规则、样本权利和评测结果必须由当前项目/专家重新核验",
+      "material_ids": [
+        "22"
+      ]
+    },
+    {
+      "source_id": "S15",
+      "source_locator": "https://my.feishu.cn/file/PnY1bQIUTon3NoxtNKWckVnynVh",
+      "source_location": "22、-法律法规数据评测集：引用、拒答、冲突和高风险失败切片",
+      "method_id": "M13",
+      "content_class": "evaluation_asset",
+      "adoption": "adapt",
+      "target_stages": [
+        "F08",
+        "F13"
+      ],
+      "target_artifacts": [
+        "evaluation_set",
+        "evaluation_report",
+        "badcase_register",
+        "regression_report"
+      ],
+      "reason": "把法律法规评测集接入检索/引用/拒答/审核任务的分维度评测，不用总分掩盖高风险失败。",
+      "evidence_boundary": "样例内容和分数不能成为当前项目结果；评测切片必须绑定当前任务、来源和版本。",
+      "freshness_requirement": "评测协议、法律版本、样本权利和专家标注需当前复核",
+      "material_ids": [
+        "22"
+      ]
+    },
+    {
+      "source_id": "S14",
+      "source_locator": "user-provided audit text (conversation attachment, 2026-08-15)",
+      "source_location": "用户补充截图：流程调研三问",
+      "method_id": "M01",
+      "content_class": "normative_method",
+      "adoption": "adapt",
+      "target_stages": [
+        "F03"
+      ],
+      "target_artifacts": [
+        "research_plan",
+        "research_findings"
+      ],
+      "reason": "把现状工具、系统痛点和经验不足时的知识获取路径固定为访谈必问项，避免将现有替代方案一笔带过。",
+      "evidence_boundary": "只采用用户明确给出的提问结构；不把截图中的任何未提供项目事实、客户、数字或结论迁移到新项目。",
+      "freshness_requirement": "无；每个项目仍需重新取证用户流程、工具和知识来源",
+      "material_ids": [
+        "external-user-supplement-2026-08-15"
+      ]
+    },
+    {
+      "source_id": "S14",
+      "source_locator": "user-provided audit text (conversation attachment, 2026-08-15)",
+      "source_location": "用户补充截图：流程调研三问与探索/验证/迭代",
+      "method_id": "M02",
+      "content_class": "normative_method",
+      "adoption": "adapt",
+      "target_stages": [
+        "F03",
+        "F04",
+        "F14"
+      ],
+      "target_artifacts": [
+        "research_plan",
+        "research_findings",
+        "feedback_loop"
+      ],
+      "reason": "将知识寻径、新手/专家差异和反馈回流纳入探索—验证—迭代调研，而不是只记录一次访谈。",
+      "evidence_boundary": "不推断截图之外的行业、客户或效果事实；方法必须与当前项目证据绑定。",
+      "freshness_requirement": "当前项目的样本、时间、责任人和知识来源需重新确认",
+      "material_ids": [
+        "external-user-supplement-2026-08-15"
+      ]
+    },
+    {
+      "source_id": "S16",
+      "source_locator": "https://my.feishu.cn/docx/ZCxcdsioxogcjmxwyPcc4sh3nYc",
+      "material_ids": [
+        "05"
+      ],
+      "method_id": "M06",
+      "source_location": "材料05｜章节：RAG 全流程、知识库、解析/分块、召回、生成与问题优化",
+      "content_class": "solution_pattern",
+      "adoption": "adapt",
+      "target_stages": [
+        "F09",
+        "F10",
+        "F13",
+        "F14"
+      ],
+      "target_artifacts": [
+        "retrieval_spec",
+        "architecture",
+        "evaluation_report",
+        "feedback_loop"
+      ],
+      "reason": "从 RAG 全流程提取节点契约和失败诊断。",
+      "evidence_boundary": "只适配链路与诊断结构，不迁移课程平台、模型、比例或结果。",
+      "freshness_requirement": "当前项目的来源权利、版本、模型和评测需重新核验"
+    },
+    {
+      "source_id": "S16",
+      "source_locator": "https://my.feishu.cn/docx/ZCxcdsioxogcjmxwyPcc4sh3nYc",
+      "material_ids": [
+        "05"
+      ],
+      "method_id": "M13",
+      "source_location": "材料05｜章节：问题优化、引用/拒答、Badcase 与分任务评测",
+      "content_class": "normative_method",
+      "adoption": "adapt",
+      "target_stages": [
+        "F10",
+        "F13"
+      ],
+      "target_artifacts": [
+        "evaluation_set",
+        "evaluation_report",
+        "badcase_register"
+      ],
+      "reason": "把 RAG 失败定位与评测切片连接起来。",
+      "evidence_boundary": "样例输出、比例和质量结论不成为当前项目结果。",
+      "freshness_requirement": "当前任务、样本权利、版本和分母需重新确认"
+    },
+    {
+      "source_id": "S17",
+      "source_locator": "https://my.feishu.cn/file/CTb9bJSCyoR4ALxDDh8cMp7UnJf",
+      "material_ids": [
+        "06"
+      ],
+      "method_id": "M06",
+      "source_location": "材料06｜P1-P24：知识库来源、解析/OCR、分块、元数据、版本、权限和删除",
+      "content_class": "solution_pattern",
+      "adoption": "adapt",
+      "target_stages": [
+        "F06",
+        "F09",
+        "F10",
+        "F14"
+      ],
+      "target_artifacts": [
+        "data_availability",
+        "retrieval_spec",
+        "knowledge_release_record"
+      ],
+      "reason": "补充知识接入、版本、权限和删除契约。",
+      "evidence_boundary": "平台和参数不固化；数据权利必须在当前项目重新核验。",
+      "freshness_requirement": "解析器、索引、权限和删除策略需当前验证"
+    },
+    {
+      "source_id": "S18",
+      "source_locator": "https://my.feishu.cn/docx/EV7TdhRX7oHgs5x1mpycgbbJn9d",
+      "material_ids": [
+        "07"
+      ],
+      "method_id": "M06",
+      "source_location": "材料07｜章节：RAG 适用场景、查询理解、检索与生成边界",
+      "content_class": "normative_method",
+      "adoption": "adapt",
+      "target_stages": [
+        "F04",
+        "F06",
+        "F10",
+        "F13"
+      ],
+      "target_artifacts": [
+        "alternative_decision",
+        "retrieval_spec",
+        "evaluation_set"
+      ],
+      "reason": "将 RAG 适用性放回用户任务和失败代价判断。",
+      "evidence_boundary": "不因关键词出现自动选 RAG；课程案例不迁移。",
+      "freshness_requirement": "当前任务、知识时效、权限和替代方案需重新核验"
+    },
+    {
+      "source_id": "S18",
+      "source_locator": "https://my.feishu.cn/docx/EV7TdhRX7oHgs5x1mpycgbbJn9d",
+      "material_ids": [
+        "07"
+      ],
+      "method_id": "M13",
+      "source_location": "材料07｜章节：RAG 与规则/搜索/微调/Agent 的适用与不适用反例",
+      "content_class": "counterexample",
+      "adoption": "counterexample",
+      "target_stages": [
+        "F04",
+        "F10",
+        "F13"
+      ],
+      "target_artifacts": [
+        "alternative_decision",
+        "evaluation_set",
+        "badcase_register"
+      ],
+      "reason": "用不适用场景阻止技术关键词驱动选型。",
+      "evidence_boundary": "仅迁移反例结构，不迁移演示结果或业务结论。",
+      "freshness_requirement": "当前项目须用自己的任务和失败代价复核"
+    },
+    {
+      "source_id": "S19",
+      "source_locator": "https://my.feishu.cn/file/LDlGbcGDgoc0f1x6HOrcVo5vn5k",
+      "material_ids": [
+        "08"
+      ],
+      "method_id": "M06",
+      "source_location": "材料08｜P1-P19：查询改写、多路召回、混合检索、重排、引用和拒答",
+      "content_class": "solution_pattern",
+      "adoption": "adapt",
+      "target_stages": [
+        "F10",
+        "F13"
+      ],
+      "target_artifacts": [
+        "retrieval_spec",
+        "evaluation_report"
+      ],
+      "reason": "补充检索策略、证据充分性和回退字段。",
+      "evidence_boundary": "不固化固定节点、参数或‘混合检索必然更好’等观点。",
+      "freshness_requirement": "当前数据、版本、权限和评测需重新验证"
+    },
+    {
+      "source_id": "S19",
+      "source_locator": "https://my.feishu.cn/file/LDlGbcGDgoc0f1x6HOrcVo5vn5k",
+      "material_ids": [
+        "08"
+      ],
+      "method_id": "M13",
+      "source_location": "材料08｜P14-P19：引用、拒答、知识更新、Badcase 与评测切片",
+      "content_class": "normative_method",
+      "adoption": "adapt",
+      "target_stages": [
+        "F10",
+        "F13"
+      ],
+      "target_artifacts": [
+        "evaluation_set",
+        "evaluation_report",
+        "badcase_register"
+      ],
+      "reason": "把引用/拒答和失败切片纳入专项评测。",
+      "evidence_boundary": "样例分数不代表当前质量；当前项目需重新定义分母。",
+      "freshness_requirement": "评测协议、样本和模型版本需当前确认"
+    },
+    {
+      "source_id": "S20",
+      "source_locator": "https://my.feishu.cn/docx/HRHvdg6OOoDqIVx1DmkcZ4x8nJy",
+      "material_ids": [
+        "09"
+      ],
+      "method_id": "M05",
+      "source_location": "材料09｜章节：Agent 原理、任务拆解、Workflow 与应用举例",
+      "content_class": "normative_method",
+      "adoption": "adapt",
+      "target_stages": [
+        "F04",
+        "F06",
+        "F09",
+        "F10",
+        "F13"
+      ],
+      "target_artifacts": [
+        "alternative_decision",
+        "architecture",
+        "tool_contract",
+        "evaluation_set"
+      ],
+      "reason": "支持 Agent/Workflow/人工和规则替代比较。",
+      "evidence_boundary": "Agent 应用案例不证明当前项目可用或已上线。",
+      "freshness_requirement": "工具权限、运行模式和失败策略需当前核验"
+    },
+    {
+      "source_id": "S20",
+      "source_locator": "https://my.feishu.cn/docx/HRHvdg6OOoDqIVx1DmkcZ4x8nJy",
+      "material_ids": [
+        "09"
+      ],
+      "method_id": "M08",
+      "source_location": "材料09｜章节：工具调用、状态、记忆、执行和失败治理",
+      "content_class": "solution_pattern",
+      "adoption": "adapt",
+      "target_stages": [
+        "F09",
+        "F10",
+        "F14"
+      ],
+      "target_artifacts": [
+        "architecture",
+        "tool_contract",
+        "monitoring_plan"
+      ],
+      "reason": "将 Agent 执行边界转成工具和状态契约。",
+      "evidence_boundary": "不迁移平台能力、工具结果或生产状态。",
+      "freshness_requirement": "当前工具、权限、回执和失败日志需确认"
+    },
+    {
+      "source_id": "S21",
+      "source_locator": "https://my.feishu.cn/docx/ZmUTdvWJso3hWyxH1rpco8ETn8c",
+      "material_ids": [
+        "14"
+      ],
+      "method_id": "M03",
+      "source_location": "材料14｜章节：图像判断场景、输入质量、置信度和模型边界",
+      "content_class": "solution_pattern",
+      "adoption": "adapt",
+      "target_stages": [
+        "F06"
+      ],
+      "target_artifacts": [
+        "model_selection",
+        "ai_fit_matrix",
+        "multimodal_data_profile"
+      ],
+      "reason": "把图像质量和高风险结果纳入模型/能力适配判断。",
+      "evidence_boundary": "不迁移测肤诊断或效果结论；需专业复核。",
+      "freshness_requirement": "当前模态、模型版本、质量阈值和人工责任需核验"
+    },
+    {
+      "source_id": "S21",
+      "source_locator": "https://my.feishu.cn/docx/ZmUTdvWJso3hWyxH1rpco8ETn8c",
+      "material_ids": [
+        "14"
+      ],
+      "method_id": "M06",
+      "source_location": "材料14｜章节：图像输入、报告生成、隐私和流程节点",
+      "content_class": "solution_pattern",
+      "adoption": "adapt",
+      "target_stages": [
+        "F09",
+        "F10",
+        "F14"
+      ],
+      "target_artifacts": [
+        "data_flow",
+        "architecture",
+        "multimodal_contract",
+        "monitoring_plan"
+      ],
+      "reason": "补充多模态输入处理和人工复核的流程结构。",
+      "evidence_boundary": "课程平台和报告结果不迁移为当前系统事实。",
+      "freshness_requirement": "输入权利、保留、删除和接口需当前验证"
+    },
+    {
+      "source_id": "S21",
+      "source_locator": "https://my.feishu.cn/docx/ZmUTdvWJso3hWyxH1rpco8ETn8c",
+      "material_ids": [
+        "14"
+      ],
+      "method_id": "M13",
+      "source_location": "材料14｜章节：置信度、模糊输入、人工复核和分模态评测",
+      "content_class": "evaluation_asset",
+      "adoption": "adapt",
+      "target_stages": [
+        "F13",
+        "F14"
+      ],
+      "target_artifacts": [
+        "evaluation_set",
+        "evaluation_report",
+        "multimodal_evaluation_dimensions",
+        "multimodal_monitoring_plan"
+      ],
+      "reason": "把每模态质量、拒答、人审和 Badcase 作为独立切片。",
+      "evidence_boundary": "不把样例判断或成功率写成当前业务效果。",
+      "freshness_requirement": "评测样本、专家标注、阈值和监控需当前确认"
+    },
+    {
+      "source_id": "S22",
+      "source_locator": "https://my.feishu.cn/docx/SY03dccYaoZVHoxRXDAcHz0Hn8f",
+      "material_ids": [
+        "16"
+      ],
+      "method_id": "M05",
+      "source_location": "材料16｜章节：客服机器人与规则/Workflow/Agent 形态比较",
+      "content_class": "normative_method",
+      "adoption": "adapt",
+      "target_stages": [
+        "F04",
+        "F06",
+        "F09"
+      ],
+      "target_artifacts": [
+        "alternative_decision",
+        "architecture",
+        "tool_contract"
+      ],
+      "reason": "支持客服任务的自动化形态选择和人工接管边界。",
+      "evidence_boundary": "客服演示和客户结果不迁移。",
+      "freshness_requirement": "当前渠道、动作权限和接管责任需核验"
+    },
+    {
+      "source_id": "S22",
+      "source_locator": "https://my.feishu.cn/docx/SY03dccYaoZVHoxRXDAcHz0Hn8f",
+      "material_ids": [
+        "16"
+      ],
+      "method_id": "M06",
+      "source_location": "材料16｜章节：FAQ/知识库、问法匹配、答案生成和 RAG 差异",
+      "content_class": "solution_pattern",
+      "adoption": "adapt",
+      "target_stages": [
+        "F10",
+        "F14"
+      ],
+      "target_artifacts": [
+        "retrieval_spec",
+        "architecture",
+        "feedback_loop"
+      ],
+      "reason": "补充客服知识库、匹配和回答流程。",
+      "evidence_boundary": "不把 FAQ 或课程项目当作当前知识和效果证明。",
+      "freshness_requirement": "当前 FAQ、知识版本、权限和更新责任需确认"
+    },
+    {
+      "source_id": "S22",
+      "source_locator": "https://my.feishu.cn/docx/SY03dccYaoZVHoxRXDAcHz0Hn8f",
+      "material_ids": [
+        "16"
+      ],
+      "method_id": "M13",
+      "source_location": "材料16｜章节：回答率、匹配率、解决率、转人工和失败分类",
+      "content_class": "evaluation_asset",
+      "adoption": "adapt",
+      "target_stages": [
+        "F13",
+        "F14"
+      ],
+      "target_artifacts": [
+        "evaluation_set",
+        "evaluation_report",
+        "service_metrics",
+        "badcase_register"
+      ],
+      "reason": "把客服指标按事件和分母接入评测与运营。",
+      "evidence_boundary": "课程中的指标数字和效果不迁移；当前项目需重新定义分母和归因。",
+      "freshness_requirement": "当前会话事件、时间窗、渠道和人工结论需核验"
+    },
+    {
+      "source_id": "S13",
+      "source_locator": "https://my.feishu.cn/docx/AIrKdr2YAoVH8lxoudzcRIVGnzh",
+      "material_ids": [
+        "31"
+      ],
+      "method_id": "M14",
+      "source_location": "材料31｜章节：产品架构与商业化评估",
+      "content_class": "normative_method",
+      "adoption": "adapt",
+      "target_stages": [
+        "F07",
+        "F14",
+        "F15"
+      ],
+      "target_artifacts": [
+        "pricing_experiment",
+        "acquisition_funnel",
+        "retention_cohort",
+        "distribution_channel_test",
+        "growth_metrics_review"
+      ],
+      "reason": "把定价与增长假设扩展为可验证的定价实验、获客漏斗、留存队列与渠道验证，与 M11 单位经济形成闭环。",
+      "evidence_boundary": "课程价格、成本、收入和客户数据不迁移。",
+      "freshness_requirement": "价格、渠道成本、留存基线需当前验证"
+    },
+    {
+      "source_id": "S23",
+      "source_locator": "2026-08-17 ai-product-0to1-review 覆盖度评估报告（P1 缺口：公司内立项与向上管理）",
+      "material_ids": [
+        "external-org-narrative-framework"
+      ],
+      "method_id": "M15",
+      "source_location": "章节：公司内立项与向上管理补齐建议",
+      "content_class": "normative_method",
+      "adoption": "adapt",
+      "target_stages": [
+        "F01",
+        "F02",
+        "F14",
+        "F15"
+      ],
+      "target_artifacts": [
+        "project_approval_narrative",
+        "budget_request",
+        "decision_chain",
+        "stakeholder_update"
+      ],
+      "reason": "覆盖度评估确认公司内 AI 产品经理缺少立项叙事、预算申请与向上管理方法，作为非课程新增方法补齐。",
+      "evidence_boundary": "组织沟通为通用方法框架，不迁移任何课程或公司案例数字、角色和审批事实。",
+      "freshness_requirement": "组织架构、预算口径和决策链需按当前公司现状验证"
+    },
+    {
+      "source_id": "S24",
+      "source_locator": "2026-08-17 小红书《手把手教你画产品框架图》+ 课程 05《用产品架构讲好产品故事》+ v3 实践版",
+      "material_ids": [
+        "external-xhs-architecture-drawing-methodology",
+        "external-course-05-architecture-storytelling",
+        "external-v3-diagram-practice"
+      ],
+      "method_id": "M09",
+      "source_location": "章节：小红书 10 图推导法 / 课程 05 分层分块双版本 / v3 对外版实践",
+      "content_class": "normative_method",
+      "adoption": "adapt",
+      "target_stages": [
+        "F09",
+        "F11"
+      ],
+      "target_artifacts": [
+        "architecture",
+        "data_flow"
+      ],
+      "reason": "小红书帖子提供完整的推导五步法（问题域→产品方向→业务流程→模块矩阵→分层细化）和排版方法论；课程 05 提供分层分块、双版本隔离、板块标签等架构故事化要点；v3 实践版提供对外版排版红线和配色方案。三者融合后补齐 M09 从“选视图”到“画出来”的完整能力。",
+      "evidence_boundary": "小红书帖子为公开内容，课程要点已脱敏，v3 为自有案例，不迁移任何第三方客户数据。",
+      "freshness_requirement": "排版参数和配色方案可按项目需求调整，方法论核心不变。"
+    },
+    {
+      "source_id": "S25",
+      "source_locator": "https://camunda.com/bpmn/reference/",
+      "source_location": "BPMN 2.0 Pool/Lane/Timer/Error 事件标准 + LangGraph interrupt 可视化惯例 + Anthropic 五种工作流拓扑 + 中文社区泳道图实践（详见 2026-08-17 TraeWork 会话调研，14+13 个外部来源）",
+      "method_id": "M09",
+      "content_class": "normative_method",
+      "adoption": "adapt",
+      "target_stages": [
+        "F09"
+      ],
+      "target_artifacts": [
+        "data_flow",
+        "architecture"
+      ],
+      "reason": "泳道图建模五步、异常最小集、状态机标注层、锚点红线与文本预算公式的直接来源。",
+      "evidence_boundary": "外部方法论为通用规范，具体项目泳道图是参考表达，不是历史系统事实。",
+      "freshness_requirement": "BPMN/LangGraph 惯例稳定，无需高频核验",
+      "material_ids": [
+        "external-bpmn-pool-lane-timer-standards",
+        "external-langgraph-interrupt-visualization",
+        "external-anthropic-workflow-topologies",
+        "external-zh-swimlane-practices"
+      ]
+    },
+    {
+      "source_id": "S26",
+      "source_locator": "https://hk57gvlx7u.feishu.cn/docx/IQfjdWu2Io6gzVxb3IqcixY1nRg",
+      "source_location": "关卡 2 找需求实操方法中的用户调研场景与付费信号判断流程",
+      "method_id": "M16",
+      "content_class": "normative_method",
+      "adoption": "adapt",
+      "target_stages": [
+        "F03",
+        "F05"
+      ],
+      "target_artifacts": [
+        "research_plan",
+        "research_findings",
+        "scenario_analysis"
+      ],
+      "reason": "缺一手访谈资源时，以差评筛选、评论区采集和公开销量获取低成本需求信号。",
+      "evidence_boundary": "证件照等平台案例、订单量与价格数字不迁移；仅保留取数动作与三角验证纪律。",
+      "freshness_requirement": "评论与销量数据每次调研现场抓取并标注日期",
+      "material_ids": [
+        "external-tutorial-wechat-miniprogram-v1"
+      ]
+    },
+    {
+      "source_id": "S27",
+      "source_locator": "https://hk57gvlx7u.feishu.cn/docx/PopBdWeMwoKSsYxgnnXc65ean5c",
+      "source_location": "关卡 1 选词验证的搜索趋势对比调研流程与关键词难度分层场景",
+      "method_id": "M16",
+      "content_class": "normative_method",
+      "adoption": "adopt",
+      "target_stages": [
+        "F03",
+        "F05"
+      ],
+      "target_artifacts": [
+        "research_findings",
+        "scenario_analysis"
+      ],
+      "reason": "以搜索指数对比词换算、难度分层和搜索词报告反推形成需求侧证据。",
+      "evidence_boundary": "工具界面文案、基准词数值、KD 阈值区间均为时效内容，不入方法层。",
+      "freshness_requirement": "指数基准词与难度阈值运行时重新核验",
+      "material_ids": [
+        "external-tutorial-overseas-game-site-v1"
+      ]
+    },
+    {
+      "source_id": "S26",
+      "source_locator": "https://hk57gvlx7u.feishu.cn/docx/IQfjdWu2Io6gzVxb3IqcixY1nRg",
+      "source_location": "关卡 2 找需求实操中的销量与售价示例数据场景",
+      "method_id": "M16",
+      "content_class": "time_sensitive_claim",
+      "adoption": "exclude",
+      "target_stages": [
+        "F03"
+      ],
+      "target_artifacts": [
+        "research_findings"
+      ],
+      "reason": "教程中的具体订单量（如两万余单）与单价数字随时变化，不得入库作为一般事实。",
+      "evidence_boundary": "此类数字只能在调研现场重新抓取并标日期后作为当期观察。",
+      "freshness_requirement": "如需引用必须运行时重抓并标注抓取日期",
+      "material_ids": [
+        "external-tutorial-wechat-miniprogram-v1"
+      ]
+    },
+    {
+      "source_id": "S27",
+      "source_locator": "https://hk57gvlx7u.feishu.cn/docx/PopBdWeMwoKSsYxgnnXc65ean5c",
+      "source_location": "关卡 1 选词验证中的对比词数值与难度阈值场景",
+      "method_id": "M16",
+      "content_class": "time_sensitive_claim",
+      "adoption": "exclude",
+      "target_stages": [
+        "F03"
+      ],
+      "target_artifacts": [
+        "research_findings"
+      ],
+      "reason": "对比词量级（GPTs 一日搜索量）、KD 阈值区间与广告门槛数字会随时间失效。",
+      "evidence_boundary": "仅保留对比法思路，具体数值运行时重新测定。",
+      "freshness_requirement": "每次使用前用当前工具重新测定基准",
+      "material_ids": [
+        "external-tutorial-overseas-game-site-v1"
+      ]
+    }
+  ]
+}

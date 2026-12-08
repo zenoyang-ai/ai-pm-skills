@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="810" viewBox="0 0 1200 810" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<rect x="0" y="0" width="1200" height="810" fill="#FAFAFB"/>
+<defs>
+<marker id="a-control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1D4ED8"/></marker>
+<marker id="a-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker>
+</defs>
+<style>
+.n-box{fill:#FFFFFF;stroke:#C7D0DC;stroke-width:1.2}
+.n-title{fill:#1F2937;font-size:14px;font-weight:600}
+.n-desc{fill:#374151;font-size:11.5px}
+.n-rule{fill:#334155;font-size:10.5px}
+.n-box.primary{fill:#EAF2FF;stroke:#1D4ED8}
+.n-box.startend{fill:#EEF2F7;stroke:#64748B}
+.n-box.decision{fill:#FFFBEB;stroke:#D97706}
+.n-box.exception{fill:#FEF2F2;stroke:#DC2626}
+.n-box.rule_group{fill:#FFFFFF;stroke:#64748B;stroke-dasharray:4 3}
+.edge{fill:none;stroke-width:1.6}
+.edge.control{stroke:#1D4ED8}
+.edge.data{stroke:#64748B;stroke-dasharray:5 3}
+.edge.exception{stroke:#DC2626;stroke-dasharray:5 3}
+.edge.timeout{stroke:#D97706;stroke-dasharray:5 3}
+.edge.rollback{stroke:#DC2626;stroke-dasharray:6 3}
+.elabel{fill:#374151;font-size:10.5px}
+.clabel{fill:#FFFFFF;stroke:#C7D0DC}
+.lane-head{fill:#EEF2F7}
+.lane-title{fill:#1F2937;font-size:12.5px;font-weight:600}
+.lane-sub{fill:#334155;font-size:10.5px}
+.lane-panel{stroke:#C7D0DC;stroke-width:1}
+.phase{fill:none;stroke:#C7D0DC}
+.phase-title{fill:#334155;font-size:12px;font-weight:600}
+.phase-goal{fill:#374151;font-size:10.5px}
+.gtitle{fill:#1F2937;font-size:20px;font-weight:700}
+.refnote{fill:#334155;font-size:10.5px;font-weight:600}
+.layer-band{stroke:#C7D0DC;stroke-width:1}
+.layer-title{fill:#1F2937;font-size:12.0px;font-weight:600}
+.container{fill:none;rx:6}
+.cross-cutting{fill:#FFFBEB;stroke:#D97706;stroke-width:1;stroke-dasharray:6 3}
+.cross-title{fill:#B45309;font-size:10.5px;font-weight:600}
+</style>
+<g id="background">
+<rect x="0" y="90" width="1200" height="140" class="layer-band" data-layer="l1" fill="#EEF2F7" opacity="0.22"/>
+<text x="14" y="110" class="layer-title">接入层</text>
+<text x="14" y="126" class="lane-sub">入口与交互</text>
+<rect x="0" y="360" width="1200" height="140" class="layer-band" data-layer="l2" fill="#EEF2F7" opacity="0.22"/>
+<text x="14" y="380" class="layer-title">能力层</text>
+<text x="14" y="396" class="lane-sub">能力与编排</text>
+<rect x="0" y="630" width="1200" height="140" class="layer-band" data-layer="l3" fill="#EEF2F7" opacity="0.22"/>
+<text x="14" y="650" class="layer-title">数据层</text>
+<text x="14" y="666" class="lane-sub">存储与外部</text>
+<rect x="134.0" y="634.0" width="772.0" height="110.0" class="container c-module" data-container="c_data" data-kind="module" fill="#FAFAFB" stroke="#64748B" stroke-width="1.2" />
+<text x="146.0" y="652.0" class="lane-title">数据底座</text>
+
+<text x="24" y="38" class="gtitle">功能分层（修复无层级）</text>
+<text x="24" y="62" class="lane-sub" data-arch-sub="1" font-size="12">把平铺功能改造成有层级的架构</text>
+</g>
+<g id="edges">
+<path class="edge control" data-kind="control" data-relation-id="r_n_web__n_core" data-from="n_web" data-to="n_core" marker-end="url(#a-control)" d="M 240 188 L 240 228 L 346 228 L 346 354 L 520 354 L 520 372 L 520 402"/>
+<path class="edge control" data-kind="control" data-relation-id="r_n_core__n_a" data-from="n_core" data-to="n_a" marker-end="url(#a-control)" d="M 430 430 L 330 430"/>
+<path class="edge control" data-kind="control" data-relation-id="r_n_core__n_b" data-from="n_core" data-to="n_b" marker-end="url(#a-control)" d="M 610 430 L 710 430"/>
+<path class="edge data" data-kind="data" data-relation-id="r_n_core__n_db" data-from="n_core" data-to="n_db" marker-end="url(#a-data)" d="M 520 458 L 520 498 L 626 498 L 626 624 L 240 624 L 240 642 L 240 672"/>
+<g data-relation-id="r_n_core__n_db"><rect data-role="edge-label" data-relation-id="r_n_core__n_db" x="405.0" y="601" width="56.0" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="433" y="612" class="elabel" text-anchor="middle" font-size="11.5">读写</text></g>
+<path class="edge data" data-kind="data" data-relation-id="r_n_core__n_es" data-from="n_core" data-to="n_es" marker-end="url(#a-data)" d="M 610 430 L 648 430 L 648 608 L 520 608 L 520 642 L 520 672"/>
+<g data-relation-id="r_n_core__n_es"><rect data-role="edge-label" data-relation-id="r_n_core__n_es" x="620.0" y="522.0" width="56.0" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="648" y="533" class="elabel" text-anchor="middle" font-size="11.5">读写</text></g>
+<path class="edge data" data-kind="data" data-relation-id="r_n_core__n_ext" data-from="n_core" data-to="n_ext" marker-end="url(#a-data)" d="M 430 430 L 390 430 L 390 592 L 800 592 L 800 642 L 800 672"/>
+<g data-relation-id="r_n_core__n_ext"><rect data-role="edge-label" data-relation-id="r_n_core__n_ext" x="567.0" y="569" width="56.0" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="595" y="580" class="elabel" text-anchor="middle" font-size="11.5">调用</text></g>
+</g>
+<g id="nodes">
+<g class="node" data-id="n_web" data-type="ui" data-layer="l1">
+<rect x="150.0" y="132.0" width="180" height="56" rx="8" class="n-box "/>
+<text x="240" y="153.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">Web端</text>
+<text x="240" y="168.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">入口与交互</text>
+</g>
+<g class="node" data-id="n_api" data-type="service" data-layer="l1">
+<rect x="430.0" y="132.0" width="180" height="56" rx="8" class="n-box "/>
+<text x="520" y="153.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">API网关</text>
+<text x="520" y="168.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">入口与交互</text>
+</g>
+<g class="node" data-id="n_app" data-type="ui" data-layer="l1">
+<rect x="710.0" y="132.0" width="180" height="56" rx="8" class="n-box "/>
+<text x="800" y="153.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">客户端</text>
+<text x="800" y="168.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">入口与交互</text>
+</g>
+<g class="node" data-id="n_a" data-type="service" data-layer="l2">
+<rect x="150.0" y="402.0" width="180" height="56" rx="8" class="n-box "/>
+<text x="240" y="423.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">功能A</text>
+<text x="240" y="438.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">子能力</text>
+</g>
+<g class="node" data-id="n_core" data-type="service" data-layer="l2">
+<rect x="430.0" y="402.0" width="180" height="56" rx="8" class="n-box primary"/>
+<text x="520" y="423.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">能力中枢</text>
+<text x="520" y="438.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">调度与编排</text>
+</g>
+<g class="node" data-id="n_b" data-type="service" data-layer="l2">
+<rect x="710.0" y="402.0" width="180" height="56" rx="8" class="n-box "/>
+<text x="800" y="423.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">功能B</text>
+<text x="800" y="438.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">子能力</text>
+</g>
+<g class="node" data-id="n_db" data-type="data" data-layer="l3" data-container="c_data">
+<rect x="150.0" y="672.0" width="180" height="56" rx="8" class="n-box rule_group"/>
+<text x="240" y="693.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">主数据库</text>
+<text x="240" y="708.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">结构化存储</text>
+</g>
+<g class="node" data-id="n_es" data-type="data" data-layer="l3" data-container="c_data">
+<rect x="430.0" y="672.0" width="180" height="56" rx="8" class="n-box rule_group"/>
+<text x="520" y="693.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">检索库</text>
+<text x="520" y="708.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">全文 / AI 检索</text>
+</g>
+<g class="node" data-id="n_ext" data-type="service" data-layer="l3" data-container="c_data">
+<rect x="710.0" y="672.0" width="180" height="56" rx="8" class="n-box "/>
+<text x="800" y="693.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">外部服务</text>
+<text x="800" y="708.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">第三方依赖</text>
+</g>
+</g>
+</svg>

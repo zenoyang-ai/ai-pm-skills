@@ -1,0 +1,158 @@
+diagram:
+  type: architecture
+  presentation_grammar: capability_matrix
+  architecture_mode: product_capability
+  style: layered
+  title: AI 投研助手 · 产品架构总览
+  subtitle: 四层业务视图 · 横切合规风控与数据治理 · 面向研究与投资场景
+  target_surface: proposal
+  category: unseen
+layers:
+- id: L1
+  title: L1 · 研究交互与工作台层
+  groups:
+  - id: L1-A
+    title: 议题研究工作台
+    tag:
+      text: 入口
+      color: '#2563EB'
+    capabilities:
+    - title: 议题立项与跟踪
+    - title: 研报创作工作区
+    - title: 观点与草稿沉淀
+  - id: L1-B
+    title: 对话式研报助手
+    tag:
+      text: AI
+      color: '#8B5CF6'
+    capabilities:
+    - title: 自然语言财务问答
+    - title: 多轮论点追问
+    - title: 结论可信度说明
+  - id: L1-C
+    title: 推送与关注
+    tag:
+      text: UX
+      color: '#64748B'
+    capabilities:
+    - title: 行业 / 个股异动提醒
+    - title: 财报季日历
+    - title: 自选组合监控
+- id: L2
+  title: L2 · 研究分析与推理层
+  groups:
+  - id: L2-A
+    title: 数据洞察
+    tag:
+      text: AI
+      color: '#8B5CF6'
+    capabilities:
+    - title: 财务指标同比分析
+    - title: 产业链上下游传导
+    - title: 估值分位对比
+  - id: L2-B
+    title: 推理与建模
+    tag:
+      text: AI
+      color: '#8B5CF6'
+    capabilities:
+    - title: 多源论据链构建
+    - title: 情景假设推演
+    - title: 风险因子识别
+  - id: L2-C
+    title: 观点质检
+    tag:
+      text: 风控
+      color: '#EA580C'
+    capabilities:
+    - title: 事实一致性核查
+    - title: 时效性与更新提示
+    - title: 禁限词合规检查
+- id: L3
+  title: L3 · 工具与数据服务层
+  groups:
+  - id: L3-A
+    title: 研究报告生成
+    tag:
+      text: AI
+      color: '#8B5CF6'
+    capabilities:
+    - title: 结构化研报模板
+    - title: 图表自动生成
+    - title: 参考索引自动标注
+  - id: L3-B
+    title: 行情与智能体工具
+    tag:
+      text: 工具
+      color: '#64748B'
+    capabilities:
+    - title: 行情快照服务
+    - title: 财报解析智能体
+    - title: Wind / 券商数据适配
+  - id: L3-C
+    title: 投资动作支持
+    tag:
+      text: 集成
+      color: '#EA580C'
+    capabilities:
+    - title: 组合回测
+    - title: 风险敞口试算
+    - title: 下单前置校验
+- id: L4
+  title: L4 · 数据与合规底座层
+  groups:
+  - id: L4-A
+    title: 数据资产
+    tag:
+      text: 数据
+      color: '#64748B'
+    capabilities:
+    - title: 行情库 / 财报库
+    - title: 公告与新闻库
+    - title: 另类数据分析
+  - id: L4-B
+    title: 合规审计
+    tag:
+      text: 合规
+      color: '#EA580C'
+    capabilities:
+    - title: 全链路操作留痕
+    - title: 引用溯源登记
+    - title: 合规审批工作流
+  - id: L4-C
+    title: 评测与可观测
+    tag:
+      text: 质量
+      color: '#64748B'
+    capabilities:
+    - title: 研报质量盲评集
+    - title: Badcase 复盘池
+    - title: 服务可用性监控
+cross_cutting:
+  placement: right_rail
+  kind: product_rule
+  title: 合规风控 · 关键守门
+  items:
+  - title: ① 研报引用必溯源
+    sub: 关键数据须标注出处，禁止无依据断言
+    anchor_layer: L1
+  - title: ② 预测偏差标注
+    sub: 收益预测必须附置信区间与回撤假设
+    anchor_layer: L2
+  - title: ③ 内幕信息拦截
+    sub: 未公开敏感信息命中立即熔断
+    span_layers:
+    - L3
+  - title: ④ 高风险工具锁
+    sub: 下单类动作强制人工确认
+    span_layers:
+    - L2
+    - L3
+  - title: ⑤ 数据时效校验
+    sub: 引用行情自动标注时点与重算
+    anchor_layer: L4
+    emph: true
+mechanism: null
+dependency_edges: []
+_build:
+  canonical: unseen

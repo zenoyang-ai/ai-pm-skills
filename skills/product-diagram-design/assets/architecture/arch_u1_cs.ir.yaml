@@ -1,0 +1,146 @@
+diagram:
+  type: architecture
+  style: layered
+  architecture_mode: system_ai
+  layer_order:
+  - l_ux
+  - l_agent
+  - l_kb
+  - l_svc
+  target_surface: prd
+  title: AI 在线客服
+  subtitle: 从意图识别到答复与转工单的 Agent 链路
+  purpose: 从意图识别到答复与转工单的 Agent 链路
+  audience: 产品 / 研发 / 架构评审
+layers:
+- id: l_ux
+  label: 用户入口
+  note: 客服 / 工单
+- id: l_agent
+  label: 客服Agent
+  note: 意图识别 · 答复生成
+- id: l_kb
+  label: 知识服务
+  note: FAQ · 相似案例
+- id: l_svc
+  label: 业务与数据
+  note: 工单 · CRM · 消息
+components:
+- id: n_web
+  title: Web客服
+  kind: ui
+  layer: l_ux
+  container: null
+  responsibility: ''
+  importance: secondary
+- id: n_form
+  title: 工单表单
+  kind: ui
+  layer: l_ux
+  container: null
+  responsibility: ''
+  importance: secondary
+- id: n_intent
+  title: 意图识别
+  kind: agent
+  layer: l_agent
+  container: null
+  responsibility: ''
+  importance: secondary
+- id: n_ans
+  title: 答复生成
+  kind: agent
+  layer: l_agent
+  container: null
+  responsibility: ''
+  importance: secondary
+- id: n_turn
+  title: 转人工
+  kind: rule
+  layer: l_agent
+  container: null
+  responsibility: ''
+  importance: secondary
+- id: n_faq
+  title: FAQ 库
+  kind: data
+  layer: l_kb
+  container: null
+  responsibility: ''
+  importance: secondary
+- id: n_case
+  title: 相似案例
+  kind: data
+  layer: l_kb
+  container: null
+  responsibility: ''
+  importance: secondary
+- id: n_tikin
+  title: 工单系统
+  kind: service
+  layer: l_svc
+  container: null
+  responsibility: ''
+  importance: secondary
+- id: n_crm
+  title: CRM
+  kind: service
+  layer: l_svc
+  container: null
+  responsibility: ''
+  importance: secondary
+relations:
+- from: n_web
+  to: n_intent
+  kind: control
+  label: ''
+  direction: forward
+  type: control
+- from: n_web
+  to: n_ans
+  kind: control
+  label: ''
+  direction: forward
+  type: control
+- from: n_intent
+  to: n_ans
+  kind: data
+  label: 意图
+  direction: sideways
+  type: control
+- from: n_ans
+  to: n_faq
+  kind: data
+  label: 查询
+  direction: forward
+  type: control
+- from: n_ans
+  to: n_case
+  kind: data
+  label: 查询
+  direction: forward
+  type: control
+- from: n_ans
+  to: n_turn
+  kind: data
+  label: 置信低
+  direction: sideways
+  type: control
+- from: n_ans
+  to: n_form
+  kind: data
+  label: 建单
+  direction: backward
+  type: control
+- from: n_turn
+  to: n_tikin
+  kind: data
+  label: 转单
+  direction: forward
+  type: control
+- from: n_tikin
+  to: n_crm
+  kind: data
+  label: 关联
+  direction: sideways
+  type: control

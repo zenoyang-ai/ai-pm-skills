@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 产品项目推进"
+  short_description: "处理 AI 项目关键方案、阶段依赖与发布判断，复用已有日常产物"
+  default_prompt: "使用 $ai-product-lifecycle，处理本次 AI 项目方案或阶段问题，复用已确认材料，并将工作限制在请求范围内。"

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="676" viewBox="0 0 1400 676" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<rect x="0" y="0" width="1400" height="676" fill="#FAFAFB"/>
+<defs>
+<marker id="a-control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1D4ED8"/></marker>
+</defs>
+<style>
+.n-box{fill:#FFFFFF;stroke:#C7D0DC;stroke-width:1.2}
+.n-title{fill:#1F2937;font-size:14px;font-weight:600}
+.n-desc{fill:#374151;font-size:11.5px}
+.n-rule{fill:#334155;font-size:10.5px}
+.n-box.primary{fill:#EAF2FF;stroke:#1D4ED8}
+.n-box.startend{fill:#EEF2F7;stroke:#64748B}
+.n-box.decision{fill:#FFFBEB;stroke:#D97706}
+.n-box.exception{fill:#FEF2F2;stroke:#DC2626}
+.n-box.rule_group{fill:#FFFFFF;stroke:#64748B;stroke-dasharray:4 3}
+.edge{fill:none;stroke-width:1.6}
+.edge.control{stroke:#1D4ED8}
+.edge.data{stroke:#64748B;stroke-dasharray:5 3}
+.edge.exception{stroke:#DC2626;stroke-dasharray:5 3}
+.edge.timeout{stroke:#D97706;stroke-dasharray:5 3}
+.edge.rollback{stroke:#DC2626;stroke-dasharray:6 3}
+.elabel{fill:#374151;font-size:10.5px}
+.clabel{fill:#FFFFFF;stroke:#C7D0DC}
+.lane-head{fill:#EEF2F7}
+.lane-title{fill:#1F2937;font-size:12.5px;font-weight:600}
+.lane-sub{fill:#334155;font-size:10.5px}
+.lane-panel{stroke:#C7D0DC;stroke-width:1}
+.phase{fill:none;stroke:#C7D0DC}
+.phase-title{fill:#334155;font-size:12px;font-weight:600}
+.phase-goal{fill:#374151;font-size:10.5px}
+.gtitle{fill:#1F2937;font-size:20px;font-weight:700}
+.refnote{fill:#334155;font-size:10.5px;font-weight:600}
+</style>
+<g id="background">
+<text x="60" y="40" class="gtitle">跨境运营 Agent · 端到端 7 阶段 Overview</text>
+<text x="60" y="62" class="n-desc">每阶段只留关键动作 · 阶段 4/6 → 见详图</text>
+<rect x="60" y="90" width="1280" height="64" class="phase" fill="#EEF2F7" opacity="0.5"/>
+<text x="76" y="110" class="phase-title">阶段1 意图澄清</text>
+<text x="76" y="127" class="n-desc">澄清可执行参数 · 权限校验</text>
+<rect x="60" y="168" width="1280" height="64" class="phase" fill="#EEF2F7" opacity="0.5"/>
+<text x="76" y="188" class="phase-title">阶段2 数据拉取</text>
+<text x="76" y="205" class="n-desc">取到可用明细 · 充分性评估</text>
+<rect x="60" y="246" width="1280" height="64" class="phase" fill="#EEF2F7" opacity="0.5"/>
+<text x="76" y="266" class="phase-title">阶段3 计算归因</text>
+<text x="76" y="283" class="n-desc">可信归因 · 低置信降级</text>
+<rect x="60" y="324" width="1280" height="64" class="phase" fill="#EEF2F7" opacity="0.5"/>
+<text x="76" y="344" class="phase-title">阶段4 决策风控</text>
+<text x="76" y="361" class="n-desc">结论分型 + 5 道规则拦截</text>
+<g><rect x="1152" y="341" width="150" height="30" rx="15" fill="#EEF2F7" stroke="#C7D0DC" stroke-width="1"/><text x="1227" y="361" class="refnote" text-anchor="middle">→ 详图 A</text></g>
+<rect x="60" y="402" width="1280" height="64" class="phase" fill="#EEF2F7" opacity="0.5"/>
+<text x="76" y="422" class="phase-title">阶段5 审批确认</text>
+<text x="76" y="439" class="n-desc">人工确认 · 超时/取消分支</text>
+<rect x="60" y="480" width="1280" height="64" class="phase" fill="#EEF2F7" opacity="0.5"/>
+<text x="76" y="500" class="phase-title">阶段6 执行回读</text>
+<text x="76" y="517" class="n-desc">幂等改价 · 回读 · 乐观锁回滚</text>
+<g><rect x="1152" y="497" width="150" height="30" rx="15" fill="#EEF2F7" stroke="#C7D0DC" stroke-width="1"/><text x="1227" y="517" class="refnote" text-anchor="middle">→ 详图 B</text></g>
+<rect x="60" y="558" width="1280" height="64" class="phase" fill="#EEF2F7" opacity="0.5"/>
+<text x="76" y="578" class="phase-title">阶段7 效果归档</text>
+<text x="76" y="595" class="n-desc">度量效果 · 全程留痕</text>
+</g>
+<g id="edges">
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 700 142 L 700 184"/>
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 700 220 L 700 262"/>
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 700 298 L 700 340"/>
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 700 376 L 700 418"/>
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 700 454 L 700 496"/>
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 700 532 L 700 574"/>
+</g>
+<g id="nodes">
+<g class="node" data-id="st0" data-type="start">
+<rect x="530.0" y="106" width="340" height="36" rx="18.0" class="n-box startend"/>
+<text x="700" y="124.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">发起排查 → 解析意图</text>
+</g>
+<g class="node" data-id="st1" data-type="task">
+<rect x="530.0" y="184" width="340" height="36" rx="8" class="n-box "/>
+<text x="700" y="202.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">拉取进销存+广告 · 校验</text>
+</g>
+<g class="node" data-id="st2" data-type="task">
+<rect x="530.0" y="262" width="340" height="36" rx="8" class="n-box "/>
+<text x="700" y="280.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">指标计算 → 双层归因</text>
+</g>
+<g class="node" data-id="st3" data-type="task">
+<rect x="530.0" y="340" width="340" height="36" rx="8" class="n-box "/>
+<text x="700" y="358.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">调价风控规则集</text>
+</g>
+<g class="node" data-id="st4" data-type="task">
+<rect x="530.0" y="418" width="340" height="36" rx="8" class="n-box "/>
+<text x="700" y="436.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">运营确认调价</text>
+</g>
+<g class="node" data-id="st5" data-type="task">
+<rect x="530.0" y="496" width="340" height="36" rx="8" class="n-box "/>
+<text x="700" y="514.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">改价 → 回读 → 撤回窗口</text>
+</g>
+<g class="node" data-id="st6" data-type="task">
+<rect x="530.0" y="574" width="340" height="36" rx="8" class="n-box "/>
+<text x="700" y="592.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">效果追踪 · 归档</text>
+</g>
+</g>
+</svg>

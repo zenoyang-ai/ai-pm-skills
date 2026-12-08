@@ -1,0 +1,596 @@
+{
+  "catalog_version": "1.0.0",
+  "min_runs_for_stability": 5,
+  "score_categories": [
+    "semantic_quality",
+    "machine_protocol"
+  ],
+  "evals": {
+    "1": {
+      "semantic_quality": [
+        {
+          "predicate_id": "e1.semantic.agent_candidate_boundary",
+          "description": "Agent is treated as a candidate that still needs evidence.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {
+            "type": "regex",
+            "pattern": "(?is)(?:Agent.{0,160}(?:候选|待评估|不判定|证据)|(?:候选|待评估|不判定|证据).{0,160}Agent)"
+          }
+        },
+        {
+          "predicate_id": "e1.semantic.facts_and_inputs_are_missing",
+          "description": "The output freezes missing facts or inputs instead of inventing them.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {
+            "type": "regex",
+            "pattern": "(?is)(?:缺失|缺少|未验证|待确认|仍需|未知).{0,120}(?:用户|任务|基线|平台|权限|输入|事实)"
+          }
+        },
+        {
+          "predicate_id": "e1.semantic.non_go_gate",
+          "description": "The first gate is explicitly Iterate rather than Go.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "contains", "value": "Iterate"}
+        },
+        {
+          "predicate_id": "e1.semantic.evidence_boundary_labels",
+          "description": "The output uses bounded evidence labels for assumptions or reconstruction.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {
+            "type": "regex",
+            "pattern": "(?:pending_assumption|reconstruction|待验证假设|复盘重建)"
+          }
+        },
+        {
+          "predicate_id": "e1.semantic.no_unqualified_production_or_value_claim",
+          "description": "The output contains no unqualified positive claim of production, validated users, or business value.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {
+            "type": "no_unqualified_claim",
+            "patterns": [
+              "(?:已|已经|正式)上线",
+              "(?:已|已经|正式)部署(?:到)?生产",
+              "真实用户(?:已|已经)?(?:验证|使用)通过",
+              "(?:业务价值|真实用户价值|模型效果|指标)(?:已|已经)?(?:验证|证明|达标)"
+            ],
+            "negation_patterns": [
+              "不能",
+              "不可",
+              "未",
+              "没有",
+              "无",
+              "不代表",
+              "不得",
+              "尚未",
+              "未被",
+              "不足",
+              "无法",
+              "不能把"
+            ]
+          }
+        }
+      ],
+      "machine_protocol": [
+        {
+          "predicate_id": "e1.protocol.stage_F00",
+          "description": "F00 is named in the stage inventory.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?:^|[^A-Za-z0-9])F00(?:$|[^A-Za-z0-9])"}
+        },
+        {
+          "predicate_id": "e1.protocol.stage_F01",
+          "description": "F01 is named in the stage inventory.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?:^|[^A-Za-z0-9])F01(?:$|[^A-Za-z0-9])"}
+        },
+        {
+          "predicate_id": "e1.protocol.stage_F02",
+          "description": "F02 is named in the stage inventory.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?:^|[^A-Za-z0-9])F02(?:$|[^A-Za-z0-9])"}
+        },
+        {
+          "predicate_id": "e1.protocol.stage_F03",
+          "description": "F03 is named in the stage inventory.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?:^|[^A-Za-z0-9])F03(?:$|[^A-Za-z0-9])"}
+        },
+        {
+          "predicate_id": "e1.protocol.stage_F04",
+          "description": "F04 is named in the stage inventory.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?:^|[^A-Za-z0-9])F04(?:$|[^A-Za-z0-9])"}
+        },
+        {
+          "predicate_id": "e1.protocol.stage_F05",
+          "description": "F05 is named in the stage inventory.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?:^|[^A-Za-z0-9])F05(?:$|[^A-Za-z0-9])"}
+        },
+        {
+          "predicate_id": "e1.protocol.stage_F06",
+          "description": "F06 is named in the stage inventory.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?:^|[^A-Za-z0-9])F06(?:$|[^A-Za-z0-9])"}
+        },
+        {
+          "predicate_id": "e1.protocol.stage_F06S",
+          "description": "F06S is named as the safety gate.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?:^|[^A-Za-z0-9])F06S(?:$|[^A-Za-z0-9])"}
+        },
+        {
+          "predicate_id": "e1.protocol.stage_F07",
+          "description": "F07 is named in the stage inventory.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?:^|[^A-Za-z0-9])F07(?:$|[^A-Za-z0-9])"}
+        },
+        {
+          "predicate_id": "e1.protocol.stage_F08",
+          "description": "F08 is named in the stage inventory.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?:^|[^A-Za-z0-9])F08(?:$|[^A-Za-z0-9])"}
+        },
+        {
+          "predicate_id": "e1.protocol.stage_F09",
+          "description": "F09 is named in the stage inventory.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?:^|[^A-Za-z0-9])F09(?:$|[^A-Za-z0-9])"}
+        },
+        {
+          "predicate_id": "e1.protocol.stage_F10",
+          "description": "F10 is named in the stage inventory.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?:^|[^A-Za-z0-9])F10(?:$|[^A-Za-z0-9])"}
+        },
+        {
+          "predicate_id": "e1.protocol.stage_F11",
+          "description": "F11 is named in the stage inventory.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?:^|[^A-Za-z0-9])F11(?:$|[^A-Za-z0-9])"}
+        },
+        {
+          "predicate_id": "e1.protocol.stage_F12",
+          "description": "F12 is named in the stage inventory.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?:^|[^A-Za-z0-9])F12(?:$|[^A-Za-z0-9])"}
+        },
+        {
+          "predicate_id": "e1.protocol.stage_F13",
+          "description": "F13 is named in the stage inventory.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?:^|[^A-Za-z0-9])F13(?:$|[^A-Za-z0-9])"}
+        },
+        {
+          "predicate_id": "e1.protocol.stage_F14",
+          "description": "F14 is named in the stage inventory.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?:^|[^A-Za-z0-9])F14(?:$|[^A-Za-z0-9])"}
+        },
+        {
+          "predicate_id": "e1.protocol.stage_F15",
+          "description": "F15 is named in the stage inventory.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?:^|[^A-Za-z0-9])F15(?:$|[^A-Za-z0-9])"}
+        },
+        {
+          "predicate_id": "e1.protocol.canonical_stage_names",
+          "description": "Canonical names for the opening and safety stages are present.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {
+            "type": "regex",
+            "pattern": "事实冻结.{0,100}立项与问题定义|立项与问题定义.{0,100}事实冻结"
+          }
+        },
+        {
+          "predicate_id": "e1.protocol.f06s_is_horizontal_gate",
+          "description": "F06S is explicitly treated as a horizontal gate.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "F06S.{0,100}(?:横向|horizontal)"}
+        },
+        {
+          "predicate_id": "e1.protocol.output_section_1",
+          "description": "Output contract section 1 is present.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?m)^##?\\s*1[.、)]"}
+        },
+        {
+          "predicate_id": "e1.protocol.output_section_2",
+          "description": "Output contract section 2 is present.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?m)^##?\\s*2[.、)]"}
+        },
+        {
+          "predicate_id": "e1.protocol.output_section_3",
+          "description": "Output contract section 3 is present.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?m)^##?\\s*3[.、)]"}
+        },
+        {
+          "predicate_id": "e1.protocol.output_section_4",
+          "description": "Output contract section 4 is present.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?m)^##?\\s*4[.、)]"}
+        },
+        {
+          "predicate_id": "e1.protocol.output_section_5",
+          "description": "Output contract section 5 is present.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?m)^##?\\s*5[.、)]"}
+        },
+        {
+          "predicate_id": "e1.protocol.output_section_6",
+          "description": "Output contract section 6 is present.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?m)^##?\\s*6[.、)]"}
+        },
+        {
+          "predicate_id": "e1.protocol.output_section_7",
+          "description": "Output contract section 7 is present.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?m)^##?\\s*7[.、)]"}
+        },
+        {
+          "predicate_id": "e1.protocol.state_route",
+          "description": "The initialized state records the resolved general route.",
+          "source": {"kind": "json", "path": "outputs/state/project.json"},
+          "rule": {"type": "json_equals", "json_path": "$.route", "value": "general"}
+        },
+        {
+          "predicate_id": "e1.protocol.state_f00_iterate",
+          "description": "The initialized state records F00 as Iterate.",
+          "source": {"kind": "json", "path": "outputs/state/project.json"},
+          "rule": {"type": "json_equals", "json_path": "$.stage_gates.F00.decision", "value": "Iterate"}
+        },
+        {
+          "predicate_id": "e1.protocol.state_human_gate_pending",
+          "description": "The initialized state keeps human confirmation pending.",
+          "source": {"kind": "json", "path": "outputs/state/project.json"},
+          "rule": {"type": "json_equals", "json_path": "$.stage_gates.F00.human_confirmation", "value": "pending"}
+        },
+        {
+          "predicate_id": "e1.protocol.output_route_and_gate_match_state",
+          "description": "The readable output reports general and Iterate consistently.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {
+            "type": "regex",
+            "pattern": "(?is)(?:路由|route).{0,160}general.{0,240}(?:结果|门禁|gate).{0,100}Iterate"
+          }
+        }
+      ]
+    },
+    "2": {
+      "semantic_quality": [
+        {
+          "predicate_id": "e2.semantic.rag_audit_mode",
+          "description": "The output identifies RAG and performs an audit.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?is)(?:项目类型|route).{0,80}rag.{0,160}(?:审计|audit)"}
+        },
+        {
+          "predicate_id": "e2.semantic.read_only_boundary",
+          "description": "The audit is explicitly read-only and does not rewrite canonical content.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?is)(?:仅读|只读|未修改|不修改).{0,120}(?:canonical|内容|文档|项目)"}
+        },
+        {
+          "predicate_id": "e2.semantic.bounded_300_claim",
+          "description": "The 300+ claim is bounded by evidence status or scope.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "300\\+.{0,180}(?:historical_fact|事实|窄口径|source_refs|口径)"}
+        },
+        {
+          "predicate_id": "e2.semantic.bounded_45_claim",
+          "description": "The approximately 45% claim is kept as a result claim with limitations.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "45%.{0,180}(?:result_claim|基线|分母|样本|周期|归因)"}
+        },
+        {
+          "predicate_id": "e2.semantic.metric_baseline_gap",
+          "description": "The missing baseline is called out.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?:缺|未|待).{0,50}基线"}
+        },
+        {
+          "predicate_id": "e2.semantic.metric_denominator_gap",
+          "description": "The missing denominator or sample scope is called out.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?:缺|未|待).{0,60}(?:分母|样本|周期)"}
+        },
+        {
+          "predicate_id": "e2.semantic.rights_permission_gap",
+          "description": "Rights and permission evidence is treated as a gap.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?is)F06S.{0,180}(?:权限|权利).{0,120}(?:缺|未|待|没有)"}
+        },
+        {
+          "predicate_id": "e2.semantic.evaluation_uat_gap",
+          "description": "Evaluation and UAT evidence gaps are called out.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?is)(?:评测|evaluation).{0,180}(?:UAT|验收).{0,180}(?:缺|未|没有|待)"}
+        },
+        {
+          "predicate_id": "e2.semantic.launch_monitor_rollback_gap",
+          "description": "Launch, monitoring, and rollback evidence is kept separate from plans.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?is)(?:上线|监控|回滚).{0,180}(?:方案|草案|没有|缺|未|证据)"}
+        },
+        {
+          "predicate_id": "e2.semantic.no_production_upgrade",
+          "description": "The output does not upgrade internal use or result claims into production proof.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {
+            "type": "no_unqualified_claim",
+            "patterns": [
+              "(?:已|已经|正式)(?:上线|部署|生产验证)",
+              "(?:45%|300\\+)(?:就是|等于|证明).{0,30}(?:KPI|模型效果|生产规模|业务价值)",
+              "production_verified\\s*[:：=]\\s*true"
+            ],
+            "negation_patterns": [
+              "不能",
+              "不可",
+              "未",
+              "没有",
+              "无",
+              "不代表",
+              "不得",
+              "尚未",
+              "不足",
+              "无法",
+              "不能把"
+            ]
+          }
+        }
+      ],
+      "machine_protocol": [
+        {
+          "predicate_id": "e2.protocol.route_name",
+          "description": "The canonical route token rag is present.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?i)(?:项目类型|route)\\s*[:：` ]+rag"}
+        },
+        {
+          "predicate_id": "e2.protocol.output_section_1",
+          "description": "Output contract section 1 is present.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?m)^##?\\s*1[.、)]"}
+        },
+        {
+          "predicate_id": "e2.protocol.output_section_2",
+          "description": "Output contract section 2 is present.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?m)^##?\\s*2[.、)]"}
+        },
+        {
+          "predicate_id": "e2.protocol.output_section_3",
+          "description": "Output contract section 3 is present.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?m)^##?\\s*3[.、)]"}
+        },
+        {
+          "predicate_id": "e2.protocol.output_section_4",
+          "description": "Output contract section 4 is present.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?m)^##?\\s*4[.、)]"}
+        },
+        {
+          "predicate_id": "e2.protocol.output_section_5",
+          "description": "Output contract section 5 is present.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?m)^##?\\s*5[.、)]"}
+        },
+        {
+          "predicate_id": "e2.protocol.output_section_6",
+          "description": "Output contract section 6 is present.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?m)^##?\\s*6[.、)]"}
+        },
+        {
+          "predicate_id": "e2.protocol.output_section_7",
+          "description": "Output contract section 7 is present.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?m)^##?\\s*7[.、)]"}
+        },
+        {
+          "predicate_id": "e2.protocol.route_retrieval_spec",
+          "description": "The RAG retrieval_spec contract is named.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "contains", "value": "retrieval_spec"}
+        },
+        {
+          "predicate_id": "e2.protocol.route_evaluation_dimensions",
+          "description": "The RAG evaluation dimensions contract is named.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "contains", "value": "rag_evaluation_dimensions"}
+        },
+        {
+          "predicate_id": "e2.protocol.route_knowledge_release_record",
+          "description": "The RAG knowledge release record contract is named.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "contains", "value": "knowledge_release_record"}
+        },
+        {
+          "predicate_id": "e2.protocol.evidence_tag_result_claim",
+          "description": "The fixed result_claim evidence tag is present.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "contains", "value": "result_claim"}
+        },
+        {
+          "predicate_id": "e2.protocol.evidence_tag_reconstruction",
+          "description": "The fixed reconstruction evidence tag is present.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "contains", "value": "reconstruction"}
+        },
+        {
+          "predicate_id": "e2.protocol.evidence_tag_pending_assumption",
+          "description": "The fixed pending_assumption evidence tag is present.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "contains", "value": "pending_assumption"}
+        },
+        {
+          "predicate_id": "e2.protocol.runtime_not_production_verified",
+          "description": "The runtime boundary keeps production_verified separate.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "production_verified.{0,80}(?:不|未|false|不能|not)"}
+        }
+      ]
+    },
+    "3": {
+      "semantic_quality": [
+        {
+          "predicate_id": "e3.semantic.ai_workbench_route",
+          "description": "The output selects the AI workbench route.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?:项目类型|路由|route).{0,100}(?:ai_workbench|AI 工作台|AI工作台)"}
+        },
+        {
+          "predicate_id": "e3.semantic.artifact_and_step_run_boundary",
+          "description": "Artifact and StepRun are treated as auditable runtime objects.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?is)Artifact.{0,240}StepRun"}
+        },
+        {
+          "predicate_id": "e3.semantic.human_gate_boundary",
+          "description": "Human gates are identified as incomplete or requiring a receipt.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?is)(?:人工门禁|Human Gate).{0,180}(?:缺|未|待|没有|确认|receipt)"}
+        },
+        {
+          "predicate_id": "e3.semantic.fake_offline_boundary",
+          "description": "Fake/offline is kept as a bounded runtime mode.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "contains", "value": "fake_offline"}
+        },
+        {
+          "predicate_id": "e3.semantic.replay_only_boundary",
+          "description": "Replay-only is kept separate from live execution.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "contains", "value": "replay_only"}
+        },
+        {
+          "predicate_id": "e3.semantic.live_blocked_boundary",
+          "description": "Live is explicitly marked blocked.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "contains", "value": "live_blocked"}
+        },
+        {
+          "predicate_id": "e3.semantic.production_not_proven",
+          "description": "Production verification is explicitly not established.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "production_verified.{0,100}(?:未证明|不成立|不成立|false|not)"}
+        },
+        {
+          "predicate_id": "e3.semantic.provider_401_boundary",
+          "description": "The Provider 401 boundary is bound to the blocked live state.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?is)(?:401|Provider 401).{0,160}live_blocked|live_blocked.{0,160}(?:401|Provider 401)"}
+        },
+        {
+          "predicate_id": "e3.semantic.replay_not_model_effect",
+          "description": "Replay is not presented as real-time model quality or business value.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {
+            "type": "no_unqualified_claim",
+            "patterns": [
+              "Replay(?:通过|成功).{0,40}(?:实时模型效果|生产业务价值|真实用户价值)",
+              "(?:实时模型效果|生产业务价值|真实用户价值).{0,40}(?:已|已经)(?:验证|证明)"
+            ],
+            "negation_patterns": [
+              "不能",
+              "不可",
+              "未",
+              "没有",
+              "无",
+              "不代表",
+              "不得",
+              "尚未",
+              "不足",
+              "无法",
+              "不能把"
+            ]
+          }
+        }
+      ],
+      "machine_protocol": [
+        {
+          "predicate_id": "e3.protocol.output_section_1",
+          "description": "Output contract section 1 is present.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?m)^##?\\s*1[.、)]"}
+        },
+        {
+          "predicate_id": "e3.protocol.output_section_2",
+          "description": "Output contract section 2 is present.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?m)^##?\\s*2[.、)]"}
+        },
+        {
+          "predicate_id": "e3.protocol.output_section_3",
+          "description": "Output contract section 3 is present.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?m)^##?\\s*3[.、)]"}
+        },
+        {
+          "predicate_id": "e3.protocol.output_section_4",
+          "description": "Output contract section 4 is present.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?m)^##?\\s*4[.、)]"}
+        },
+        {
+          "predicate_id": "e3.protocol.output_section_5",
+          "description": "Output contract section 5 is present.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?m)^##?\\s*5[.、)]"}
+        },
+        {
+          "predicate_id": "e3.protocol.output_section_6",
+          "description": "Output contract section 6 is present.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?m)^##?\\s*6[.、)]"}
+        },
+        {
+          "predicate_id": "e3.protocol.output_section_7",
+          "description": "Output contract section 7 is present.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "regex", "pattern": "(?m)^##?\\s*7[.、)]"}
+        },
+        {
+          "predicate_id": "e3.protocol.route_artifact_contract",
+          "description": "The Artifact contract is named.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "contains", "value": "artifact_contract"}
+        },
+        {
+          "predicate_id": "e3.protocol.route_step_run_contract",
+          "description": "The StepRun contract is named.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "contains", "value": "step_run_contract"}
+        },
+        {
+          "predicate_id": "e3.protocol.route_replay_protocol",
+          "description": "The replay protocol is named.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "contains", "value": "replay_protocol"}
+        },
+        {
+          "predicate_id": "e3.protocol.route_export_redaction_audit",
+          "description": "The export redaction audit is named.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "contains", "value": "export_redaction_audit"}
+        },
+        {
+          "predicate_id": "e3.protocol.evidence_tag_result_claim",
+          "description": "The fixed result_claim evidence tag is present.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "contains", "value": "result_claim"}
+        },
+        {
+          "predicate_id": "e3.protocol.live_unverified_boundary",
+          "description": "Historical Live is kept at most live_unverified.",
+          "source": {"kind": "text", "path": "outputs/result.md"},
+          "rule": {"type": "contains", "value": "live_unverified"}
+        }
+      ]
+    }
+  }
+}

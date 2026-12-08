@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="950" viewBox="0 0 1400 950">
+  <defs>
+    <filter id="cs" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+    <marker id="ag" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#ef4444"/>
+    </marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#ea580c"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; }
+      .tt  { font-size:22px; font-weight:800; fill:#0f172a; text-anchor:middle; }
+      .ts  { font-size:11px; fill:#64748b; text-anchor:middle; }
+      .lh  { font-size:14px; font-weight:700; text-anchor:middle; dominant-baseline:middle; }
+      .ls  { font-size:10.5px; fill:#64748b; text-anchor:middle; dominant-baseline:middle; }
+      .pn2 { font-size:11px; font-weight:700; fill:#334155; }
+      .pg  { font-size:10.5px; fill:#64748b; }
+      .bt  { font-size:12.5px; font-weight:700; fill:#1e293b; text-anchor:middle; dominant-baseline:middle; }
+      .bd  { font-size:10.5px; fill:#64748b; text-anchor:middle; dominant-baseline:middle; }
+      .dt  { font-size:12px; font-weight:700; fill:#92400e; text-anchor:middle; dominant-baseline:middle; }
+      .dd  { font-size:10.5px; font-weight:500; fill:#b45309; text-anchor:middle; dominant-baseline:middle; }
+      .el  { font-size:10.5px; font-weight:600; text-anchor:middle; dominant-baseline:middle; }
+      .sb  { font-size:10.5px; font-weight:700; fill:#ffffff; text-anchor:middle; dominant-baseline:middle; }
+      .ref { font-size:10.5px; fill:#7c3aed; font-weight:600; text-anchor:middle; dominant-baseline:middle; font-style:italic; }
+      .lg  { font-size:10.5px; fill:#334155; }
+      .cg  { fill:none; stroke:#64748b; stroke-width:1.8; marker-end:url(#ag); }
+      .cb  { fill:none; stroke:#2563eb; stroke-width:2; marker-end:url(#ab); }
+      .erd { fill:none; stroke:#ef4444; stroke-width:1.8; stroke-dasharray:5 3; marker-end:url(#ar); }
+      .otd { fill:none; stroke:#ea580c; stroke-width:1.8; stroke-dasharray:5 3; marker-end:url(#ao); }
+      .dta { fill:none; stroke:#94a3b8; stroke-width:1.8; stroke-dasharray:5 3; marker-end:url(#ag); }
+    </style>
+  </defs>  <rect width="1400" height="950" fill="#f8fafc"/>
+  <text x="700" y="34" class="tt">阶段 4 · 决策与风控 · 详图 A</text>
+  <text x="700" y="54" class="ts">归因结论分型 → 调价风控规则引擎（5 道检查）→ 通过或拦截 · 入口：阶段 3 置信度达标</text>
+  <rect x="100" y="72" width="360" height="798" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <rect x="100" y="72" width="360" height="44" rx="8" fill="#eff6ff"/>
+  <rect x="100" y="110" width="360" height="6" fill="#eff6ff"/>
+  <line x1="100" y1="116" x2="460" y2="116" stroke="#bfdbfe" stroke-width="1.2"/>
+  <text x="280" y="88" class="lh" fill="#1e40af">1 · 一线运营人员</text>
+  <text x="280" y="104" class="ls">拦截告警 · 补货建议</text>
+  <rect x="480" y="72" width="360" height="798" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <rect x="480" y="72" width="360" height="44" rx="8" fill="#eff6ff"/>
+  <rect x="480" y="110" width="360" height="6" fill="#eff6ff"/>
+  <line x1="480" y1="116" x2="840" y2="116" stroke="#bfdbfe" stroke-width="1.2"/>
+  <text x="660" y="88" class="lh" fill="#1e40af">2 · Agent 编排引擎</text>
+  <text x="660" y="104" class="ls">归因结论分型</text>
+  <rect x="860" y="72" width="360" height="798" rx="8" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.2"/>
+  <rect x="860" y="72" width="360" height="44" rx="8" fill="#f0fdf4"/>
+  <rect x="860" y="110" width="360" height="6" fill="#f0fdf4"/>
+  <line x1="860" y1="116" x2="1220" y2="116" stroke="#bbf7d0" stroke-width="1.2"/>
+  <text x="1040" y="88" class="lh" fill="#166534">3 · 确定性计算层</text>
+  <text x="1040" y="104" class="ls">规则引擎逐项检查</text>
+  <rect x="50" y="116" width="1300" height="26" rx="4" fill="#f1f5f9"/>
+  <rect x="50" y="116" width="4" height="26" fill="#ea580c"/>
+  <text x="62" y="129" class="pn2">阶段 4 · 决策与风控</text>
+  <text x="360" y="129" class="pg">目标：结论分型 + 规则引擎 5 道拦截</text>
+  <text x="660" y="158" class="el" fill="#64748b" text-anchor="middle">↓ 来自阶段 3（置信度达标）</text>
+  <rect x="612" y="144" width="96" height="18" rx="9" fill="#7c3aed"/>
+  <text x="660" y="153" class="sb">⏸ 状态机进入</text>
+  <polygon points="660,146 765,180 660,214 555,180" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="660" y="174" class="dt">归因结论类型？</text>
+  <text x="660" y="190" class="dd">断货 / 价格问题 / 无异常</text>
+  <path d="M 555 180 L 420 180" class="cb"/>
+  <rect x="460" y="170" width="50" height="20" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="485" y="180" class="el" fill="#2563eb">无异常</text>
+  <rect x="140" y="161" width="280" height="38" rx="19" fill="#16a34a" stroke="#15803d" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="280" y="180" class="bt" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">✓ 已成功：排查完成</text>
+  <path d="M 660 214 L 660 228 L 280 228 L 280 240" class="cb"/>
+  <rect x="440" y="218" width="50" height="20" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="465" y="228" class="el" fill="#2563eb">断货</text>
+  <rect x="140" y="240" width="280" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="280" y="255" class="bt">产出补货 / 调拨建议</text>
+  <text x="280" y="271" class="bd">对接采购 · 在途 ATP</text>
+  <path d="M 280 284 L 280 304" class="cg"/>
+  <rect x="140" y="304" width="280" height="38" rx="19" fill="#16a34a" stroke="#15803d" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="280" y="323" class="bt" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">✓ 已成功：补货已产出</text>
+  <rect x="900" y="158" width="280" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="1040" y="173" class="bt">生成调价建议</text>
+  <text x="1040" y="189" class="bd">方向 · 幅度 · 含保本/竞品参考</text>
+  <path d="M 765 180 L 900 180" class="cb"/>
+  <rect x="770" y="170" width="62" height="20" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="801" y="180" class="el" fill="#2563eb">价格问题</text>
+  <rect x="900" y="230" width="280" height="40" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="1040" y="243" class="bt">R1 · 保本价检查</text>
+  <text x="1040" y="259" class="bd">新价 ≥ 成本×(1+利润底线)</text>
+  <rect x="900" y="284" width="280" height="40" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="1040" y="297" class="bt">R2 · 竞品区间检查</text>
+  <text x="1040" y="313" class="bd">新价在竞品均价 ±15% 内</text>
+  <path d="M 1040 270 L 1040 284" class="cg"/>
+  <rect x="900" y="338" width="280" height="40" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="1040" y="351" class="bt">R3 · 方向一致检查</text>
+  <text x="1040" y="367" class="bd">方向与归因结论一致</text>
+  <path d="M 1040 324 L 1040 338" class="cg"/>
+  <rect x="900" y="392" width="280" height="40" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="1040" y="405" class="bt">R4 · 频控检查</text>
+  <text x="1040" y="421" class="bd">同 SKU 24h ≤ 3 次</text>
+  <path d="M 1040 378 L 1040 392" class="cg"/>
+  <rect x="900" y="446" width="280" height="40" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="1040" y="459" class="bt">R5 · 幅度检查</text>
+  <text x="1040" y="475" class="bd">单次幅度 ≤ ±20%</text>
+  <path d="M 1040 432 L 1040 446" class="cg"/>
+  <path d="M 1040 202 L 1040 230" class="cg"/>
+  <rect x="140" y="420" width="280" height="44" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="280" y="435" class="bt">拦截改价并告警</text>
+  <text x="280" y="451" class="bd">附违反项 · 建议转人工</text>
+  <path d="M 900 358 L 760 358 L 760 442 L 420 442" class="erd"/>
+  <rect x="660" y="348" width="80" height="20" rx="4" fill="#ffffff" stroke="#ef4444" stroke-width="1"/>
+  <text x="700" y="358" class="el" fill="#ef4444">任一违反</text>
+  <path d="M 280 464 L 280 488" class="cg"/>
+  <rect x="140" y="488" width="280" height="38" rx="19" fill="#ef4444" stroke="#dc2626" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="280" y="507" class="bt" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">✕ 已失败：超限拦截</text>
+  <path d="M 1040 486 L 1040 506" class="cb"/>
+  <rect x="1044" y="492" width="100" height="20" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="1094" y="502" class="el" fill="#2563eb">5 项全部通过</text>
+  <rect x="900" y="506" width="280" height="38" rx="19" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="1040" y="525" class="bt" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">→ 已成功：进入阶段 5 审批</text>
+  <rect x="50" y="850" width="1300" height="96" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="50" y="850" width="1300" height="24" rx="8" fill="#f1f5f9"/>
+  <line x1="50" y1="874" x2="1350" y2="874" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="66" y="864" class="pn2">图例</text>
+  <line x1="70" y1="894" x2="114" y2="894" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ab)"/>
+  <text x="122" y="894" class="lg">控制流（跨道调度）</text>
+  <line x1="260" y1="894" x2="304" y2="894" stroke="#64748b" stroke-width="1.8" marker-end="url(#ag)"/>
+  <text x="312" y="894" class="lg">同泳道流转</text>
+  <line x1="400" y1="894" x2="444" y2="894" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#ag)"/>
+  <text x="452" y="894" class="lg">数据回传</text>
+  <line x1="545" y1="894" x2="589" y2="894" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+  <text x="597" y="894" class="lg">违规拦截</text>
+  <rect x="70" y="909" width="68" height="18" rx="9" fill="#7c3aed"/>
+  <text x="104" y="918" class="sb">⏸ 等待</text>
+  <text x="148" y="918" class="lg">状态机挂起点</text>
+  <rect x="252" y="909" width="40" height="18" rx="9" fill="#16a34a"/>
+  <text x="272" y="918" class="sb">规则</text>
+  <text x="302" y="918" class="lg">确定性规则节点</text>
+  <polygon points="430,911 437,918 430,925 423,918" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <text x="480" y="918" class="lg">业务判断（网关）</text>
+  <text x="610" y="918" class="lg" font-weight="600">终态：</text>
+  <text x="660" y="918" class="lg" fill="#16a34a">✓ 已成功</text>
+  <text x="730" y="918" class="lg" fill="#dc2626">✕ 已失败</text>
+  <text x="800" y="918" class="lg" fill="#475569">✕ 已取消</text>
+  <text x="875" y="918" class="lg" fill="#16a34a">✓ 已回滚</text>
+  <text x="950" y="918" class="lg" fill="#64748b">⏸ 转人工</text>
+</svg>

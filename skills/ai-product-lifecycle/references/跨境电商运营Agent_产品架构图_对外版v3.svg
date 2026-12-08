@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1250" viewBox="0 0 1440 1250">
+  <style>
+    text { font-family: 'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif; }
+  </style>
+  <rect x="0" y="0" width="1440" height="1250" fill="#FFFFFF"/>
+
+  <!-- 标题 -->
+  <text x="720" y="46" font-size="23" font-weight="700" fill="#0F172A" text-anchor="middle">跨境电商运营 Agent · 产品架构图</text>
+  <text x="720" y="74" font-size="13" fill="#64748B" text-anchor="middle">四层分层架构 × 横切安全治理 · 从用户触达、业务闭环、智能编排到数据集成</text>
+
+  <!-- ============ L1 用户触达与交互层 ============ -->
+  <rect x="50" y="104" width="1130" height="222" rx="12" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <path d="M50 116 Q50 104 62 104 L1168 104 Q1180 104 1180 116 L1180 148 L50 148 Z" fill="#3B82F6"/>
+  <text x="72" y="132" font-size="15" font-weight="700" fill="#FFFFFF">L1 · 用户触达与交互层</text>
+  <text x="1158" y="131" font-size="10.5" fill="#FFFFFF" opacity="0.85" text-anchor="end">User Touchpoints &amp; Interaction</text>
+
+  <text x="245" y="174" font-size="13" font-weight="700" fill="#1E293B" text-anchor="middle">A · 运营工作台</text>
+  <rect x="70" y="188" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#BFDBFE"/>
+  <text x="245" y="209" font-size="12.5" fill="#334155" text-anchor="middle">核心指标看板</text>
+  <rect x="70" y="230" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#BFDBFE"/>
+  <text x="245" y="251" font-size="12.5" fill="#334155" text-anchor="middle">库存 · 广告监控大盘</text>
+  <rect x="70" y="272" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#BFDBFE"/>
+  <text x="245" y="293" font-size="12.5" fill="#334155" text-anchor="middle">异常预警与任务管理</text>
+
+  <text x="615" y="174" font-size="13" font-weight="700" fill="#1E293B" text-anchor="middle">B · 智能助手</text>
+  <rect x="440" y="188" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#BFDBFE"/>
+  <text x="615" y="209" font-size="12.5" fill="#334155" text-anchor="middle">自然语言问数与查询</text>
+  <rect x="440" y="230" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#BFDBFE"/>
+  <text x="615" y="251" font-size="12.5" fill="#334155" text-anchor="middle">诊断结论解读</text>
+  <rect x="440" y="272" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#BFDBFE"/>
+  <text x="615" y="293" font-size="12.5" fill="#334155" text-anchor="middle">行动建议推送</text>
+
+  <text x="985" y="174" font-size="13" font-weight="700" fill="#1E293B" text-anchor="middle">C · HITL 人机审批</text>
+  <rect x="810" y="188" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#BFDBFE"/>
+  <text x="985" y="209" font-size="12.5" fill="#334155" text-anchor="middle">调价审批卡片</text>
+  <rect x="810" y="230" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#BFDBFE"/>
+  <text x="985" y="251" font-size="12.5" fill="#334155" text-anchor="middle">一键批准 / 驳回</text>
+  <rect x="810" y="272" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#BFDBFE"/>
+  <text x="985" y="293" font-size="12.5" fill="#334155" text-anchor="middle">执行结果回执</text>
+
+  <text x="615" y="342" font-size="13" fill="#94A3B8" text-anchor="middle">▼</text>
+
+  <!-- ============ L2 业务功能与任务闭环层 ============ -->
+  <rect x="50" y="348" width="1130" height="222" rx="12" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <path d="M50 360 Q50 348 62 348 L1168 348 Q1180 348 1180 360 L1180 392 L50 392 Z" fill="#10B981"/>
+  <text x="72" y="376" font-size="15" font-weight="700" fill="#FFFFFF">L2 · 业务功能与任务闭环层</text>
+  <text x="1158" y="375" font-size="10.5" fill="#FFFFFF" opacity="0.85" text-anchor="end">Business Capabilities &amp; Task Loop</text>
+
+  <text x="235" y="418" font-size="13" font-weight="700" fill="#1E293B" text-anchor="middle">A · 指标计算</text>
+  <rect x="296" y="404" width="40" height="18" rx="9" fill="#475569"/>
+  <text x="316" y="417" font-size="10.5" fill="#FFFFFF" text-anchor="middle">规则</text>
+  <rect x="70" y="432" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#A7F3D0"/>
+  <text x="245" y="453" font-size="12.5" fill="#334155" text-anchor="middle">销量 · 库存 · 价格快照</text>
+  <rect x="70" y="474" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#A7F3D0"/>
+  <text x="245" y="495" font-size="12.5" fill="#334155" text-anchor="middle">加权日销与广告指标核算</text>
+  <rect x="70" y="516" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#A7F3D0"/>
+  <text x="245" y="537" font-size="12.5" fill="#334155" text-anchor="middle">指标口径统一管理</text>
+
+  <text x="605" y="418" font-size="13" font-weight="700" fill="#1E293B" text-anchor="middle">B · 智能诊断</text>
+  <rect x="666" y="404" width="34" height="18" rx="9" fill="#7C3AED"/>
+  <text x="683" y="417" font-size="10.5" fill="#FFFFFF" text-anchor="middle">AI</text>
+  <rect x="440" y="432" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#A7F3D0"/>
+  <text x="615" y="453" font-size="12.5" fill="#334155" text-anchor="middle">缺货 / 滞销根因诊断</text>
+  <rect x="440" y="474" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#A7F3D0"/>
+  <text x="615" y="495" font-size="12.5" fill="#334155" text-anchor="middle">转化漏斗定位</text>
+  <rect x="440" y="516" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#A7F3D0"/>
+  <text x="615" y="537" font-size="12.5" fill="#334155" text-anchor="middle">调价与补货策略生成</text>
+
+  <text x="975" y="418" font-size="13" font-weight="700" fill="#1E293B" text-anchor="middle">C · 受控执行</text>
+  <rect x="1036" y="404" width="40" height="18" rx="9" fill="#EA580C"/>
+  <text x="1056" y="417" font-size="10.5" fill="#FFFFFF" text-anchor="middle">人工</text>
+  <rect x="810" y="432" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#A7F3D0"/>
+  <text x="985" y="453" font-size="12.5" fill="#334155" text-anchor="middle">调价指令生成与校验</text>
+  <rect x="810" y="474" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#A7F3D0"/>
+  <text x="985" y="495" font-size="12.5" fill="#334155" text-anchor="middle">合规与风控拦截</text>
+  <rect x="810" y="516" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#A7F3D0"/>
+  <text x="985" y="537" font-size="12.5" fill="#334155" text-anchor="middle">审批后自动写回</text>
+
+  <text x="615" y="586" font-size="13" fill="#94A3B8" text-anchor="middle">▼</text>
+
+  <!-- ============ L3 Agent 编排与模型层 ============ -->
+  <rect x="50" y="592" width="1130" height="222" rx="12" fill="#F5F3FF" stroke="#DDD6FE"/>
+  <path d="M50 604 Q50 592 62 592 L1168 592 Q1180 592 1180 604 L1180 636 L50 636 Z" fill="#8B5CF6"/>
+  <text x="72" y="620" font-size="15" font-weight="700" fill="#FFFFFF">L3 · Agent 编排与模型层</text>
+  <text x="1158" y="619" font-size="10.5" fill="#FFFFFF" opacity="0.85" text-anchor="end">Agent Orchestration &amp; Models</text>
+
+  <text x="245" y="662" font-size="13" font-weight="700" fill="#1E293B" text-anchor="middle">A · 任务编排</text>
+  <rect x="70" y="676" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#DDD6FE"/>
+  <text x="245" y="697" font-size="12.5" fill="#334155" text-anchor="middle">意图理解与任务拆解</text>
+  <rect x="70" y="718" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#DDD6FE"/>
+  <text x="245" y="739" font-size="12.5" fill="#334155" text-anchor="middle">工作流调度与失败重试</text>
+  <rect x="70" y="760" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#DDD6FE"/>
+  <text x="245" y="781" font-size="12.5" fill="#334155" text-anchor="middle">多步任务状态管理</text>
+
+  <text x="615" y="662" font-size="13" font-weight="700" fill="#1E293B" text-anchor="middle">B · 上下文工程</text>
+  <rect x="440" y="676" width="350" height="34" rx="8" fill="#EDE9FE" stroke="#C4B5FD"/>
+  <text x="615" y="697" font-size="12.5" fill="#4C1D95" text-anchor="middle">任务上下文精准组装</text>
+  <rect x="440" y="718" width="350" height="34" rx="8" fill="#EDE9FE" stroke="#C4B5FD"/>
+  <text x="615" y="739" font-size="12.5" fill="#4C1D95" text-anchor="middle">历史记忆与缓存复用</text>
+  <rect x="440" y="760" width="350" height="34" rx="8" fill="#EDE9FE" stroke="#C4B5FD"/>
+  <text x="615" y="781" font-size="12.5" fill="#4C1D95" text-anchor="middle">Token 成本与延迟优化</text>
+
+  <text x="985" y="662" font-size="13" font-weight="700" fill="#1E293B" text-anchor="middle">C · 模型底座</text>
+  <rect x="810" y="676" width="350" height="34" rx="8" fill="#DBEAFE" stroke="#93C5FD"/>
+  <text x="985" y="697" font-size="12.5" fill="#1E40AF" text-anchor="middle">商用大语言模型（电商增强）</text>
+  <rect x="810" y="718" width="350" height="34" rx="8" fill="#DBEAFE" stroke="#93C5FD"/>
+  <text x="985" y="739" font-size="12.5" fill="#1E40AF" text-anchor="middle">工具调用 Function Call</text>
+  <rect x="810" y="760" width="350" height="34" rx="8" fill="#DBEAFE" stroke="#93C5FD"/>
+  <text x="985" y="781" font-size="12.5" fill="#1E40AF" text-anchor="middle">降级兜底与多模型切换</text>
+
+  <text x="615" y="830" font-size="13" fill="#94A3B8" text-anchor="middle">▼</text>
+
+  <!-- ============ L4 数据与集成层 ============ -->
+  <rect x="50" y="836" width="1130" height="222" rx="12" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <path d="M50 848 Q50 836 62 836 L1168 836 Q1180 836 1180 848 L1180 880 L50 880 Z" fill="#64748B"/>
+  <text x="72" y="864" font-size="15" font-weight="700" fill="#FFFFFF">L4 · 数据与集成层</text>
+  <text x="1158" y="863" font-size="10.5" fill="#FFFFFF" opacity="0.85" text-anchor="end">Data &amp; Integration</text>
+
+  <text x="245" y="906" font-size="13" font-weight="700" fill="#1E293B" text-anchor="middle">A · 外部系统适配</text>
+  <rect x="70" y="920" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="245" y="941" font-size="12.5" fill="#334155" text-anchor="middle">第三方跨境电商 ERP 适配</text>
+  <rect x="70" y="962" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="245" y="983" font-size="12.5" fill="#334155" text-anchor="middle">电商平台官方 API 对接</text>
+  <rect x="70" y="1004" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="245" y="1025" font-size="12.5" fill="#334155" text-anchor="middle">字段映射 · 幂等 · 重试</text>
+
+  <text x="615" y="906" font-size="13" font-weight="700" fill="#1E293B" text-anchor="middle">B · 数据资产</text>
+  <rect x="440" y="920" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="615" y="941" font-size="12.5" fill="#334155" text-anchor="middle">业务数据日快照</text>
+  <rect x="440" y="962" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="615" y="983" font-size="12.5" fill="#334155" text-anchor="middle">指标与任务记录</text>
+  <rect x="440" y="1004" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="615" y="1025" font-size="12.5" fill="#334155" text-anchor="middle">用户反馈标注沉淀</text>
+
+  <text x="985" y="906" font-size="13" font-weight="700" fill="#1E293B" text-anchor="middle">C · 审计与追溯</text>
+  <rect x="810" y="920" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="985" y="941" font-size="12.5" fill="#334155" text-anchor="middle">全链路 trace 贯穿</text>
+  <rect x="810" y="962" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="985" y="983" font-size="12.5" fill="#334155" text-anchor="middle">操作审计日志</text>
+  <rect x="810" y="1004" width="350" height="34" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="985" y="1025" font-size="12.5" fill="#334155" text-anchor="middle">写回执行回执存档</text>
+
+  <!-- ============ 右侧治理条（贯穿 L1–L4） ============ -->
+  <rect x="1200" y="104" width="190" height="44" rx="12" fill="#EA580C"/>
+  <text x="1295" y="132" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">安全与治理</text>
+  <rect x="1286" y="148" width="18" height="910" rx="9" fill="#FFEDD5" stroke="#FDBA74"/>
+  <rect x="1214" y="188" width="162" height="44" rx="8" fill="#FFFFFF" stroke="#FDBA74"/>
+  <text x="1295" y="215" font-size="12.5" fill="#7C2D12" text-anchor="middle">店铺级数据隔离</text>
+  <rect x="1214" y="368" width="162" height="44" rx="8" fill="#FFFFFF" stroke="#FDBA74"/>
+  <text x="1295" y="395" font-size="12.5" fill="#7C2D12" text-anchor="middle">最小权限访问</text>
+  <rect x="1214" y="548" width="162" height="44" rx="8" fill="#FFFFFF" stroke="#FDBA74"/>
+  <text x="1295" y="575" font-size="12.5" fill="#7C2D12" text-anchor="middle">写操作必经审批</text>
+  <rect x="1214" y="728" width="162" height="44" rx="8" fill="#FFFFFF" stroke="#FDBA74"/>
+  <text x="1295" y="755" font-size="12.5" fill="#7C2D12" text-anchor="middle">全链路审计追溯</text>
+  <rect x="1214" y="908" width="162" height="44" rx="8" fill="#FFFFFF" stroke="#FDBA74"/>
+  <text x="1295" y="935" font-size="12.5" fill="#7C2D12" text-anchor="middle">敏感数据脱敏</text>
+  <text x="1295" y="1040" font-size="10.5" fill="#9A3412" text-anchor="middle">贯穿 L1–L4 全链路</text>
+
+  <!-- ============ 底部：核心设计机制 ============ -->
+  <text x="50" y="1092" font-size="13" font-weight="700" fill="#0F172A">核心设计机制</text>
+  <text x="150" y="1092" font-size="10.5" fill="#94A3B8">Core Design Principles</text>
+
+  <rect x="50" y="1104" width="320" height="126" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <circle cx="78" cy="1136" r="13" fill="#3B82F6"/>
+  <text x="78" y="1141" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="100" y="1141" font-size="13" font-weight="700" fill="#1E293B">动静解耦</text>
+  <text x="74" y="1170" font-size="10.5" fill="#64748B">确定性指标计算与 AI 生成严格分离，</text>
+  <text x="74" y="1190" font-size="10.5" fill="#64748B">所有数字可复算、零幻觉。</text>
+
+  <rect x="390" y="1104" width="320" height="126" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <circle cx="418" cy="1136" r="13" fill="#8B5CF6"/>
+  <text x="418" y="1141" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="440" y="1141" font-size="13" font-weight="700" fill="#1E293B">上下文工程</text>
+  <text x="414" y="1170" font-size="10.5" fill="#64748B">按任务精准组装上下文，在控制成本</text>
+  <text x="414" y="1190" font-size="10.5" fill="#64748B">的同时保障响应速度与准确率。</text>
+
+  <rect x="730" y="1104" width="320" height="126" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <circle cx="758" cy="1136" r="13" fill="#10B981"/>
+  <text x="758" y="1141" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="780" y="1141" font-size="13" font-weight="700" fill="#1E293B">人机协同闭环</text>
+  <text x="754" y="1170" font-size="10.5" fill="#64748B">高风险写操作全部经人工审批后执行，</text>
+  <text x="754" y="1190" font-size="10.5" fill="#64748B">机器负责建议生成与落地执行。</text>
+
+  <rect x="1070" y="1104" width="320" height="126" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <circle cx="1098" cy="1136" r="13" fill="#EA580C"/>
+  <text x="1098" y="1141" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="1120" y="1141" font-size="13" font-weight="700" fill="#1E293B">权限与数据隔离</text>
+  <text x="1094" y="1170" font-size="10.5" fill="#64748B">店铺级权限贯穿全链路，外部数据</text>
+  <text x="1094" y="1190" font-size="10.5" fill="#64748B">只读为主、写入受控可审计。</text>
+</svg>

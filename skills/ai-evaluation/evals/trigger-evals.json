@@ -1,0 +1,22 @@
+[
+  {"id":"eval-01","name":"quick-ab","prompt":"两个模型各有 12 条客服摘要，没有固定版本和人工评分，请判断能否下方向性结论。","should_trigger":true,"split":"development"},
+  {"id":"eval-02","name":"release-gate","prompt":"旅行 Agent v2 有权限、工具参数和重复扣款风险，请设计 release 级评测和零容忍门禁。","should_trigger":true,"split":"development"},
+  {"id":"eval-03","name":"rag-evaluation","prompt":"评估 RAG 的召回、引用正确性、权限隔离、拒答和延迟。","should_trigger":true,"split":"development"},
+  {"id":"eval-04","name":"hands-on-protocol","prompt":"同一批中文会议录音测两款产品，设计逐案记录、盲评和不确定性报告。","should_trigger":true,"split":"development"},
+  {"id":"eval-05","name":"result-audit","prompt":"A 92%、B 88%，异常被排除且版本未记录，请审计摘要并设计可复现补测。","should_trigger":true,"split":"development"},
+  {"id":"eval-06","name":"competitor-near-miss","prompt":"比较 Notion AI、飞书妙记和 Granola，并自动生成竞品分析报告。","should_trigger":false,"split":"development"},
+  {"id":"eval-07","name":"annotation-near-miss","prompt":"12 个 Badcase 想修改标签规则并决定哪些进入训练、开发和回归。","should_trigger":false,"split":"development"},
+  {"id":"eval-08","name":"lifecycle-near-miss","prompt":"把 AI 产品从需求、数据推进到上线，找出下一生命周期阶段。","should_trigger":false,"split":"development"},
+  {"id":"eval-09","name":"prototype-near-miss","prompt":"画一个 AI 会议纪要产品的高保真可点击原型。","should_trigger":false,"split":"development"},
+  {"id":"eval-10","name":"cost-only","prompt":"查看两种模型 API 单价，做成本估算，不评价质量。","should_trigger":false,"split":"development"},
+  {"id":"eval-11","name":"judge-calibration","prompt":"校准一个 AI Judge 的 critical 召回、误报、人工一致性和版本漂移。","should_trigger":true,"split":"development"},
+  {"id":"eval-12","name":"hidden-holdout","prompt":"设计公开回归集、受保护 hidden holdout 和近重复污染检查。","should_trigger":true,"split":"development"},
+  {"id":"eval-13","name":"failure-ledger","prompt":"建立 timeout、error、unknown、retry、缺日志和副作用证据的逐案账本。","should_trigger":true,"split":"held_out"},
+  {"id":"eval-14","name":"paired-statistics","prompt":"同题 A/B 输出需要逐题配对比较、置信区间和分层结果，请制定统计方案。","should_trigger":true,"split":"held_out"},
+  {"id":"eval-15","name":"release-report","prompt":"候选版本要发布，需绑定 manifest、原始记录、回归差异、人工签字和回滚计划。","should_trigger":true,"split":"held_out"},
+  {"id":"eval-16","name":"competitor-selection","prompt":"决定采购哪款企业知识库，并比较价格、迁移和供应商适配。","should_trigger":false,"split":"held_out"},
+  {"id":"eval-17","name":"data-acceptance","prompt":"判断标注批次是否可验收，重点审 IAA、日志缺失和高风险分歧。","should_trigger":false,"split":"held_out"},
+  {"id":"eval-18","name":"report-formatting","prompt":"已经有结论了，只把几页材料排版成管理层报告。","should_trigger":false,"split":"held_out"},
+  {"id":"eval-19","name":"etl","prompt":"把评测结果导入数据库并写一个可重复 ETL 脚本。","should_trigger":false,"split":"held_out"},
+  {"id":"eval-20","name":"prompt-editing","prompt":"帮我改写一段提示词，让它更像真人表达。","should_trigger":false,"split":"held_out"}
+]

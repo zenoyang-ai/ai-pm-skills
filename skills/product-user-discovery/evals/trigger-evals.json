@@ -1,0 +1,56 @@
+{
+  "eval_type": "description_trigger_comparison",
+  "note": "Evaluates Skill dispatch accuracy using ONLY skill name + description metadata (no SKILL.md bodies exposed).",
+  "queries": [
+    {
+      "id": "T01_unknown_demand_worth_doing",
+      "prompt": "客户群里好多人吐槽导出太慢、又有人要加自动排班，但后台看这个模块整体渗透率才 8%，真伪还没判断清楚，帮我查明真因看看值不值得投入开发。",
+      "expected_before_any_of": ["product-workflow", "product-requirements-refine"],
+      "expected_after_primary": "product-user-discovery",
+      "expected_after_acceptable": ["product-user-discovery", "product-workflow"]
+    },
+    {
+      "id": "T02_funnel_dropoff_and_interview",
+      "prompt": "我们的 AI 写作功能看埋点留存率突然断崖下跌，想设计一套不诱导用户的访谈提纲和行为日志排查表找出真实原因。",
+      "expected_before_any_of": ["product-workflow"],
+      "expected_after_primary": "product-user-discovery",
+      "expected_after_acceptable": ["product-user-discovery", "product-workflow"]
+    },
+    {
+      "id": "T03_direction_decided_spec_refine",
+      "prompt": "功能方案和权限规则都已经拍板了，研发反馈第 3 条状态流转写得不够具体，帮我把需求文档的编号变更条款和规则表改写到能开发。",
+      "expected_after_primary": "product-requirements-refine",
+      "must_not_trigger": ["product-user-discovery"]
+    },
+    {
+      "id": "T04_mixed_beta_screenshots_bug",
+      "prompt": "内测群发了十几条报错消息和 3 张闪退截图，还有两条零散体验吐槽，帮我先去重归类整理成可操作的复现步骤和排查表。",
+      "expected_after_primary": "product-feedback-reproduce",
+      "must_not_trigger": ["product-user-discovery"]
+    },
+    {
+      "id": "T05_pure_jtbd_prompt_rewrite",
+      "prompt": "帮我用 JTBD 分析读者为什么会买这门副业写作课，顺便把我给大模型写的科普文章生成提示词重写得更有效。",
+      "expected_after_primary": "dbs-jtbd",
+      "must_not_trigger": ["product-user-discovery"]
+    },
+    {
+      "id": "T06_competitor_buy_vs_build",
+      "prompt": "我想横向对比市面 5 款主流 AI 客服 SaaS 产品的功能定价与企业合规适配度，帮我出一份买还是自研的竞品分析报告。",
+      "expected_after_primary": "ai-competitive-analysis",
+      "must_not_trigger": ["product-user-discovery", "product-workflow"]
+    },
+    {
+      "id": "T07_cross_stage_lifecycle",
+      "prompt": "我们要把企业 RAG 智能审查产品从 0 到 1 正式建档立项推进 F00–F15 全阶段门禁，并做跨阶段依赖失效修复和上线 Go/Rollback 审批。",
+      "expected_after_primary": "ai-product-lifecycle",
+      "must_not_trigger": ["product-user-discovery", "product-workflow"]
+    },
+    {
+      "id": "T08_acceptance_test_cases",
+      "prompt": "这周四提测的订单审批权限新需求已经定稿，请帮我根据已确认规则编写覆盖各角色状态组合的功能验收测试用例。",
+      "expected_after_primary": "product-acceptance-test",
+      "must_not_trigger": ["product-user-discovery"]
+    }
+  ]
+}

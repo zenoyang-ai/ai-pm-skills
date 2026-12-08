@@ -1,0 +1,22 @@
+[
+  {"id":"data-01","name":"guideline-design","prompt":"为旅行 Agent 对话设计意图、槽位、工具、参数、权限、确认和最终状态标注规范。","should_trigger":true,"split":"development"},
+  {"id":"data-02","name":"acceptance","prompt":"两名标注员分歧很多且工具日志缺失，请按风险分层判断这批数据能否验收。","should_trigger":true,"split":"development"},
+  {"id":"data-03","name":"badcase-change","prompt":"回归发现 12 个 Badcase，想改规则并决定哪些进入训练、开发和回归。","should_trigger":true,"split":"development"},
+  {"id":"data-04","name":"split-integrity","prompt":"检查 train、dev、calibration、public regression 和 hidden holdout 是否泄漏。","should_trigger":true,"split":"development"},
+  {"id":"data-05","name":"iaa","prompt":"设计双人试标、Cohen kappa、Krippendorff alpha、仲裁和高风险全审方案。","should_trigger":true,"split":"development"},
+  {"id":"data-06","name":"evaluation-near-miss","prompt":"A/B 两个模型各 12 条样例，请判断是否能宣布一个模型更好。","should_trigger":false,"split":"development"},
+  {"id":"data-07","name":"competitor-near-miss","prompt":"比较三款 AI 产品的功能、价格、迁移风险并写竞品报告。","should_trigger":false,"split":"development"},
+  {"id":"data-08","name":"lifecycle-near-miss","prompt":"把 AI 产品从需求、数据、评测推进到上线和监控。","should_trigger":false,"split":"development"},
+  {"id":"data-09","name":"etl-near-miss","prompt":"把标注 CSV 导入数据库并写一个幂等 ETL。","should_trigger":false,"split":"development"},
+  {"id":"data-10","name":"report-only","prompt":"把这份已经完成的数据分析排版成一份 PDF，不改内容。","should_trigger":false,"split":"development"},
+  {"id":"data-11","name":"annotation-boundary","prompt":"补齐一套标签的正例、反例、最近混淆标签、证据 span 和 unknown 规则。","should_trigger":true,"split":"development"},
+  {"id":"data-12","name":"missing-evidence","prompt":"8 条轨迹没有原始工具日志，设计恢复、隔离、分母和重新标注流程。","should_trigger":true,"split":"development"},
+  {"id":"data-13","name":"rights-privacy","prompt":"审核数据来源权利、PII 脱敏、留存删除范围和标注平台权限。","should_trigger":true,"split":"held_out"},
+  {"id":"data-14","name":"rule-versioning","prompt":"保留旧标签，发布新规则版本，并对受影响 slice 做返标与回归。","should_trigger":true,"split":"held_out"},
+  {"id":"data-15","name":"hidden-protection","prompt":"Badcase 已被团队看到，如何避免它污染 hidden holdout 并补充新样本？","should_trigger":true,"split":"held_out"},
+  {"id":"data-16","name":"release-evaluation","prompt":"设计 Agent v2 上线评测，检查权限、工具参数、重复副作用和 Judge 校准。","should_trigger":false,"split":"held_out"},
+  {"id":"data-17","name":"selection-report","prompt":"选择一家企业知识库产品，比较价格、权限和三年总成本。","should_trigger":false,"split":"held_out"},
+  {"id":"data-18","name":"prototype","prompt":"根据需求设计 AI 会议纪要产品的高保真交互原型。","should_trigger":false,"split":"held_out"},
+  {"id":"data-19","name":"prompt-editing","prompt":"润色一段数据标注提示词，使它更自然。","should_trigger":false,"split":"held_out"},
+  {"id":"data-20","name":"industry-writing","prompt":"写一篇 AI 数据治理趋势文章，不需要审核具体数据集。","should_trigger":false,"split":"held_out"}
+]

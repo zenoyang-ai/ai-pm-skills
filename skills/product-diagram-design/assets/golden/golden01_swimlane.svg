@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="560" viewBox="0 0 1400 560" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<rect x="0" y="0" width="1400" height="560" fill="#FAFAFB"/>
+<defs>
+<marker id="a-control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1D4ED8"/></marker>
+<marker id="a-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker>
+</defs>
+<style>
+.n-box{fill:#FFFFFF;stroke:#C7D0DC;stroke-width:1.2}
+.n-title{fill:#1F2937;font-size:14px;font-weight:600}
+.n-desc{fill:#374151;font-size:11.5px}
+.n-rule{fill:#334155;font-size:10.5px}
+.n-box.primary{fill:#EAF2FF;stroke:#1D4ED8}
+.n-box.startend{fill:#EEF2F7;stroke:#64748B}
+.n-box.decision{fill:#FFFBEB;stroke:#D97706}
+.n-box.exception{fill:#FEF2F2;stroke:#DC2626}
+.n-box.rule_group{fill:#FFFFFF;stroke:#64748B;stroke-dasharray:4 3}
+.edge{fill:none;stroke-width:1.6}
+.edge.control{stroke:#1D4ED8}
+.edge.data{stroke:#64748B;stroke-dasharray:5 3}
+.edge.exception{stroke:#DC2626;stroke-dasharray:5 3}
+.edge.timeout{stroke:#D97706;stroke-dasharray:5 3}
+.edge.rollback{stroke:#DC2626;stroke-dasharray:6 3}
+.elabel{fill:#374151;font-size:10.5px}
+.clabel{fill:#FFFFFF;stroke:#C7D0DC}
+.lane-head{fill:#EEF2F7}
+.lane-title{fill:#1F2937;font-size:12.5px;font-weight:600}
+.lane-sub{fill:#334155;font-size:10.5px}
+.lane-panel{stroke:#C7D0DC;stroke-width:1}
+.phase{fill:none;stroke:#C7D0DC}
+.phase-title{fill:#334155;font-size:12px;font-weight:600}
+.phase-goal{fill:#374151;font-size:10.5px}
+.gtitle{fill:#1F2937;font-size:20px;font-weight:700}
+.refnote{fill:#334155;font-size:10.5px;font-weight:600}
+</style>
+<g id="background">
+<rect x="0" y="96" width="340" height="430" fill="#EEF2F7" opacity="0.42" data-lane="user" class="lane-panel"/>
+<rect x="0" y="96" width="340" height="42" fill="white" opacity="0.92" class="lane-header"/>
+<line x1="0" y1="138" x2="340" y2="138" stroke="#C7D0DC" stroke-width="1"/>
+<text x="170" y="116" class="lane-title" text-anchor="middle" dominant-baseline="middle">用户</text>
+<text x="170" y="132" class="lane-sub" text-anchor="middle" dominant-baseline="middle">发起任务</text>
+<rect x="360" y="96" width="340" height="430" fill="#EAF2FF" opacity="0.42" data-lane="agent" class="lane-panel"/>
+<rect x="360" y="96" width="340" height="42" fill="white" opacity="0.92" class="lane-header"/>
+<line x1="360" y1="138" x2="700" y2="138" stroke="#C7D0DC" stroke-width="1"/>
+<text x="530" y="116" class="lane-title" text-anchor="middle" dominant-baseline="middle">运营 Agent</text>
+<text x="530" y="132" class="lane-sub" text-anchor="middle" dominant-baseline="middle">编排与决策</text>
+<rect x="700" y="96" width="340" height="430" fill="#F0FDF4" opacity="0.42" data-lane="engine" class="lane-panel"/>
+<rect x="700" y="96" width="340" height="42" fill="white" opacity="0.92" class="lane-header"/>
+<line x1="700" y1="138" x2="1040" y2="138" stroke="#C7D0DC" stroke-width="1"/>
+<text x="870" y="116" class="lane-title" text-anchor="middle" dominant-baseline="middle">确定性引擎</text>
+<text x="870" y="132" class="lane-sub" text-anchor="middle" dominant-baseline="middle">规则自动执行</text>
+<rect x="1040" y="96" width="340" height="430" fill="#EEF2F7" opacity="0.42" data-lane="data" class="lane-panel"/>
+<rect x="1040" y="96" width="340" height="42" fill="white" opacity="0.92" class="lane-header"/>
+<line x1="1040" y1="138" x2="1380" y2="138" stroke="#C7D0DC" stroke-width="1"/>
+<text x="1210" y="116" class="lane-title" text-anchor="middle" dominant-baseline="middle">数据与外部服务</text>
+<text x="1210" y="132" class="lane-sub" text-anchor="middle" dominant-baseline="middle">存储与第三方</text>
+</g>
+<g id="edges">
+<path class="edge control" data-kind="control" data-relation-id="g01_u1_a1" data-from="u1" data-to="a1" marker-end="url(#a-control)" d="M 250 185 L 420 185"/>
+<g data-relation-id="g01_u1_a1"><rect data-role="edge-label" data-relation-id="g01_u1_a1" x="306.0" y="162.0" width="58.0" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="335" y="173" class="elabel" text-anchor="middle" font-size="10.5">提交需求</text></g>
+<path class="edge control" data-kind="control" data-relation-id="g01_a1_a2" data-from="a1" data-to="a2" marker-end="url(#a-control)" d="M 530 210 L 530 250"/>
+<path class="edge control" data-kind="control" data-relation-id="g01_a2_a3" data-from="a2" data-to="a3" marker-end="url(#a-control)" d="M 530 326 L 530 370"/>
+<g data-relation-id="g01_a2_a3"><rect data-role="edge-label" data-relation-id="g01_a2_a3" x="500.5" y="337.0" width="59.0" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="530" y="348" class="elabel" text-anchor="middle" font-size="10.5">否(维持)</text></g>
+<path class="edge control" data-kind="control" data-relation-id="g01_a3_a4" data-from="a3" data-to="a4" marker-end="url(#a-control)" d="M 530 424 L 530 455"/>
+<path class="edge control" data-kind="control" data-relation-id="g01_a2_d1" data-from="a2" data-to="d1" marker-end="url(#a-control)" d="M 590 288 L 730 288"/>
+<g data-relation-id="g01_a2_d1"><rect data-role="edge-label" data-relation-id="g01_a2_d1" x="608.4" y="265.0" width="103.2" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="660" y="276" class="elabel" text-anchor="middle" font-size="10.5">是 → 交规则引擎</text></g>
+<path class="edge control" data-kind="control" data-relation-id="g01_d1_a3" data-from="d1" data-to="a3" marker-end="url(#a-control)" d="M 840 315 L 840 370 L 530 370"/>
+<g data-relation-id="g01_d1_a3"><rect data-role="edge-label" data-relation-id="g01_d1_a3" x="751.0" y="369" width="58.0" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="780" y="380" class="elabel" text-anchor="middle" font-size="10.5">规则结果</text></g>
+<path class="edge data" data-kind="data" data-relation-id="g01_s1_a1" data-from="s1" data-to="a1" marker-end="url(#a-data)" d="M 1164 214 L 1164 520 L 1000 520 L 1000 185 L 640 185"/>
+<g data-relation-id="g01_s1_a1"><rect data-role="edge-label" data-relation-id="g01_s1_a1" x="1053.0" y="505" width="58.0" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="1082" y="516" class="elabel" text-anchor="middle" font-size="10.5">基础数据</text></g>
+</g>
+<g id="nodes">
+<g class="node" data-id="u1" data-type="task">
+<rect x="50" y="160" width="200" height="50" rx="8" class="n-box primary"/>
+<text x="150" y="185.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">输入报价需求</text>
+</g>
+<g class="node" data-id="a1" data-type="task">
+<rect x="420.0" y="160" width="220" height="50" rx="8" class="n-box primary"/>
+<text x="530" y="185.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">解析任务与上下文</text>
+</g>
+<g class="node" data-id="a2" data-type="decision">
+<polygon points="530.0,250 590.0,288.0 530.0,326 470.0,288.0" class="n-box decision"/>
+<text x="530" y="288.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">需调价?</text>
+</g>
+<g class="node" data-id="d1" data-type="task">
+<rect x="730" y="261" width="220" height="54" rx="8" class="n-box primary"/>
+<text x="840" y="288.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">规则引擎试算</text>
+</g>
+<g class="node" data-id="a3" data-type="task">
+<rect x="420.0" y="370" width="220" height="54" rx="8" class="n-box "/>
+<text x="530" y="397.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">生成报价方案</text>
+</g>
+<g class="node" data-id="a4" data-type="end">
+<rect x="470.0" y="455" width="120" height="38" rx="19.0" class="n-box startend"/>
+<text x="530" y="474.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">方案完成</text>
+</g>
+<g class="node" data-id="s1" data-type="task">
+<rect x="1064" y="160" width="200" height="54" rx="8" class="n-box "/>
+<text x="1164" y="187.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">查询基础数据</text>
+</g>
+</g>
+</svg>

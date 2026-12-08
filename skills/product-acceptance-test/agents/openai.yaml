@@ -1,0 +1,4 @@
+interface:
+  display_name: "功能验收与结果整理"
+  short_description: "根据确认需求设计角色和状态组合用例，按实际执行记录整理验收结果"
+  default_prompt: "请使用 $product-acceptance-test，独立完成我提供的这项工作；复用已知资料，只追问影响本次交付的缺口。"

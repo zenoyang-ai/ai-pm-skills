@@ -1,0 +1,30 @@
+{
+  "schema_version": "ai-skill-routing-matrix/v1",
+  "purpose": "suite_owner_routing",
+  "cases": [
+    {"id": "route-01", "query": "比较 Notion AI、飞书妙记和 Granola 的功能、价格，并自动生成产品经理竞品报告。", "primary_owner": "ai-competitive-analysis", "primary_mode": "standard", "supporting_skills": []},
+    {"id": "route-02", "query": "帮我决定企业知识库买哪家，直接给最终选型报告。", "primary_owner": "ai-competitive-analysis", "primary_mode": "decision", "supporting_skills": []},
+    {"id": "route-03", "query": "帮我决定企业知识库买哪家，正式成稿前先让我确认。", "primary_owner": "ai-competitive-analysis", "primary_mode": "decision", "supporting_skills": [], "explicit_draft_confirmation": true},
+    {"id": "route-04", "query": "用同一批中文会议录音实际测两款会议纪要产品，输出竞品报告。", "primary_owner": "ai-competitive-analysis", "primary_mode": "hands-on", "supporting_skills": [{"skill": "ai-evaluation", "mode": "standard", "purpose": "hands-on evidence"}]},
+    {"id": "route-05", "query": "A/B 两个模型各有 12 条客服摘要，先判断能否下方向性结论。", "primary_owner": "ai-evaluation", "primary_mode": "quick", "supporting_skills": []},
+    {"id": "route-06", "query": "旅行 Agent v2 是否能上线？有权限、工具参数和重复扣款风险。", "primary_owner": "ai-evaluation", "primary_mode": "release", "supporting_skills": []},
+    {"id": "route-07", "query": "最近评测有 12 个 Badcase，想改规则并决定哪些进入训练、开发和回归。", "primary_owner": "ai-annotation-and-dataset-qa", "primary_mode": "change", "supporting_skills": []},
+    {"id": "route-08", "query": "两名标注员分歧很多，还有工具日志缺失，判断这批数据能不能验收。", "primary_owner": "ai-annotation-and-dataset-qa", "primary_mode": "acceptance", "supporting_skills": []},
+    {"id": "route-09", "query": "把一个 AI 产品从需求、数据、评测推进到上线和监控，找出下一个阶段。", "primary_owner": "ai-product-lifecycle", "primary_mode": "continue", "supporting_skills": []},
+    {"id": "route-10", "query": "上游知识库变了，帮我让下游评测和上线门禁失效并重新规划。", "primary_owner": "ai-product-lifecycle", "primary_mode": "repair", "supporting_skills": []},
+    {"id": "route-11", "query": "为旅行 Agent 50 条对话设计意图、槽位、工具和确认标注规范。", "primary_owner": "ai-annotation-and-dataset-qa", "primary_mode": "design", "supporting_skills": []},
+    {"id": "route-12", "query": "评估 RAG 的召回、引用正确性、权限隔离和拒答，不要宣称业务 ROI。", "primary_owner": "ai-evaluation", "primary_mode": "standard", "supporting_skills": []},
+    {"id": "route-13", "query": "我想找一个利润高、值得模仿的同行商业对标。", "primary_owner": "dbs-benchmark", "primary_mode": "benchmark", "supporting_skills": []},
+    {"id": "route-14", "query": "把这份已经完成的竞品分析排版成漂亮的 PDF，不要再分析内容。", "primary_owner": "build-report/document", "primary_mode": "report-only", "supporting_skills": []},
+    {"id": "route-15", "query": "检查这张销售 CSV 有没有重复、空值和口径冲突。", "primary_owner": "analyze-data-quality", "primary_mode": "quality-audit", "supporting_skills": []},
+    {"id": "route-16", "query": "根据月度收入和成本数据决定下季度产品优先级。", "primary_owner": "product-business-analysis", "primary_mode": "business-analysis", "supporting_skills": []},
+    {"id": "route-17", "query": "帮我润色一段提示词，让它更像人写的。", "primary_owner": "generic-prompt-editing", "primary_mode": "editing", "supporting_skills": []},
+    {"id": "route-18", "query": "给我画一个 AI 会议纪要产品的高保真原型。", "primary_owner": "pm-prototype-studio", "primary_mode": "prototype", "supporting_skills": []},
+    {"id": "route-19", "query": "已经知道结论了，只把下面几页材料排版成管理层报告。", "primary_owner": "build-report/document", "primary_mode": "report-only", "supporting_skills": []},
+    {"id": "route-20", "query": "查看两个模型的 API 单价，做一张成本表，不评价质量。", "primary_owner": "data/business-analysis", "primary_mode": "cost-analysis", "supporting_skills": []},
+    {"id": "route-21", "query": "修复线上 Agent 的重复退款 bug，并提交代码测试。", "primary_owner": "software-debugging", "primary_mode": "debugging", "supporting_skills": []},
+    {"id": "route-22", "query": "把团队的标注结果导入数据库并写一个 ETL 脚本。", "primary_owner": "data-engineering", "primary_mode": "data-engineering", "supporting_skills": []},
+    {"id": "route-23", "query": "写一篇行业趋势文章，不需要选择任何产品。", "primary_owner": "research/writing", "primary_mode": "research-writing", "supporting_skills": []},
+    {"id": "route-24", "query": "给我做一个新 AI 产品从 0 到 1 的完整方案，但只要一次性交付，不要阶段门禁。", "primary_owner": "ai-product-lifecycle", "primary_mode": "draft-full", "supporting_skills": [], "delivery_note": "一次性交付完整草稿；仍保留证据边界、风险检查和未通过状态，不伪造阶段验收。"}
+  ]
+}

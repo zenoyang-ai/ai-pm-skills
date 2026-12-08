@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+evals/_mutation_tmp/
+evals/_surface_tmp/
+evals/_arch_mutation_tmp/
+evals/_product_mutation_tmp/

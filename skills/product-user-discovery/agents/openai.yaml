@@ -1,0 +1,4 @@
+interface:
+  display_name: "product-user-discovery（用户行为与需求洞察）"
+  short_description: "拆解用户反馈与行为信号，核验真伪需求、对比三档方案并设计探针"
+  default_prompt: "请使用 $product-user-discovery，独立完成以下用户行为分析或需求真伪验证；区分原话、行为事实与待核实推断，只追问会改变档位或核心假设的缺口。"

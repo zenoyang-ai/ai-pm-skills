@@ -1,0 +1,19 @@
+{
+  "id": "clone",
+  "input_mode": "reference_clone",
+  "prompt": "请根据用户提供的工作学习助手参考图，做一版可点击的高保真 HTML 原型。保留布局、层级和信息密度；无法确认的文案和交互先标注 unknown。",
+  "references": [
+    {
+      "source": "user_attached:assistant-dashboard.png",
+      "inherit": ["sidebar_position", "two_column_content_grid", "soft_surface_cards", "task_status_hierarchy"],
+      "exclude": ["brand_logo", "unreadable_copy", "inferred_backend_behavior"],
+      "observations": [
+        {"property": "layout", "value": "left navigation plus main content", "confidence": "observed"},
+        {"property": "card_radius", "value": "medium to large", "confidence": "inferred"},
+        {"property": "exact_font", "value": null, "confidence": "unknown"}
+      ]
+    }
+  ],
+  "expected_focus": ["reference-decomposition", "visual-review", "screenshot-baseline"],
+  "fixture_status": "test_input_only"
+}

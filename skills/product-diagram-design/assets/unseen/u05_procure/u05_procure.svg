@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<rect x="0" y="0" width="1400" height="860" fill="#FAFAFB"/>
+<defs>
+<marker id="a-control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563EB"/></marker>
+<marker id="a-exception" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2626"/></marker>
+</defs>
+<style>
+.n-box{fill:#FFFFFF;stroke:#D8DCE3;stroke-width:1.2}
+.n-title{fill:#1F2937;font-size:14px;font-weight:600}
+.n-desc{fill:#6B7280;font-size:11.5px}
+.n-rule{fill:#475569;font-size:10.5px}
+.n-box.primary{fill:#EFF6FF;stroke:#2563EB}
+.n-box.startend{fill:#F1F5F9;stroke:#64748B}
+.n-box.decision{fill:#FFFBEB;stroke:#D97706}
+.n-box.exception{fill:#FEF2F2;stroke:#DC2626}
+.n-box.rule_group{fill:#FFFFFF;stroke:#64748B;stroke-dasharray:4 3}
+.edge{fill:none;stroke-width:1.6}
+.edge.control{stroke:#2563EB}
+.edge.data{stroke:#64748B;stroke-dasharray:5 3}
+.edge.exception{stroke:#DC2626;stroke-dasharray:5 3}
+.edge.timeout{stroke:#D97706;stroke-dasharray:5 3}
+.edge.rollback{stroke:#DC2626;stroke-dasharray:6 3}
+.elabel{fill:#6B7280;font-size:10.5px}
+.clabel{fill:#FFFFFF;stroke:#D8DCE3}
+.lane-head{fill:#F1F5F9}
+.lane-title{fill:#1F2937;font-size:12.5px;font-weight:600}
+.lane-sub{fill:#475569;font-size:10.5px}
+.lane-panel{stroke:#D8DCE3;stroke-width:1}
+.phase{fill:none;stroke:#D8DCE3}
+.phase-title{fill:#475569;font-size:12px;font-weight:600}
+.phase-goal{fill:#6B7280;font-size:10.5px}
+.gtitle{fill:#1F2937;font-size:20px;font-weight:700}
+.refnote{fill:#475569;font-size:10.5px;font-weight:600}
+</style>
+<g id="background">
+
+</g>
+<g id="edges">
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 700 88 L 700 130"/>
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 700 184 L 700 230"/>
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 700 310 L 700 350"/>
+<g><rect data-role="edge-label" x="686.0" y="319.0" width="56.0" height="16" fill="white" stroke="#D8DCE3" rx="3"/><text x="714" y="330" class="elabel" text-anchor="middle" font-size="10.5">否</text></g>
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 700 404 L 700 445"/>
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 700 525 L 700 565"/>
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 700 645 L 700 690"/>
+<g><rect data-role="edge-label" x="686.0" y="656.5" width="56.0" height="16" fill="white" stroke="#D8DCE3" rx="3"/><text x="714" y="668" class="elabel" text-anchor="middle" font-size="10.5">是</text></g>
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 700 744 L 700 785"/>
+<path class="edge exception" data-kind="exception" marker-end="url(#a-exception)" d="M 770 270 L 900 270"/>
+<g><rect data-role="edge-label" x="800.2" y="247.0" width="69.5" height="16" fill="white" stroke="#D8DCE3" rx="3"/><text x="835" y="258" class="elabel" text-anchor="middle" font-size="10.5">是(超预算)</text></g>
+<path class="edge exception" data-kind="exception" marker-end="url(#a-exception)" d="M 1000 297 L 1000 330"/>
+<path class="edge exception" data-kind="exception" marker-end="url(#a-exception)" d="M 770 605 L 900 605"/>
+<g><rect data-role="edge-label" x="800.2" y="582.0" width="69.5" height="16" fill="white" stroke="#D8DCE3" rx="3"/><text x="835" y="593" class="elabel" text-anchor="middle" font-size="10.5">否(不满足)</text></g>
+<path class="edge exception" data-kind="exception" marker-end="url(#a-exception)" d="M 1000 632 L 1000 660"/>
+</g>
+<g id="nodes">
+<g class="node" data-id="a1" data-type="start">
+<rect x="625" y="50" width="150" height="38" rx="19.0" class="n-box startend"/>
+<text x="700" y="69" class="n-title" text-anchor="middle" font-size="14">提交采购申请</text>
+</g>
+<g class="node" data-id="a2" data-type="task">
+<rect x="590" y="130" width="220" height="54" rx="8" class="n-box primary"/>
+<text x="700" y="157" class="n-title" text-anchor="middle" font-size="14">预算与需求校验</text>
+</g>
+<g class="node" data-id="a3" data-type="decision">
+<polygon points="700.0,230 770,270.0 700.0,310 630,270.0" class="n-box decision"/>
+<text x="700" y="270" class="n-title" text-anchor="middle" font-size="14">超预算?</text>
+</g>
+<g class="node" data-id="a4" data-type="task">
+<rect x="590" y="350" width="220" height="54" rx="8" class="n-box primary"/>
+<text x="700" y="377" class="n-title" text-anchor="middle" font-size="14">供应商比价</text>
+</g>
+<g class="node" data-id="rg" data-type="rule_group">
+<rect x="540" y="445" width="320" height="80" rx="8" class="n-box rule_group"/>
+<text x="700" y="477" class="n-title" text-anchor="middle" font-size="14">比价规则集</text>
+<text x="700" y="493" class="n-rule" text-anchor="middle" font-size="11.5">• 至少 3 家有效报价</text>
+<text x="700" y="506" class="n-rule" text-anchor="middle" font-size="11.5">• 报价含税与交付期</text>
+<text x="700" y="520" class="n-rule" text-anchor="middle" font-size="11.5">• 综合成本最优者优先</text>
+</g>
+<g class="node" data-id="a5" data-type="decision">
+<polygon points="700.0,565 770,605.0 700.0,645 630,605.0" class="n-box decision"/>
+<text x="700" y="605" class="n-title" text-anchor="middle" font-size="14">满足比价规则?</text>
+</g>
+<g class="node" data-id="a6" data-type="task">
+<rect x="590" y="690" width="220" height="54" rx="8" class="n-box primary"/>
+<text x="700" y="717" class="n-title" text-anchor="middle" font-size="14">生成采购单并下单</text>
+</g>
+<g class="node" data-id="pend" data-type="end">
+<rect x="630" y="785" width="140" height="38" rx="19.0" class="n-box startend"/>
+<text x="700" y="804" class="n-title" text-anchor="middle" font-size="14">下单完成</text>
+</g>
+<g class="node" data-id="aexc" data-type="task">
+<rect x="900" y="243" width="200" height="54" rx="8" class="n-box exception"/>
+<text x="1000" y="270" class="n-title" text-anchor="middle" font-size="14">提交豁免审批</text>
+</g>
+<g class="node" data-id="aexce" data-type="end">
+<rect x="900" y="330" width="200" height="38" rx="19.0" class="n-box exception"/>
+<text x="1000" y="349" class="n-title" text-anchor="middle" font-size="14">豁免通过·继续</text>
+</g>
+<g class="node" data-id="t5" data-type="task">
+<rect x="900" y="578" width="200" height="54" rx="8" class="n-box exception"/>
+<text x="1000" y="605" class="n-title" text-anchor="middle" font-size="14">关闭采购单并通知</text>
+</g>
+<g class="node" data-id="t5e" data-type="end">
+<rect x="905" y="660" width="190" height="38" rx="19.0" class="n-box exception"/>
+<text x="1000" y="679" class="n-title" text-anchor="middle" font-size="14">采购终止</text>
+</g>
+</g>
+</svg>

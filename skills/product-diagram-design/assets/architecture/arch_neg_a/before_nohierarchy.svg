@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<rect x="0" y="0" width="1200" height="520" fill="#FAFAFB"/>
+<defs>
+<marker id="a-control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1D4ED8"/></marker>
+</defs>
+<style>
+.n-box{fill:#FFFFFF;stroke:#C7D0DC;stroke-width:1.2}
+.n-title{fill:#1F2937;font-size:14px;font-weight:600}
+.n-desc{fill:#374151;font-size:11.5px}
+.n-rule{fill:#334155;font-size:10.5px}
+.n-box.primary{fill:#EAF2FF;stroke:#1D4ED8}
+.n-box.startend{fill:#EEF2F7;stroke:#64748B}
+.n-box.decision{fill:#FFFBEB;stroke:#D97706}
+.n-box.exception{fill:#FEF2F2;stroke:#DC2626}
+.n-box.rule_group{fill:#FFFFFF;stroke:#64748B;stroke-dasharray:4 3}
+.edge{fill:none;stroke-width:1.6}
+.edge.control{stroke:#1D4ED8}
+.edge.data{stroke:#64748B;stroke-dasharray:5 3}
+.edge.exception{stroke:#DC2626;stroke-dasharray:5 3}
+.edge.timeout{stroke:#D97706;stroke-dasharray:5 3}
+.edge.rollback{stroke:#DC2626;stroke-dasharray:6 3}
+.elabel{fill:#374151;font-size:10.5px}
+.clabel{fill:#FFFFFF;stroke:#C7D0DC}
+.lane-head{fill:#EEF2F7}
+.lane-title{fill:#1F2937;font-size:12.5px;font-weight:600}
+.lane-sub{fill:#334155;font-size:10.5px}
+.lane-panel{stroke:#C7D0DC;stroke-width:1}
+.phase{fill:none;stroke:#C7D0DC}
+.phase-title{fill:#334155;font-size:12px;font-weight:600}
+.phase-goal{fill:#374151;font-size:10.5px}
+.gtitle{fill:#1F2937;font-size:20px;font-weight:700}
+.refnote{fill:#334155;font-size:10.5px;font-weight:600}
+</style>
+<g id="background">
+
+</g>
+<g id="edges">
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 330 148 L 450 148"/>
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 630 148 L 750 148"/>
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 750 148 L 330 148 L 330 288"/>
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 330 288 L 450 288"/>
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 630 288 L 750 288"/>
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 750 288 L 330 288 L 330 428"/>
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 330 428 L 450 428"/>
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 630 428 L 750 428"/>
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 330 148 L 750 148 L 750 428"/>
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 750 148 L 750 288 L 630 288"/>
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 750 288 L 750 148 L 630 148"/>
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 330 428 L 750 428 L 750 148"/>
+</g>
+<g id="nodes">
+<g class="node" data-id="n_a" data-type="service">
+<rect x="150.0" y="120" width="180" height="56" rx="8" class="n-box "/>
+<text x="240" y="148.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">功能A</text>
+</g>
+<g class="node" data-id="n_b" data-type="service">
+<rect x="450.0" y="120" width="180" height="56" rx="8" class="n-box "/>
+<text x="540" y="148.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">功能B</text>
+</g>
+<g class="node" data-id="n_c" data-type="service">
+<rect x="750.0" y="120" width="180" height="56" rx="8" class="n-box "/>
+<text x="840" y="148.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">功能C</text>
+</g>
+<g class="node" data-id="n_d" data-type="service">
+<rect x="150.0" y="260" width="180" height="56" rx="8" class="n-box "/>
+<text x="240" y="288.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">功能D</text>
+</g>
+<g class="node" data-id="n_e" data-type="service">
+<rect x="450.0" y="260" width="180" height="56" rx="8" class="n-box "/>
+<text x="540" y="288.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">功能E</text>
+</g>
+<g class="node" data-id="n_f" data-type="service">
+<rect x="750.0" y="260" width="180" height="56" rx="8" class="n-box "/>
+<text x="840" y="288.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">功能F</text>
+</g>
+<g class="node" data-id="n_g" data-type="service">
+<rect x="150.0" y="400" width="180" height="56" rx="8" class="n-box "/>
+<text x="240" y="428.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">功能G</text>
+</g>
+<g class="node" data-id="n_h" data-type="service">
+<rect x="450.0" y="400" width="180" height="56" rx="8" class="n-box "/>
+<text x="540" y="428.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">功能H</text>
+</g>
+<g class="node" data-id="n_i" data-type="service">
+<rect x="750.0" y="400" width="180" height="56" rx="8" class="n-box "/>
+<text x="840" y="428.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">功能I</text>
+</g>
+</g>
+</svg>

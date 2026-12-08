@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="500" viewBox="0 0 1400 500" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<rect x="0" y="0" width="1400" height="500" fill="#FAFAFB"/>
+<defs>
+<marker id="a-control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563EB"/></marker>
+<marker id="a-exception" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2626"/></marker>
+</defs>
+<style>
+.n-box{fill:#FFFFFF;stroke:#D8DCE3;stroke-width:1.2}
+.n-title{fill:#1F2937;font-size:14px;font-weight:600}
+.n-desc{fill:#6B7280;font-size:11.5px}
+.n-rule{fill:#475569;font-size:10.5px}
+.n-box.primary{fill:#EFF6FF;stroke:#2563EB}
+.n-box.startend{fill:#F1F5F9;stroke:#64748B}
+.n-box.decision{fill:#FFFBEB;stroke:#D97706}
+.n-box.exception{fill:#FEF2F2;stroke:#DC2626}
+.n-box.rule_group{fill:#FFFFFF;stroke:#64748B;stroke-dasharray:4 3}
+.edge{fill:none;stroke-width:1.6}
+.edge.control{stroke:#2563EB}
+.edge.data{stroke:#64748B;stroke-dasharray:5 3}
+.edge.exception{stroke:#DC2626;stroke-dasharray:5 3}
+.edge.timeout{stroke:#D97706;stroke-dasharray:5 3}
+.edge.rollback{stroke:#DC2626;stroke-dasharray:6 3}
+.elabel{fill:#6B7280;font-size:10.5px}
+.clabel{fill:#FFFFFF;stroke:#D8DCE3}
+.lane-head{fill:#F1F5F9}
+.lane-title{fill:#1F2937;font-size:12.5px;font-weight:600}
+.lane-sub{fill:#475569;font-size:10.5px}
+.lane-panel{stroke:#D8DCE3;stroke-width:1}
+.phase{fill:none;stroke:#D8DCE3}
+.phase-title{fill:#475569;font-size:12px;font-weight:600}
+.phase-goal{fill:#6B7280;font-size:10.5px}
+.gtitle{fill:#1F2937;font-size:20px;font-weight:700}
+.refnote{fill:#475569;font-size:10.5px;font-weight:600}
+</style>
+<g id="background">
+
+</g>
+<g id="edges">
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 700 88 L 700 120"/>
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 700 174 L 700 210"/>
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 700 290 L 700 330"/>
+<g><rect data-role="edge-label" x="670.5" y="299.0" width="59.0" height="16" fill="white" stroke="#D8DCE3" rx="3"/><text x="700" y="310" class="elabel" text-anchor="middle" font-size="10.5">否(放行)</text></g>
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 700 384 L 700 420"/>
+<path class="edge exception" data-kind="exception" marker-end="url(#a-exception)" d="M 640 250 L 250 250 L 250 357 L 350 357"/>
+<g><rect data-role="edge-label" x="220.5" y="239.0" width="59.0" height="16" fill="white" stroke="#D8DCE3" rx="3"/><text x="250" y="250" class="elabel" text-anchor="middle" font-size="10.5">是(拦截)</text></g>
+<path class="edge exception" data-kind="exception" marker-end="url(#a-exception)" d="M 460 384 L 460 420"/>
+<path class="edge exception" data-kind="exception" marker-end="url(#a-exception)" d="M 590 147 L 340 147"/>
+<g><rect data-role="edge-label" x="436.0" y="124.0" width="58.0" height="16" fill="white" stroke="#D8DCE3" rx="3"/><text x="465" y="135" class="elabel" text-anchor="middle" font-size="10.5">接口超时</text></g>
+<path class="edge exception" data-kind="exception" marker-end="url(#a-exception)" d="M 225 174 L 225 200"/>
+</g>
+<g id="nodes">
+<g class="node" data-id="a1" data-type="start">
+<rect x="640" y="50" width="120" height="38" rx="19.0" class="n-box startend"/>
+<text x="700" y="69" class="n-title" text-anchor="middle" font-size="14">内容发布请求</text>
+</g>
+<g class="node" data-id="b1" data-type="task">
+<rect x="590" y="120" width="220" height="54" rx="8" class="n-box primary"/>
+<text x="700" y="139" class="n-title" text-anchor="middle" font-size="14">调用审核API初筛</text>
+<text x="700" y="155" class="n-desc" text-anchor="middle" font-size="11.5">规则+模型并联</text>
+</g>
+<g class="node" data-id="c1" data-type="decision">
+<polygon points="700.0,210 760,250.0 700.0,290 640,250.0" class="n-box decision"/>
+<text x="700" y="250" class="n-title" text-anchor="middle" font-size="14">命中风险?</text>
+</g>
+<g class="node" data-id="d1" data-type="task">
+<rect x="590" y="330" width="220" height="54" rx="8" class="n-box primary"/>
+<text x="700" y="357" class="n-title" text-anchor="middle" font-size="14">发布上架</text>
+</g>
+<g class="node" data-id="d1e" data-type="end">
+<rect x="625" y="420" width="150" height="38" rx="19.0" class="n-box startend"/>
+<text x="700" y="439" class="n-title" text-anchor="middle" font-size="14">已发布</text>
+</g>
+<g class="node" data-id="d2" data-type="task">
+<rect x="350" y="330" width="220" height="54" rx="8" class="n-box exception"/>
+<text x="460" y="349" class="n-title" text-anchor="middle" font-size="14">转人工复核</text>
+<text x="460" y="365" class="n-desc" text-anchor="middle" font-size="11.5">高风险内容</text>
+</g>
+<g class="node" data-id="d2e" data-type="end">
+<rect x="385" y="420" width="150" height="38" rx="19.0" class="n-box exception"/>
+<text x="460" y="439" class="n-title" text-anchor="middle" font-size="14">拦截/下架</text>
+</g>
+<g class="node" data-id="f1" data-type="task">
+<rect x="110" y="120" width="230" height="54" rx="8" class="n-box exception"/>
+<text x="225" y="139" class="n-title" text-anchor="middle" font-size="14">接口超时·降级</text>
+<text x="225" y="155" class="n-desc" text-anchor="middle" font-size="11.5">重试并告警</text>
+</g>
+<g class="node" data-id="f1e" data-type="end">
+<rect x="140" y="200" width="170" height="38" rx="19.0" class="n-box exception"/>
+<text x="225" y="219" class="n-title" text-anchor="middle" font-size="14">转人工兜底</text>
+</g>
+</g>
+</svg>

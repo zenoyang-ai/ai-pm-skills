@@ -1,0 +1,177 @@
+{
+  "guard": "Swimlane Production Freeze Guard",
+  "unseen": [
+    {
+      "name": "u06_simple_approval",
+      "pass": true,
+      "layers": {
+        "geometry": {
+          "pass": true
+        },
+        "semantic": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "visual_surface": {
+          "pass": true,
+          "target_surface": "proposal",
+          "target_w": 1200,
+          "target_h": null,
+          "target_height": null,
+          "scaled_h": 582.8571428571428,
+          "scaled_height": 582.8571428571428,
+          "fits_box": true,
+          "scale": 0.8571428571428571,
+          "design_w": 1400,
+          "design_h": 680,
+          "roles": {
+            "node_title": {
+              "min_rendered": 12.0,
+              "threshold": 11,
+              "ok": true
+            },
+            "node_desc": {
+              "min_rendered": 9.86,
+              "threshold": 9.5,
+              "ok": true
+            },
+            "edge_label": {
+              "min_rendered": 9.0,
+              "threshold": 9,
+              "ok": true
+            },
+            "lane_sub": {
+              "min_rendered": 9.0,
+              "threshold": 9,
+              "ok": true
+            }
+          }
+        },
+        "relations": {
+          "pass": true,
+          "required": true
+        },
+        "overall": true
+      }
+    },
+    {
+      "name": "u07_fanout_feedback",
+      "pass": true,
+      "layers": {
+        "geometry": {
+          "pass": true
+        },
+        "semantic": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "visual_surface": {
+          "pass": true,
+          "target_surface": "proposal",
+          "target_w": 1200,
+          "target_h": null,
+          "target_height": null,
+          "scaled_h": 960.0,
+          "scaled_height": 960.0,
+          "fits_box": true,
+          "scale": 0.8571428571428571,
+          "design_w": 1400,
+          "design_h": 1120,
+          "roles": {
+            "node_title": {
+              "min_rendered": 12.0,
+              "threshold": 11,
+              "ok": true
+            },
+            "node_desc": {
+              "min_rendered": 9.86,
+              "threshold": 9.5,
+              "ok": true
+            },
+            "lane_sub": {
+              "min_rendered": 9.0,
+              "threshold": 9,
+              "ok": true
+            }
+          }
+        },
+        "relations": {
+          "pass": true,
+          "required": true
+        },
+        "overall": true
+      }
+    }
+  ],
+  "negative": [
+    {
+      "name": "NEG-SW01-broken-t-junction",
+      "expected_failure": true,
+      "exit_code": 1,
+      "guard_marker": "[t-junction-gap]",
+      "marker_found": true,
+      "pass": true,
+      "messages": [
+        "[t-junction-gap] 't1' expects edge 'branch' to pass through (605,180); nearest segment is 5.0px away (max 3px)"
+      ]
+    },
+    {
+      "name": "NEG-SW02-feedback-crossing",
+      "expected_failure": true,
+      "exit_code": 1,
+      "guard_marker": "[layout][feedback-crossing]",
+      "marker_found": true,
+      "pass": true,
+      "messages": [
+        "[layout][feedback-crossing] feedback edges 'feedback_a' and 'feedback_b' cross at (300,220); route them through separate corridors",
+        "[layout][composition] content center x=440 deviates 260px from canvas center (700) — content is left(左重); recenter or crop"
+      ]
+    },
+    {
+      "name": "NEG-SW03-visible-routing-junction",
+      "expected_failure": true,
+      "exit_code": 1,
+      "guard_marker": "[visible-junction]",
+      "marker_found": true,
+      "pass": true,
+      "messages": [
+        "[visible-junction] routing-only junction is visible; remove it or represent a real business event as a node"
+      ]
+    },
+    {
+      "name": "NEG-SW04-decision-label-arrowhead",
+      "expected_failure": true,
+      "exit_code": 1,
+      "guard_marker": "[label-arrowhead]",
+      "marker_found": true,
+      "pass": true,
+      "messages": [
+        "[label-collision] edge-label 1 bbox (672,249,56x16) overlaps node 'end' bbox (600.0, 260.0, 200.0, 54.0)",
+        "[label-arrowhead] edge-label 1 is too close to arrowhead at (700,260); move it to the middle of its segment"
+      ]
+    },
+    {
+      "name": "NEG-SW05-pending-outside-approver-lane",
+      "expected_failure": true,
+      "exit_code": 1,
+      "guard_marker": "[layout][lane]",
+      "marker_found": true,
+      "pass": true,
+      "messages": [
+        "[layout][lane] node '待主管处理' (120,350,200x54) spills out of Owner lane 'approver' bounds (460,40)-(860,600)",
+        "[layout][lane-pad] node '待主管处理' too close to Owner lane 'approver' horizontal edge (needs ≥24px inner margin, 364px short) [x 120..320 vs lane 460..860]",
+        "[layout][composition] content center x=220 deviates 480px from canvas center (700) — content is left(左重); recenter or crop",
+        "[layout][composition] content width utilization 0.14 < 0.40 — diagram is very thin; consider letting Canvas serve the content"
+      ]
+    }
+  ],
+  "unseen_passed": 2,
+  "unseen_total": 2,
+  "negative_killed": 5,
+  "negative_total": 5,
+  "pass": true
+}

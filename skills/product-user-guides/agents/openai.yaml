@@ -1,0 +1,4 @@
+interface:
+  display_name: "岗位手册与内测材料"
+  short_description: "根据岗位流程编写操作手册和简单反馈材料，区分旧界面与待上线需求"
+  default_prompt: "请使用 $product-user-guides，独立完成我提供的这项工作；复用已知资料，只追问影响本次交付的缺口。"

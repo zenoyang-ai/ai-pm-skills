@@ -1,0 +1,4 @@
+interface:
+  display_name: "需求澄清与细化"
+  short_description: "澄清会改变方案的问题，细化编号需求，并根据研发反馈精准修改草稿"
+  default_prompt: "请使用 $product-requirements-refine，独立完成我提供的这项工作；复用已知资料，只追问影响本次交付的缺口。"

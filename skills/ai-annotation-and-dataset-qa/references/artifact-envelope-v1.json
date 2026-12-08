@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ai-artifact-envelope/v1",
+  "title": "AI specialist artifact envelope v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "envelope_version",
+    "artifact_type",
+    "artifact_id",
+    "artifact_version",
+    "producer_skill",
+    "owner",
+    "evidence_tag",
+    "runtime_status",
+    "producer_gate_status",
+    "normalized_gate_status",
+    "source_refs",
+    "unknowns",
+    "hash_spec",
+    "content_hash"
+  ],
+  "properties": {
+    "envelope_version": {"const": "ai-artifact-envelope/v1"},
+    "artifact_type": {"enum": ["evaluation", "competitor_report", "dataset_card", "change_record"]},
+    "artifact_id": {"type": "string", "minLength": 1},
+    "artifact_version": {"type": "string", "minLength": 1},
+    "producer_skill": {"enum": ["ai-evaluation", "ai-competitive-analysis", "ai-annotation-and-dataset-qa"]},
+    "owner": {"enum": ["specialist", "lifecycle"]},
+    "evidence_tag": {"enum": ["historical_fact", "reconstruction", "new_validation", "supplied_claim", "result_claim", "pending_assumption", "dependency_unavailable"]},
+    "runtime_status": {"enum": ["design-run", "execute-supported", "analyze-results", "blocked", "not_run"]},
+    "producer_gate_status": {"enum": ["draft", "pending", "accepted", "hold", "iterate", "stop", "go", "conditional", "accept", "archive"]},
+    "normalized_gate_status": {"enum": ["draft", "pending", "accepted", "hold", "iterate", "stop", "go", "conditional", "accept", "archive"]},
+    "source_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "ref"],
+        "properties": {
+          "kind": {"enum": ["local_file", "external_uri", "artifact", "ledger", "raw_record", "versioned_input"]},
+          "ref": {"type": "string", "minLength": 1},
+          "content_hash": {"type": "string", "pattern": "^sha256:[0-9a-fA-F]{64}$"}
+        }
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "detail", "blocking"],
+        "properties": {
+          "code": {"type": "string", "minLength": 1},
+          "detail": {"type": "string", "minLength": 1},
+          "blocking": {"type": "boolean"}
+        }
+      }
+    },
+    "hash_spec": {"const": "sha256:jcs-utf8-excluding-content-hash-v1"},
+    "content_hash": {"type": "string", "pattern": "^sha256:[0-9a-fA-F]{64}$"}
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "产品日常工作总控"
+  short_description: "自动选择需求、验收、反馈、回归或手册模块，按当前任务交付结果"
+  default_prompt: "使用 $product-workflow 分析以下产品工作，选择需要的模块并完成本次交付。"

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="680" viewBox="0 0 1400 680" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<rect x="0" y="0" width="1400" height="680" fill="#FAFAFB"/>
+<defs>
+<marker id="a-control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1D4ED8"/></marker>
+<marker id="a-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker>
+<marker id="a-exception" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2626"/></marker>
+</defs>
+<style>
+.n-box{fill:#FFFFFF;stroke:#C7D0DC;stroke-width:1.2}
+.n-title{fill:#1F2937;font-size:14px;font-weight:600}
+.n-desc{fill:#374151;font-size:11.5px}
+.n-rule{fill:#334155;font-size:10.5px}
+.n-box.primary{fill:#EAF2FF;stroke:#1D4ED8}
+.n-box.startend{fill:#EEF2F7;stroke:#64748B}
+.n-box.decision{fill:#FFFBEB;stroke:#D97706}
+.n-box.exception{fill:#FEF2F2;stroke:#DC2626}
+.n-box.rule_group{fill:#FFFFFF;stroke:#64748B;stroke-dasharray:4 3}
+.edge{fill:none;stroke-width:1.6}
+.edge.control{stroke:#1D4ED8}
+.edge.data{stroke:#64748B;stroke-dasharray:5 3}
+.edge.exception{stroke:#DC2626;stroke-dasharray:5 3}
+.edge.timeout{stroke:#D97706;stroke-dasharray:5 3}
+.edge.rollback{stroke:#DC2626;stroke-dasharray:6 3}
+.elabel{fill:#374151;font-size:10.5px}
+.clabel{fill:#FFFFFF;stroke:#C7D0DC}
+.lane-head{fill:#EEF2F7}
+.lane-title{fill:#1F2937;font-size:12.5px;font-weight:600}
+.lane-sub{fill:#334155;font-size:10.5px}
+.lane-panel{stroke:#C7D0DC;stroke-width:1}
+.phase{fill:none;stroke:#C7D0DC}
+.phase-title{fill:#334155;font-size:12px;font-weight:600}
+.phase-goal{fill:#374151;font-size:10.5px}
+.gtitle{fill:#1F2937;font-size:20px;font-weight:700}
+.refnote{fill:#334155;font-size:10.5px;font-weight:600}
+</style>
+<g id="background">
+<rect x="20" y="96" width="600" height="544" fill="#EAF2FF" opacity="0.42" data-lane="agent" class="lane-panel"/>
+<rect x="20" y="96" width="600" height="42" fill="white" opacity="0.92" class="lane-header"/>
+<line x1="20" y1="138" x2="620" y2="138" stroke="#C7D0DC" stroke-width="1"/>
+<text x="320" y="116" class="lane-title" text-anchor="middle" dominant-baseline="middle">Agent</text>
+<text x="320" y="132" class="lane-sub" text-anchor="middle" dominant-baseline="middle">意图解析 · 汇总回复</text>
+<rect x="640" y="96" width="740" height="544" fill="#F0FDF4" opacity="0.42" data-lane="tool" class="lane-panel"/>
+<rect x="640" y="96" width="740" height="42" fill="white" opacity="0.92" class="lane-header"/>
+<line x1="640" y1="138" x2="1380" y2="138" stroke="#C7D0DC" stroke-width="1"/>
+<text x="1010" y="116" class="lane-title" text-anchor="middle" dominant-baseline="middle">工具执行层</text>
+<text x="1010" y="132" class="lane-sub" text-anchor="middle" dominant-baseline="middle">并行调用 · 失败重试</text>
+</g>
+<g id="edges">
+<path class="edge control" data-kind="control" data-relation-id="u04_a1_a2" data-from="a1" data-to="a2" data-path-role="happy_path" marker-end="url(#a-control)" d="M 300 212 L 300 280"/>
+<path class="edge control" data-kind="control" data-relation-id="u04_a2_a4" data-from="a2" data-to="a4" data-path-role="happy_path" marker-end="url(#a-control)" d="M 300 360 L 300 470"/>
+<g data-relation-id="u04_a2_a4"><rect data-role="edge-label" data-relation-id="u04_a2_a4" x="270.5" y="404.0" width="59.0" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="300" y="415" class="elabel" text-anchor="middle" font-size="10.5">否(自答)</text></g>
+<path class="edge control" data-kind="control" data-relation-id="u04_a2_t1" data-from="a2" data-to="t1" data-path-role="happy_path" marker-end="url(#a-control)" d="M 380 320 L 760 320"/>
+<g data-relation-id="u04_a2_t1"><rect data-role="edge-label" data-relation-id="u04_a2_t1" x="530.0" y="295.0" width="80.0" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="570" y="306" class="elabel" text-anchor="middle" font-size="10.5">是(调用工具)</text></g>
+<path class="edge data" data-kind="data" data-relation-id="u04_t1_a4" data-from="t1" data-to="a4" data-path-role="feedback" marker-end="url(#a-data)" d="M 880 347 L 880 600 L 100 600 L 100 497 L 180 497"/>
+<g data-relation-id="u04_t1_a4"><rect data-role="edge-label" data-relation-id="u04_t1_a4" x="491.0" y="589" width="58.0" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="520" y="600" class="elabel" text-anchor="middle" font-size="10.5">返回结果</text></g>
+<path class="edge control" data-kind="control" data-relation-id="u04_a4_a_end" data-from="a4" data-to="a_end" data-path-role="happy_path" marker-end="url(#a-control)" d="M 300 524 L 300 540"/>
+<path class="edge exception" data-kind="exception" data-relation-id="u04_t1_exc1" data-from="t1" data-to="exc1" data-path-role="exception" marker-end="url(#a-exception)" d="M 1000 320 L 1080 320"/>
+<g data-relation-id="u04_t1_exc1"><rect data-role="edge-label" data-relation-id="u04_t1_exc1" x="1011.0" y="295.0" width="58.0" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="1040" y="306" class="elabel" text-anchor="middle" font-size="10.5">调用失败</text></g>
+<path class="edge exception" data-kind="exception" data-relation-id="u04_exc1_e_exc" data-from="exc1" data-to="e_exc" data-path-role="exception" marker-end="url(#a-exception)" d="M 1190 347 L 1190 430 L 430 430 L 430 497 L 456 497"/>
+<g data-relation-id="u04_exc1_e_exc"><rect data-role="edge-label" data-relation-id="u04_exc1_e_exc" x="671.0" y="419" width="58.0" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="700" y="430" class="elabel" text-anchor="middle" font-size="10.5">重试已尽</text></g>
+</g>
+<g id="nodes">
+<g class="node" data-id="a1" data-type="task">
+<rect x="180" y="158" width="240" height="54" rx="8" class="n-box primary"/>
+<text x="300" y="185.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">解析意图·拟定工具序列</text>
+</g>
+<g class="node" data-id="a2" data-type="decision">
+<polygon points="300.0,280 380,320.0 300.0,360 220,320.0" class="n-box decision"/>
+<text x="300" y="320.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">需调用工具?</text>
+</g>
+<g class="node" data-id="a4" data-type="task">
+<rect x="180" y="470" width="240" height="54" rx="8" class="n-box primary"/>
+<text x="300" y="497.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">生成并回复用户</text>
+</g>
+<g class="node" data-id="a_end" data-type="end">
+<rect x="220" y="540" width="160" height="38" rx="19.0" class="n-box startend"/>
+<text x="300" y="559.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">回复完成</text>
+</g>
+<g class="node" data-id="e_exc" data-type="end">
+<rect x="456" y="478" width="140" height="38" rx="19.0" class="n-box exception"/>
+<text x="526" y="497.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">转人工接管</text>
+</g>
+<g class="node" data-id="t1" data-type="task">
+<rect x="760" y="293" width="240" height="54" rx="8" class="n-box primary"/>
+<text x="880" y="313.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">并行调用工具/API</text>
+<text x="880" y="328.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">含超时与限流</text>
+</g>
+<g class="node" data-id="exc1" data-type="task">
+<rect x="1080" y="293" width="220" height="54" rx="8" class="n-box exception"/>
+<text x="1190" y="320.0" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">重试后仍失败</text>
+</g>
+</g>
+</svg>

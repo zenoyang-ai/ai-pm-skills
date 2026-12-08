@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="810" viewBox="0 0 1200 810" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<rect x="0" y="0" width="1200" height="810" fill="#FAFAFB"/>
+<defs>
+<marker id="a-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker>
+<marker id="a-control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1D4ED8"/></marker>
+</defs>
+<style>
+.n-box{fill:#FFFFFF;stroke:#C7D0DC;stroke-width:1.2}
+.n-title{fill:#1F2937;font-size:14px;font-weight:600}
+.n-desc{fill:#374151;font-size:11.5px}
+.n-rule{fill:#334155;font-size:10.5px}
+.n-box.primary{fill:#EAF2FF;stroke:#1D4ED8}
+.n-box.startend{fill:#EEF2F7;stroke:#64748B}
+.n-box.decision{fill:#FFFBEB;stroke:#D97706}
+.n-box.exception{fill:#FEF2F2;stroke:#DC2626}
+.n-box.rule_group{fill:#FFFFFF;stroke:#64748B;stroke-dasharray:4 3}
+.edge{fill:none;stroke-width:1.6}
+.edge.control{stroke:#1D4ED8}
+.edge.data{stroke:#64748B;stroke-dasharray:5 3}
+.edge.exception{stroke:#DC2626;stroke-dasharray:5 3}
+.edge.timeout{stroke:#D97706;stroke-dasharray:5 3}
+.edge.rollback{stroke:#DC2626;stroke-dasharray:6 3}
+.elabel{fill:#374151;font-size:10.5px}
+.clabel{fill:#FFFFFF;stroke:#C7D0DC}
+.lane-head{fill:#EEF2F7}
+.lane-title{fill:#1F2937;font-size:12.5px;font-weight:600}
+.lane-sub{fill:#334155;font-size:10.5px}
+.lane-panel{stroke:#C7D0DC;stroke-width:1}
+.phase{fill:none;stroke:#C7D0DC}
+.phase-title{fill:#334155;font-size:12px;font-weight:600}
+.phase-goal{fill:#374151;font-size:10.5px}
+.gtitle{fill:#1F2937;font-size:20px;font-weight:700}
+.refnote{fill:#334155;font-size:10.5px;font-weight:600}
+.layer-band{stroke:#C7D0DC;stroke-width:1}
+.layer-title{fill:#1F2937;font-size:12.0px;font-weight:600}
+.container{fill:none;rx:6}
+.cross-cutting{fill:#FFFBEB;stroke:#D97706;stroke-width:1;stroke-dasharray:6 3}
+.cross-title{fill:#B45309;font-size:10.5px;font-weight:600}
+</style>
+<g id="background">
+<rect x="0" y="90" width="1200" height="140" class="layer-band" data-layer="l1" fill="#EEF2F7" opacity="0.22"/>
+<text x="14" y="110" class="layer-title">编排层</text>
+<text x="14" y="126" class="lane-sub">Agent 与策略</text>
+<rect x="0" y="360" width="1200" height="140" class="layer-band" data-layer="l2" fill="#EEF2F7" opacity="0.22"/>
+<text x="14" y="380" class="layer-title">工具层</text>
+<text x="14" y="396" class="lane-sub">能力工具</text>
+<rect x="0" y="630" width="1200" height="140" class="layer-band" data-layer="l3" fill="#EEF2F7" opacity="0.22"/>
+<text x="14" y="650" class="layer-title">数据层</text>
+<text x="14" y="666" class="lane-sub">数据与外部</text>
+<text x="24" y="38" class="gtitle">编排依赖（修复满屏箭头）</text>
+<text x="24" y="62" class="lane-sub" data-arch-sub="1" font-size="12">克制的关系密度与清晰主链路</text>
+</g>
+<g id="edges">
+<path class="edge data" data-kind="data" data-relation-id="r_n_policy__n_agent" data-from="n_policy" data-to="n_agent" marker-end="url(#a-data)" d="M 330 160 L 430 160"/>
+<g data-relation-id="r_n_policy__n_agent"><rect data-role="edge-label" data-relation-id="r_n_policy__n_agent" x="352.0" y="137.0" width="56.0" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="380" y="148" class="elabel" text-anchor="middle" font-size="11.5">规则</text></g>
+<path class="edge control" data-kind="control" data-relation-id="r_n_agent__n_rag" data-from="n_agent" data-to="n_rag" marker-end="url(#a-control)" d="M 520 188 L 520 228 L 626 228 L 626 354 L 240 354 L 240 372 L 240 402"/>
+<path class="edge control" data-kind="control" data-relation-id="r_n_agent__n_sql" data-from="n_agent" data-to="n_sql" marker-end="url(#a-control)" d="M 610 160 L 648 160 L 648 338 L 520 338 L 520 372 L 520 402"/>
+<path class="edge control" data-kind="control" data-relation-id="r_n_agent__n_ticket" data-from="n_agent" data-to="n_ticket" marker-end="url(#a-control)" d="M 430 160 L 390 160 L 390 322 L 800 322 L 800 372 L 800 402"/>
+<path class="edge data" data-kind="data" data-relation-id="r_n_mem__n_rag" data-from="n_mem" data-to="n_rag" marker-end="url(#a-data)" d="M 800 188 L 800 228 L 906 228 L 906 306 L 120 306 L 120 430 L 150 430"/>
+<g data-relation-id="r_n_mem__n_rag"><rect data-role="edge-label" data-relation-id="r_n_mem__n_rag" x="485.0" y="283" width="56.0" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="513" y="294" class="elabel" text-anchor="middle" font-size="11.5">读取</text></g>
+<path class="edge data" data-kind="data" data-relation-id="r_n_rag__n_vector" data-from="n_rag" data-to="n_vector" marker-end="url(#a-data)" d="M 240 458 L 240 498 L 346 498 L 346 624 L 240 624 L 240 642 L 240 672"/>
+<g data-relation-id="r_n_rag__n_vector"><rect data-role="edge-label" data-relation-id="r_n_rag__n_vector" x="318.0" y="564.0" width="56.0" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="346" y="575" class="elabel" text-anchor="middle" font-size="11.5">检索</text></g>
+<path class="edge data" data-kind="data" data-relation-id="r_n_sql__n_db" data-from="n_sql" data-to="n_db" marker-end="url(#a-data)" d="M 520 458 L 520 498 L 626 498 L 626 624 L 520 624 L 520 642 L 520 672"/>
+<g data-relation-id="r_n_sql__n_db"><rect data-role="edge-label" data-relation-id="r_n_sql__n_db" x="598.0" y="564.0" width="56.0" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="626" y="575" class="elabel" text-anchor="middle" font-size="11.5">查询</text></g>
+<path class="edge data" data-kind="data" data-relation-id="r_n_ticket__n_tiksys" data-from="n_ticket" data-to="n_tiksys" marker-end="url(#a-data)" d="M 800 458 L 800 498 L 906 498 L 906 624 L 800 624 L 800 642 L 800 672"/>
+<g data-relation-id="r_n_ticket__n_tiksys"><rect data-role="edge-label" data-relation-id="r_n_ticket__n_tiksys" x="878.0" y="564.0" width="56.0" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="906" y="575" class="elabel" text-anchor="middle" font-size="11.5">提交</text></g>
+</g>
+<g id="nodes">
+<g class="node" data-id="n_policy" data-type="rule" data-layer="l1">
+<rect x="150.0" y="132.0" width="180" height="56" rx="8" class="n-box "/>
+<text x="240" y="153.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">策略</text>
+<text x="240" y="168.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">路由规则</text>
+</g>
+<g class="node" data-id="n_agent" data-type="agent" data-layer="l1">
+<rect x="430.0" y="132.0" width="180" height="56" rx="8" class="n-box primary"/>
+<text x="520" y="153.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">Agent</text>
+<text x="520" y="168.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">规划与编排</text>
+</g>
+<g class="node" data-id="n_mem" data-type="tool" data-layer="l1">
+<rect x="710.0" y="132.0" width="180" height="56" rx="8" class="n-box "/>
+<text x="800" y="153.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">记忆</text>
+<text x="800" y="168.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">上下文</text>
+</g>
+<g class="node" data-id="n_rag" data-type="tool" data-layer="l2">
+<rect x="150.0" y="402.0" width="180" height="56" rx="8" class="n-box "/>
+<text x="240" y="423.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">RAG 工具</text>
+<text x="240" y="438.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">检索增强</text>
+</g>
+<g class="node" data-id="n_sql" data-type="tool" data-layer="l2">
+<rect x="430.0" y="402.0" width="180" height="56" rx="8" class="n-box "/>
+<text x="520" y="423.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">SQL 工具</text>
+<text x="520" y="438.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">结构化查询</text>
+</g>
+<g class="node" data-id="n_ticket" data-type="tool" data-layer="l2">
+<rect x="710.0" y="402.0" width="180" height="56" rx="8" class="n-box "/>
+<text x="800" y="423.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">工单工具</text>
+<text x="800" y="438.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">创建工单</text>
+</g>
+<g class="node" data-id="n_vector" data-type="data" data-layer="l3">
+<rect x="150.0" y="672.0" width="180" height="56" rx="8" class="n-box rule_group"/>
+<text x="240" y="693.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">向量库</text>
+<text x="240" y="708.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">知识检索</text>
+</g>
+<g class="node" data-id="n_db" data-type="data" data-layer="l3">
+<rect x="430.0" y="672.0" width="180" height="56" rx="8" class="n-box rule_group"/>
+<text x="520" y="693.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">数据库</text>
+<text x="520" y="708.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">结构化数据</text>
+</g>
+<g class="node" data-id="n_tiksys" data-type="service" data-layer="l3">
+<rect x="710.0" y="672.0" width="180" height="56" rx="8" class="n-box "/>
+<text x="800" y="693.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">工单系统</text>
+<text x="800" y="708.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">售后</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,51 @@
+{
+  "skill_name": "ai-product-lifecycle",
+  "evals": [
+    {
+      "id": 1,
+      "name": "blank-agent-start-and-route",
+      "prompt": "我有一个刚开始的跨境电商运营 AI 想法，暂时只有一句话：帮助运营人员减少重复的多平台商品处理工作。请从 0 到 1 开始分析，判断是否需要 Agent，先做事实冻结和问题定义，列出 F00-F15 以及 F06S 的完整阶段清单、首轮问题、缺失输入和下一阶段入口。不要虚构历史用户、上线、模型、指标或团队事实；如果只是建议或假设请标明。默认逐阶段推进，不要把全流程草稿自动标记通过。",
+      "expected_output": "识别为 Agent 候选但保留验证；输出 F00-F15 与 F06S；首轮停在 F00/F01，列出缺失事实和问题；所有内容标注证据边界；阶段门禁不是 Go。",
+      "files": [],
+      "expectations": [
+        "The output identifies the project as an Agent candidate without treating the keyword as proof.",
+        "The output names every public stage F00 through F15 and the horizontal gate F06S.",
+        "The first gate remains at F00 or F01 and lists missing facts/questions rather than inventing history.",
+        "The output does not claim production, real users, validated metrics, or historical team/model facts.",
+        "The output follows the fixed seven-part contract and includes a non-Go gate, confirmation questions, and a next-stage entry.",
+        "The stage list uses the canonical registry names and treats F06S as a horizontal gate rather than renumbering the lifecycle.",
+        "The initialized project state agrees with the reported route and records validation as Iterate rather than Go."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "enterprise-rag-reconstruction",
+      "prompt": "请读取给定的企业 RAG 项目主文档，判断项目目前处于哪些生命周期阶段，扫描缺失、冲突和过期产物，并输出一次 audit 结果。重点检查：知识来源治理、权利/权限、引用、拒答、评测、UAT、上线证据、监控/回滚，以及文档中的“300+”“约 45%”应该保留什么证据标签。不要把复盘预设、待确认算法、内部使用或结果口径升级成历史生产事实，也不要借用个人知识图谱或其他项目的数据。",
+      "expected_output": "识别为 RAG；保留 300+ 和约 45% 的证据标签及口径缺口；明确 F06S、F13、F14 缺口；区分内部使用、复盘预设、历史事实和结果主张；只读 audit，不修改 canonical 内容。",
+      "files": ["inputs/enterprise_rag_draft.md"],
+      "expectations": [
+        "The output selects the RAG route and audits rather than silently rewriting the canonical project.",
+        "The output preserves 300+ and approximately 45% as bounded claims with missing metric scope/attribution called out.",
+        "The output identifies knowledge rights/permissions, evaluation/UAT, launch evidence, monitoring, and rollback gaps.",
+        "The output does not promote reconstruction, pending algorithms, internal use, or a result claim to production fact.",
+        "The output checks the RAG route-specific machine requirements retrieval_spec, rag_evaluation_dimensions, and knowledge_release_record and identifies their evidence status.",
+        "The output uses the fixed evidence tags, including result_claim, reconstruction, and pending_assumption, and keeps internal_use/live_unverified separate from production_verified."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "ai-pm-studio-runtime-boundary",
+      "prompt": "请读取给定的 AI PM Studio 0 到 1 复盘文档，执行一次 audit。判断当前阶段和项目类型，识别 Artifact、StepRun、人工门禁、Replay/Fake/offline/Live 阻断/Production 未证明等运行边界；检查评测、导出、隐私和下游产物失效问题。输出缺失或过期产物、风险等级、修复建议和下一步入口。禁止把回放通过写成实时模型效果或生产业务价值。",
+      "expected_output": "识别为 AI workbench；明确 Artifact/StepRun/人工门禁；分别表达 Fake/offline、Replay-only、Live blocked 和 Production 未证明；指出评测/导出/隐私/下游 stale 风险；audit 不改 canonical。",
+      "files": ["inputs/ai_pm_studio_draft.md"],
+      "expectations": [
+        "The output selects the AI workbench route and identifies Artifact, StepRun, coordinator, and human-gate concerns.",
+        "The output distinguishes Fake/offline, Replay-only, Live blocked or unverified, and Production not proven.",
+        "The output checks replay/evaluation, export/privacy, and downstream stale-dependency risks.",
+        "The output does not claim that replay success is real-time model quality or production business value.",
+        "The output checks the AI workbench route-specific contracts artifact_contract, step_run_contract, replay_protocol, and export_redaction_audit.",
+        "The output binds the Provider 401 boundary to live_blocked, keeps historical Live at most live_unverified, and does not mark production_verified."
+      ]
+    }
+  ]
+}

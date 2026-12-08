@@ -1,0 +1,22 @@
+[
+  {"id":"life-01","name":"cross-stage-start","prompt":"请从 0 到 1 推进一个 AI 产品，覆盖问题定义、数据、评测、上线和监控，并判断下一阶段。","should_trigger":true,"split":"development"},
+  {"id":"life-02","name":"lifecycle-audit","prompt":"审计这个 AI 项目的完整生命周期，找出当前阶段、缺失产物、依赖和下一步。","should_trigger":true,"split":"development"},
+  {"id":"life-03","name":"dependency-repair","prompt":"上游知识库版本变了，重新规划下游评测、发布门禁和监控依赖。","should_trigger":true,"split":"development"},
+  {"id":"life-04","name":"launch-rollback","prompt":"请设计 AI 产品上线、灰度、回滚和上线后监控的完整流程。","should_trigger":true,"split":"development"},
+  {"id":"life-05","name":"draft-full","prompt":"给我做一个新 AI 产品从需求到上线的一次性交付全流程草稿，保留风险和证据边界。","should_trigger":true,"split":"development"},
+  {"id":"life-06","name":"competitor-near-miss","prompt":"比较三款 AI 会议纪要产品的功能、价格和适用场景，并直接生成竞品报告。","should_trigger":false,"split":"development"},
+  {"id":"life-07","name":"evaluation-near-miss","prompt":"评估两个模型的客服摘要质量，给出逐题评分和置信区间。","should_trigger":false,"split":"development"},
+  {"id":"life-08","name":"data-qa-near-miss","prompt":"两名标注员有分歧且日志缺失，请判断这批数据能否验收。","should_trigger":false,"split":"development"},
+  {"id":"life-09","name":"prototype-near-miss","prompt":"根据这份 PRD 画一个 AI 产品高保真可点击原型。","should_trigger":false,"split":"development"},
+  {"id":"life-10","name":"business-benchmark-near-miss","prompt":"找一个利润高、值得模仿的 AI 同行商业对标。","should_trigger":false,"split":"development"},
+  {"id":"life-11","name":"multi-stage-continue","prompt":"已有 PRD、数据卡和离线评测，请判断现在能否进入 UAT 和发布准备。","should_trigger":true,"split":"development"},
+  {"id":"life-12","name":"safety-gate","prompt":"请把权限、隐私、数据权利和安全评审作为跨阶段门禁纳入 AI 产品计划。","should_trigger":true,"split":"development"},
+  {"id":"life-13","name":"repair-named-stage","prompt":"只修复 F06S 数据权利阶段，并说明哪些下游产物需要失效和重跑。","should_trigger":true,"split":"held_out"},
+  {"id":"life-14","name":"workbench-lifecycle","prompt":"从 Artifact、StepRun、人工确认、回放和导出审计角度规划 AI 工作台上线。","should_trigger":true,"split":"held_out"},
+  {"id":"life-15","name":"monitoring-loop","prompt":"设计上线后的质量、成本、延迟、漂移、告警和回滚闭环。","should_trigger":true,"split":"held_out"},
+  {"id":"life-16","name":"format-only","prompt":"把已经完成的项目结论排版成一份漂亮的 PDF，不要重新分析。","should_trigger":false,"split":"held_out"},
+  {"id":"life-17","name":"cost-only","prompt":"比较两个模型的 API 单价并做一张成本表，不评价产品生命周期。","should_trigger":false,"split":"held_out"},
+  {"id":"life-18","name":"prompt-editing","prompt":"帮我润色这段系统提示词，让它更简洁自然。","should_trigger":false,"split":"held_out"},
+  {"id":"life-19","name":"etl-only","prompt":"把标注结果导入数据库并写 ETL 脚本，要求可重复执行。","should_trigger":false,"split":"held_out"},
+  {"id":"life-20","name":"industry-article","prompt":"写一篇生成式 AI 行业趋势文章，不需要做产品决策。","should_trigger":false,"split":"held_out"}
+]

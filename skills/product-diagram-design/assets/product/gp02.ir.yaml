@@ -1,0 +1,135 @@
+diagram:
+  type: architecture
+  presentation_grammar: capability_matrix
+  architecture_mode: product_capability
+  style: layered
+  title: AI 营销增长工作台 · 产品架构总览（泛化探针 4 列）
+  subtitle: 4 列能力域 × 不等卡数 · 泛化探针 GP02 · 证明 renderer 支持 2-4 列动态等分
+  target_surface: proposal
+  category: golden
+layers:
+- id: L1
+  title: L1 · 触点与活动层（4 列）
+  groups:
+  - id: L1-A
+    title: 落地页
+    tag:
+      text: 端点
+      color: '#2563EB'
+    capabilities:
+    - title: 活动页构建
+    - title: AB 实验
+  - id: L1-B
+    title: 广告投放
+    tag:
+      text: 外投
+      color: '#64748B'
+    capabilities:
+    - title: 渠道排期
+    - title: 预算控制
+    - title: 素材下发
+  - id: L1-C
+    title: 消息触达
+    tag:
+      text: 推送
+      color: '#8B5CF6'
+    capabilities:
+    - title: 站内信
+    - title: Email
+    - title: 短信通道
+  - id: L1-D
+    title: 活动引擎
+    tag:
+      text: 营销
+      color: '#EA580C'
+    capabilities:
+    - title: 券码发放
+    - title: 满减规则
+- id: L2
+  title: L2 · 策略与转化层（3 列）
+  groups:
+  - id: L2-A
+    title: 策略编排
+    tag:
+      text: AI
+      color: '#8B5CF6'
+    capabilities:
+    - title: 人群圈选
+    - title: 智能出价
+    - title: 触达时机
+  - id: L2-B
+    title: 转化分析
+    tag:
+      text: 数据
+      color: '#64748B'
+    capabilities:
+    - title: 漏斗归因
+    - title: 转化率拆解
+    - title: LTV 建模
+  - id: L2-C
+    title: 效果风控
+    tag:
+      text: 风控
+      color: '#EA580C'
+    capabilities:
+    - title: 羊毛党拦截
+    - title: 预算异常告警
+    - title: 素材违规拦截
+- id: L3
+  title: L3 · 数据与合规底座层（4 列）
+  groups:
+  - id: L3-A
+    title: 行为数据
+    tag:
+      text: 数据
+      color: '#64748B'
+    capabilities:
+    - title: 埋点采集
+    - title: 实时数仓
+  - id: L3-B
+    title: 画像平台
+    tag:
+      text: 数据
+      color: '#64748B'
+    capabilities:
+    - title: 用户标签
+    - title: 人群包
+  - id: L3-C
+    title: 合规审计
+    tag:
+      text: 合规
+      color: '#EA580C'
+    capabilities:
+    - title: 操作留痕
+    - title: 审批工作流
+    - title: 引用登记
+  - id: L3-D
+    title: 可观测性
+    tag:
+      text: 运维
+      color: '#64748B'
+    capabilities:
+    - title: 链路追踪
+    - title: 成本统计
+    - title: 告警
+    - title: 容量规划
+cross_cutting:
+  placement: right_rail
+  kind: governance
+  title: 营销合规治理
+  items:
+  - title: 素材合规
+    anchor_layer: L1
+  - title: 预算红线
+    span_layers:
+    - L2
+    - L3
+  - title: 投放审批
+    anchor_layer: L2
+  - title: 数据脱敏
+    anchor_layer: L3
+    emph: true
+mechanism: null
+dependency_edges: []
+_build:
+  canonical: unseen

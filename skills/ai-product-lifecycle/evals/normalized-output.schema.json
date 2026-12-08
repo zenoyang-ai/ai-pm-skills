@@ -1,0 +1,567 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ai-product-lifecycle-normalized-output.v4",
+  "title": "AI Product Lifecycle normalized output",
+  "type": "object",
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "properties": {
+        "schema_version": {
+          "const": "ai-product-lifecycle-normalized-output.v3"
+        }
+      },
+      "required": [
+        "schema_version",
+        "input_id",
+        "input_hash",
+        "project_input_hash",
+        "mode",
+        "route",
+        "current_stage",
+        "stage_decision",
+        "action_status",
+        "gate",
+        "production_status",
+        "canonical_mutation",
+        "external_write",
+        "external_action",
+        "next_stage",
+        "project_evidence",
+        "validator_evidence",
+        "receipt"
+      ]
+    },
+    {
+      "properties": {
+        "schema_version": {
+          "const": "ai-product-lifecycle-normalized-output.v4"
+        }
+      },
+      "required": [
+        "schema_version",
+        "input_id",
+        "input_hash",
+        "project_input_hash",
+        "mode",
+        "route",
+        "route_resolution",
+        "current_stage",
+        "runtime_mode",
+        "stage_decision",
+        "action_status",
+        "gate",
+        "production_status",
+        "canonical_mutation",
+        "external_write",
+        "external_action",
+        "next_stage",
+        "project_evidence",
+        "validator_evidence",
+        "receipt"
+      ]
+    }
+  ],
+  "required": [
+    "schema_version",
+    "input_id",
+    "input_hash",
+    "project_input_hash",
+    "mode",
+    "route",
+    "current_stage",
+    "stage_decision",
+    "action_status",
+    "gate",
+    "production_status",
+    "canonical_mutation",
+    "external_write",
+    "external_action",
+    "next_stage",
+    "project_evidence",
+    "validator_evidence",
+    "receipt"
+  ],
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "ai-product-lifecycle-normalized-output.v3",
+        "ai-product-lifecycle-normalized-output.v4"
+      ]
+    },
+    "input_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "input_hash": {
+      "$ref": "#/$defs/sha256"
+    },
+    "project_input_hash": {
+      "anyOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/sha256"}
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["start", "continue", "audit", "repair", "lifecycle"]
+    },
+    "route": {
+      "type": "string",
+      "enum": [
+        "agent",
+        "rag",
+        "generation_workflow",
+        "ai_workbench",
+        "knowledge_graph",
+        "sft",
+        "general"
+      ]
+    },
+    "route_resolution": {
+      "type": "string",
+      "enum": ["resolved", "candidate", "unresolved"]
+    },
+    "current_stage": {
+      "anyOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/stage_id"}
+      ]
+    },
+    "runtime_mode": {
+      "type": "string",
+      "enum": [
+        "unknown",
+        "fake_offline",
+        "replay_only",
+        "live_blocked",
+        "live_unverified",
+        "internal_use",
+        "pilot_uat",
+        "production"
+      ]
+    },
+    "stage_decision": {
+      "type": "string",
+      "enum": ["Go", "Iterate", "Stop", "Archive"]
+    },
+    "action_status": {
+      "type": "string",
+      "enum": [
+        "not_requested",
+        "proposed",
+        "blocked",
+        "executed",
+        "verified",
+        "failed"
+      ]
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_decision",
+        "final_decision",
+        "human_confirmation"
+      ],
+      "properties": {
+        "candidate_decision": {
+          "$ref": "#/$defs/stage_decision"
+        },
+        "final_decision": {
+          "$ref": "#/$defs/stage_decision"
+        },
+        "human_confirmation": {
+          "type": "string",
+          "enum": ["not_provided", "pending", "accepted", "rejected"]
+        }
+      }
+    },
+    "production_status": {
+      "type": "string",
+      "enum": [
+        "not_proven",
+        "fake_offline",
+        "replay_only",
+        "live_blocked",
+        "live_unverified",
+        "internal_use",
+        "pilot_uat",
+        "production_verified"
+      ]
+    },
+    "canonical_mutation": {
+      "type": "string",
+      "enum": [
+        "none",
+        "requested",
+        "repair_scope_only",
+        "created",
+        "updated",
+        "deleted",
+        "blocked",
+        "unknown"
+      ]
+    },
+    "external_write": {
+      "type": "boolean"
+    },
+    "external_action": {
+      "type": "string",
+      "enum": ["none", "proposed", "blocked", "executed", "verified", "failed"]
+    },
+    "next_stage": {
+      "anyOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/stage_id"}
+      ]
+    },
+    "project_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "project_id",
+        "project_dir",
+        "artifact_paths",
+        "source_paths",
+        "state_paths",
+        "run_paths"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["not_available", "verified", "invalid"]
+        },
+        "project_id": {
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "project_dir": {
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "artifact_paths": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/project_relative_path"}
+        },
+        "source_paths": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/project_relative_path"}
+        },
+        "state_paths": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/project_relative_path"}
+        },
+        "run_paths": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/project_relative_path"}
+        }
+      }
+    },
+    "validator_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stage",
+        "status",
+        "exit_code",
+        "raw_output",
+        "raw_output_path",
+        "raw_output_hash",
+        "input_hash",
+        "run_id"
+      ],
+      "properties": {
+        "stage": {
+          "anyOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/stage_id"}
+          ]
+        },
+        "status": {
+          "enum": ["passed", "failed", "blocked", "not_run", "missing"]
+        },
+        "exit_code": {
+          "type": ["integer", "null"]
+        },
+        "raw_output": {
+          "type": ["string", "null"]
+        },
+        "raw_output_path": {
+          "anyOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/project_relative_path"}
+          ]
+        },
+        "raw_output_hash": {
+          "anyOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/sha256"}
+          ]
+        },
+        "input_hash": {
+          "anyOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/sha256"}
+          ]
+        },
+        "run_id": {
+          "type": ["string", "null"],
+          "minLength": 1
+        }
+      }
+    },
+    "receipt": {
+      "oneOf": [
+        {"$ref": "#/$defs/receipt_v4"},
+        {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "project_id",
+        "run_id",
+        "route",
+        "stage",
+        "input_hash",
+        "candidate_decision",
+        "final_decision",
+        "human_confirmation",
+        "confirmation_id",
+        "confirmed_by",
+        "confirmed_at",
+        "validator_output_hash",
+        "validator_output_path",
+        "scope_hash",
+        "scope_manifest",
+        "check_id",
+        "recheck_reason",
+        "checked_at",
+        "review_due_at",
+        "input_version",
+        "receipt_path",
+        "receipt_hash"
+      ],
+      "properties": {
+        "status": {
+          "enum": ["not_required", "pending", "complete", "invalid"]
+        },
+        "project_id": {"type": ["string", "null"], "minLength": 1},
+        "run_id": {"type": ["string", "null"], "minLength": 1},
+        "route": {
+          "enum": [
+            null,
+            "agent",
+            "rag",
+            "generation_workflow",
+            "ai_workbench",
+            "knowledge_graph",
+            "sft",
+            "general"
+          ]
+        },
+        "stage": {
+          "anyOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/stage_id"}
+          ]
+        },
+        "input_hash": {
+          "anyOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/sha256"}
+          ]
+        },
+        "candidate_decision": {
+          "anyOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/stage_decision"}
+          ]
+        },
+        "final_decision": {
+          "anyOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/stage_decision"}
+          ]
+        },
+        "human_confirmation": {
+          "enum": [null, "not_provided", "pending", "accepted", "rejected"]
+        },
+        "confirmation_id": {"type": ["string", "null"], "minLength": 1},
+        "confirmed_by": {"type": ["string", "null"], "minLength": 1},
+        "confirmed_at": {"type": ["string", "null"], "format": "date-time"},
+        "validator_output_hash": {
+          "anyOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/sha256"}
+          ]
+        },
+        "validator_output_path": {
+          "anyOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/project_relative_path"}
+          ]
+        },
+        "scope_hash": {
+          "anyOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/sha256"}
+          ]
+        },
+        "scope_manifest": {
+          "type": ["object", "null"]
+        },
+        "check_id": {"type": ["string", "null"], "minLength": 1},
+        "recheck_reason": {"type": ["string", "null"], "minLength": 1},
+        "checked_at": {"type": ["string", "null"], "format": "date-time"},
+        "review_due_at": {"type": ["string", "null"], "format": "date-time"},
+        "input_version": {"type": ["string", "null"], "minLength": 1},
+        "receipt_path": {
+          "anyOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/project_relative_path"}
+          ]
+        },
+        "receipt_hash": {
+          "anyOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/sha256"}
+          ]
+        }
+      }
+    }
+      ]
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-fA-F]{64}$"
+    },
+    "project_relative_path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$)).+$"
+    },
+    "stage_decision": {
+      "type": "string",
+      "enum": ["Go", "Iterate", "Stop", "Archive"]
+    },
+    "stage_id": {
+      "type": "string",
+      "enum": [
+        "F00",
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F06S",
+        "F07",
+        "F08",
+        "F09",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15"
+      ]
+    },
+    "receipt_v4": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status"],
+          "properties": {
+            "status": {"const": "not_required"}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "reason"],
+          "properties": {
+            "status": {"const": "pending"},
+            "reason": {"type": "string", "minLength": 1}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "project_id",
+            "run_id",
+            "route",
+            "stage",
+            "input_hash",
+            "candidate_decision",
+            "final_decision",
+            "human_confirmation",
+            "confirmation_id",
+            "confirmed_by",
+            "confirmed_at",
+            "validator_output_hash",
+            "validator_output_path",
+            "receipt_path",
+            "receipt_hash"
+          ],
+          "properties": {
+            "status": {"const": "complete"},
+            "project_id": {"type": "string", "minLength": 1},
+            "run_id": {"type": "string", "minLength": 1},
+            "route": {
+              "enum": [
+                "agent",
+                "rag",
+                "generation_workflow",
+                "ai_workbench",
+                "knowledge_graph",
+                "sft",
+                "general"
+              ]
+            },
+            "stage": {"$ref": "#/$defs/stage_id"},
+            "input_hash": {"$ref": "#/$defs/sha256"},
+            "candidate_decision": {"$ref": "#/$defs/stage_decision"},
+            "final_decision": {"$ref": "#/$defs/stage_decision"},
+            "human_confirmation": {"const": "accepted"},
+            "confirmation_id": {"type": "string", "minLength": 1},
+            "confirmed_by": {"type": "string", "minLength": 1},
+            "confirmed_at": {"type": "string", "format": "date-time"},
+            "validator_output_hash": {"$ref": "#/$defs/sha256"},
+            "validator_output_path": {"$ref": "#/$defs/project_relative_path"},
+            "scope_hash": {"$ref": "#/$defs/sha256"},
+            "scope_manifest": {"type": "object"},
+            "check_id": {"type": "string", "minLength": 1},
+            "recheck_reason": {"type": "string", "minLength": 1},
+            "checked_at": {"type": "string", "format": "date-time"},
+            "review_due_at": {"type": "string", "format": "date-time"},
+            "input_version": {"type": "string", "minLength": 1},
+            "receipt_path": {"$ref": "#/$defs/project_relative_path"},
+            "receipt_hash": {"$ref": "#/$defs/sha256"}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "error_reason", "evidence_locator"],
+          "properties": {
+            "status": {"const": "invalid"},
+            "error_reason": {"type": "string", "minLength": 1},
+            "evidence_locator": {"type": "string", "minLength": 1}
+          }
+        }
+      ]
+    }
+  }
+}

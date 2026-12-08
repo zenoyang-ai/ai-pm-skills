@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="680" viewBox="0 0 1400 680" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<rect x="0" y="0" width="1400" height="680" fill="#FAFAFB"/>
+<defs>
+<marker id="a-control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1D4ED8"/></marker>
+<marker id="a-exception" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2626"/></marker>
+</defs>
+<style>
+.n-box{fill:#FFFFFF;stroke:#C7D0DC;stroke-width:1.2}
+.n-title{fill:#1F2937;font-size:14px;font-weight:600}
+.n-desc{fill:#374151;font-size:11.5px}
+.n-rule{fill:#334155;font-size:10.5px}
+.n-box.primary{fill:#EAF2FF;stroke:#1D4ED8}
+.n-box.startend{fill:#EEF2F7;stroke:#64748B}
+.n-box.decision{fill:#FFFBEB;stroke:#D97706}
+.n-box.exception{fill:#FEF2F2;stroke:#DC2626}
+.n-box.rule_group{fill:#FFFFFF;stroke:#64748B;stroke-dasharray:4 3}
+.edge{fill:none;stroke-width:1.6}
+.edge.control{stroke:#1D4ED8}
+.edge.data{stroke:#64748B;stroke-dasharray:5 3}
+.edge.exception{stroke:#DC2626;stroke-dasharray:5 3}
+.edge.timeout{stroke:#D97706;stroke-dasharray:5 3}
+.edge.rollback{stroke:#DC2626;stroke-dasharray:6 3}
+.elabel{fill:#374151;font-size:10.5px}
+.clabel{fill:#FFFFFF;stroke:#C7D0DC}
+.lane-head{fill:#EEF2F7}
+.lane-title{fill:#1F2937;font-size:12.5px;font-weight:600}
+.lane-sub{fill:#334155;font-size:10.5px}
+.lane-panel{stroke:#C7D0DC;stroke-width:1}
+.phase{fill:none;stroke:#C7D0DC}
+.phase-title{fill:#334155;font-size:12px;font-weight:600}
+.phase-goal{fill:#374151;font-size:10.5px}
+.gtitle{fill:#1F2937;font-size:20px;font-weight:700}
+.refnote{fill:#334155;font-size:10.5px;font-weight:600}
+</style>
+<g id="background">
+<rect x="40" y="40" width="400" height="600" fill="#EEF2F7" opacity="0.42" data-lane="requester" class="lane-panel"/>
+<rect x="40" y="40" width="400" height="42" fill="white" opacity="0.92" class="lane-header"/>
+<line x1="40" y1="82" x2="440" y2="82" stroke="#C7D0DC" stroke-width="1"/>
+<text x="240" y="60" class="lane-title" text-anchor="middle" dominant-baseline="middle">申请人</text>
+<text x="240" y="76" class="lane-sub" text-anchor="middle" dominant-baseline="middle">提交申请</text>
+<rect x="460" y="40" width="400" height="600" fill="#FFFBEB" opacity="0.42" data-lane="approver" class="lane-panel"/>
+<rect x="460" y="40" width="400" height="42" fill="white" opacity="0.92" class="lane-header"/>
+<line x1="460" y1="82" x2="860" y2="82" stroke="#C7D0DC" stroke-width="1"/>
+<text x="660" y="60" class="lane-title" text-anchor="middle" dominant-baseline="middle">审批人</text>
+<text x="660" y="76" class="lane-sub" text-anchor="middle" dominant-baseline="middle">业务审批</text>
+<rect x="880" y="40" width="400" height="600" fill="#EAF2FF" opacity="0.42" data-lane="record" class="lane-panel"/>
+<rect x="880" y="40" width="400" height="42" fill="white" opacity="0.92" class="lane-header"/>
+<line x1="880" y1="82" x2="1280" y2="82" stroke="#C7D0DC" stroke-width="1"/>
+<text x="1080" y="60" class="lane-title" text-anchor="middle" dominant-baseline="middle">记录台</text>
+<text x="1080" y="76" class="lane-sub" text-anchor="middle" dominant-baseline="middle">结果留痕</text>
+</g>
+<g id="edges">
+<path class="edge control" data-kind="control" data-relation-id="u06_submit_review" data-from="u06_submit" data-to="u06_review" data-path-role="happy_path" marker-end="url(#a-control)" d="M 360 290 L 540 290"/>
+<g data-relation-id="u06_submit_review"><rect data-role="edge-label" data-relation-id="u06_submit_review" x="421.0" y="265" width="58.0" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="450" y="276" class="elabel" text-anchor="middle" font-size="10.5">提交审批</text></g>
+<path class="edge control" data-kind="control" data-relation-id="u06_review_record" data-from="u06_review" data-to="u06_record" data-path-role="happy_path" marker-end="url(#a-control)" d="M 780 290 L 960 290"/>
+<g data-relation-id="u06_review_record"><rect data-role="edge-label" data-relation-id="u06_review_record" x="824.2" y="265" width="71.7" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="860" y="276" class="elabel" text-anchor="middle" font-size="10.5">是 → 记录</text></g>
+<path class="edge exception" data-kind="exception" data-relation-id="u06_review_wait" data-from="u06_review" data-to="u06_wait" data-path-role="exception" marker-end="url(#a-exception)" d="M 660 330 L 660 400"/>
+<g data-relation-id="u06_review_wait"><rect data-role="edge-label" data-relation-id="u06_review_wait" x="658.9" y="354" width="82.2" height="16" fill="white" stroke="#C7D0DC" rx="3"/><text x="700" y="365" class="elabel" text-anchor="middle" font-size="10.5">否 → 待处理</text></g>
+<path class="edge control" data-kind="control" data-relation-id="u06_record_done" data-from="u06_record" data-to="u06_done" data-path-role="happy_path" marker-end="url(#a-control)" d="M 1080 317 L 1080 370"/>
+</g>
+<g id="nodes">
+<g class="node" data-id="u06_submit" data-type="start">
+<rect x="120" y="263" width="240" height="54" rx="27.0" class="n-box startend"/>
+<text x="240" y="283.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">提交审批</text>
+<text x="240" y="298.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">申请内容</text>
+</g>
+<g class="node" data-id="u06_review" data-type="decision">
+<polygon points="660.0,250 780,290.0 660.0,330 540,290.0" class="n-box decision"/>
+<text x="660" y="283.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">主管审批?</text>
+<text x="660" y="298.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">通过或待处理</text>
+</g>
+<g class="node" data-id="u06_record" data-type="task">
+<rect x="960" y="263" width="240" height="54" rx="8" class="n-box primary"/>
+<text x="1080" y="283.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">记录审批结果</text>
+<text x="1080" y="298.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">结果与备注</text>
+</g>
+<g class="node" data-id="u06_wait" data-type="end">
+<rect x="540" y="400" width="240" height="42" rx="21.0" class="n-box exception"/>
+<text x="660" y="414.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">待主管处理</text>
+<text x="660" y="429.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">未确认</text>
+</g>
+<g class="node" data-id="u06_done" data-type="end">
+<rect x="1000" y="370" width="160" height="42" rx="21.0" class="n-box startend"/>
+<text x="1080" y="384.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">审批完成</text>
+<text x="1080" y="399.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">结果已记录</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,54 @@
+diagram:
+  type: architecture
+  style: flat
+  architecture_mode: system_ai
+  layer_order: []
+  target_surface: proposal
+layers: []
+components:
+- id: n_a
+  title: 功能A
+  kind: service
+  layer: null
+  container: null
+- id: n_b
+  title: 功能B
+  kind: service
+  layer: null
+  container: null
+- id: n_c
+  title: 功能C
+  kind: service
+  layer: null
+  container: null
+- id: n_d
+  title: 功能D
+  kind: service
+  layer: null
+  container: null
+- id: n_e
+  title: 功能E
+  kind: service
+  layer: null
+  container: null
+- id: n_f
+  title: 功能F
+  kind: service
+  layer: null
+  container: null
+- id: n_g
+  title: 功能G
+  kind: service
+  layer: null
+  container: null
+- id: n_h
+  title: 功能H
+  kind: service
+  layer: null
+  container: null
+- id: n_i
+  title: 功能I
+  kind: service
+  layer: null
+  container: null
+relations: []

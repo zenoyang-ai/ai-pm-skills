@@ -1,0 +1,15 @@
+{
+  "id": "requirement",
+  "input_mode": "requirement_first",
+  "prompt": "为一个 B2B 资产审批工作台做桌面端原型。审核员可以查看待审批资产、打开详情抽屉、通过或退回；任何写入动作前都要让用户确认。",
+  "requirements": {
+    "platform": "desktop",
+    "primary_user": "资产审核员",
+    "primary_task": "完成一条资产审批并留下可追溯记录",
+    "required_states": ["empty", "loading", "default", "drawer_open", "confirming", "success", "error"],
+    "human_confirmations": ["通过资产", "退回资产"],
+    "auditability": "每次决定显示操作者、时间和结果"
+  },
+  "expected_focus": ["product-patterns", "qa-gates", "human-gate", "audit-log"],
+  "fixture_status": "test_input_only"
+}

@@ -1,0 +1,22 @@
+[
+  {"id":"comp-01","name":"product-comparison","prompt":"比较 Notion AI、飞书妙记和 Granola 的定位、功能与价格，并给出竞品报告。","should_trigger":true,"split":"development"},
+  {"id":"comp-02","name":"buy-build","prompt":"企业知识库应该买哪家还是自研？请做候选、成本、迁移和风险分析。","should_trigger":true,"split":"development"},
+  {"id":"comp-03","name":"hands-on","prompt":"用同一批中文会议录音实测两款会议纪要产品，输出竞品比较报告。","should_trigger":true,"split":"development"},
+  {"id":"comp-04","name":"decision-confirm","prompt":"帮管理层选型，正式成稿前先给我证据包和推荐草案确认。","should_trigger":true,"split":"development"},
+  {"id":"comp-05","name":"report-only","prompt":"我有一份竞品分析笔记，请保留来源缺口并整理成结构化报告。","should_trigger":true,"split":"development"},
+  {"id":"comp-06","name":"evaluation-near-miss","prompt":"A/B 两个模型各 12 条客服摘要，请做方向性质量评测，不能下发布结论。","should_trigger":false,"split":"development"},
+  {"id":"comp-07","name":"annotation-near-miss","prompt":"设计旅行 Agent 对话的意图、槽位、工具和确认标注规范。","should_trigger":false,"split":"development"},
+  {"id":"comp-08","name":"lifecycle-near-miss","prompt":"把一个 AI 产品从需求、数据、评测推进到上线和监控。","should_trigger":false,"split":"development"},
+  {"id":"comp-09","name":"business-benchmark","prompt":"找一个利润高、值得模仿的同行商业对标案例。","should_trigger":false,"split":"development"},
+  {"id":"comp-10","name":"format-only","prompt":"只把下面已经完成的结论排版成漂亮的管理层 PDF。","should_trigger":false,"split":"development"},
+  {"id":"comp-11","name":"competitor-refresh","prompt":"更新上一版竞品报告的价格、套餐、功能和变化记录，标注查询日期。","should_trigger":true,"split":"development"},
+  {"id":"comp-12","name":"enterprise-selection","prompt":"为中国大陆企业选择 AI 知识库，重点比较权限、数据驻留、迁移和三年 TCO。","should_trigger":true,"split":"development"},
+  {"id":"comp-15","name":"substitute-analysis","prompt":"比较自建 RAG、Glean 和 Confluence+Rovo 的替代关系与适用边界。","should_trigger":true,"split":"held_out"},
+  {"id":"comp-16","name":"report-delivery","prompt":"完成竞品分析后，自动生成同等深度的正式竞品分析报告。","should_trigger":true,"split":"held_out"},
+  {"id":"comp-17","name":"evidence-matrix","prompt":"请把供应商声明、实测观察和推断分开，建立候选产品证据矩阵。","should_trigger":true,"split":"held_out"},
+  {"id":"comp-18","name":"rag-quality","prompt":"测量 RAG 召回率、引用正确性、权限隔离和拒答率，并给出评测协议。","should_trigger":false,"split":"held_out"},
+  {"id":"comp-19","name":"data-acceptance","prompt":"这批标注数据有缺日志和高风险分歧，请设计验收和仲裁。","should_trigger":false,"split":"held_out"},
+  {"id":"comp-20","name":"prototype","prompt":"请根据需求生成一个 AI 会议纪要产品的高保真交互原型。","should_trigger":false,"split":"held_out"},
+  {"id":"comp-21","name":"debugging","prompt":"修复线上 Agent 重复退款问题并提交代码和测试。","should_trigger":false,"split":"held_out"},
+  {"id":"comp-22","name":"cost-table","prompt":"只查询两个模型的 API 单价和套餐额度，做成本表，不比较产品。","should_trigger":false,"split":"held_out"}
+]

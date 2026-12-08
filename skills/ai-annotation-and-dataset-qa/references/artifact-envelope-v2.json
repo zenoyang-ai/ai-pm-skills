@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ai-artifact-envelope/v2",
+  "title": "AI specialist artifact envelope v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "envelope_version",
+    "artifact_type",
+    "canonical_type",
+    "target_stage",
+    "artifact_id",
+    "artifact_version",
+    "producer_skill",
+    "artifact_owner",
+    "handoff_target",
+    "evidence_tag",
+    "runtime_status",
+    "producer_gate_status",
+    "normalized_gate_status",
+    "artifact_ref",
+    "artifact_content_hash",
+    "source_refs",
+    "input_artifacts",
+    "unknowns",
+    "hash_spec",
+    "envelope_hash"
+  ],
+  "properties": {
+    "envelope_version": {"const": "ai-artifact-envelope/v2"},
+    "artifact_type": {"enum": ["evaluation", "competitor_report", "dataset_card", "change_record"]},
+    "canonical_type": {"enum": ["evaluation_report", "competitor_canvas", "data_availability", "dataset_change_record"]},
+    "target_stage": {"enum": ["F05", "F06", "F13"]},
+    "artifact_id": {"type": "string", "minLength": 1},
+    "artifact_version": {"type": "integer", "minimum": 1},
+    "producer_skill": {"enum": ["ai-evaluation", "ai-competitive-analysis", "ai-annotation-and-dataset-qa"]},
+    "artifact_owner": {"const": "specialist"},
+    "handoff_target": {"const": "ai-product-lifecycle"},
+    "evidence_tag": {"enum": ["historical_fact", "reconstruction", "new_validation", "result_claim", "pending_assumption", "dependency_unavailable"]},
+    "runtime_status": {"enum": ["design-run", "execute-supported", "analyze-results", "blocked", "not_run"]},
+    "producer_gate_status": {"enum": ["draft", "pending", "go", "conditional", "iterate", "stop", "recommend", "no_recommendation", "blocked", "accept", "hold"]},
+    "normalized_gate_status": {"enum": ["draft", "pending", "accepted", "iterate", "stop"]},
+    "artifact_ref": {"type": "string", "minLength": 1},
+    "artifact_content_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "source_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "ref"],
+        "properties": {
+          "kind": {"enum": ["local_file", "external_uri", "artifact", "ledger", "raw_record", "versioned_input"]},
+          "ref": {"type": "string", "minLength": 1},
+          "content_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"kind": {"enum": ["local_file", "ledger", "raw_record", "versioned_input"]}}},
+            "then": {"required": ["content_hash"]}
+          }
+        ]
+      }
+    },
+    "input_artifacts": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "detail", "blocking"],
+        "properties": {
+          "code": {"type": "string", "minLength": 1},
+          "detail": {"type": "string", "minLength": 1},
+          "blocking": {"type": "boolean"}
+        }
+      }
+    },
+    "hash_spec": {"const": "sha256:jcs-utf8-excluding-envelope-hash-v1"},
+    "envelope_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"producer_skill": {"const": "ai-evaluation"}}},
+      "then": {"properties": {"artifact_type": {"const": "evaluation"}, "canonical_type": {"const": "evaluation_report"}, "target_stage": {"const": "F13"}}}
+    },
+    {
+      "if": {"properties": {"producer_skill": {"const": "ai-competitive-analysis"}}},
+      "then": {"properties": {"artifact_type": {"const": "competitor_report"}, "canonical_type": {"const": "competitor_canvas"}, "target_stage": {"const": "F05"}}}
+    },
+    {
+      "if": {"properties": {"producer_skill": {"const": "ai-annotation-and-dataset-qa"}, "artifact_type": {"const": "dataset_card"}}, "required": ["producer_skill", "artifact_type"]},
+      "then": {"properties": {"canonical_type": {"const": "data_availability"}, "target_stage": {"const": "F06"}}}
+    },
+    {
+      "if": {"properties": {"producer_skill": {"const": "ai-annotation-and-dataset-qa"}, "artifact_type": {"const": "change_record"}}, "required": ["producer_skill", "artifact_type"]},
+      "then": {"properties": {"canonical_type": {"const": "dataset_change_record"}, "target_stage": {"const": "F13"}}}
+    },
+    {
+      "if": {"properties": {"unknowns": {"contains": {"type": "object", "properties": {"blocking": {"const": true}}, "required": ["blocking"]}}}},
+      "then": {"properties": {"normalized_gate_status": {"not": {"const": "accepted"}}}}
+    },
+    {
+      "if": {"properties": {"evidence_tag": {"const": "dependency_unavailable"}}},
+      "then": {
+        "properties": {
+          "runtime_status": {"enum": ["blocked", "not_run"]},
+          "normalized_gate_status": {"enum": ["iterate", "stop"]},
+          "unknowns": {"minItems": 1, "contains": {"properties": {"blocking": {"const": true}}, "required": ["blocking"]}}
+        }
+      }
+    }
+  ]
+}

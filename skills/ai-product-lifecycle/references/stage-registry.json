@@ -1,0 +1,1464 @@
+{
+  "schema_version": "1.2.0",
+  "registry_name": "ai-product-lifecycle",
+  "evidence_tags": [
+    "historical_fact",
+    "reconstruction",
+    "new_validation",
+    "pending_assumption",
+    "result_claim"
+  ],
+  "artifact_statuses": [
+    "draft",
+    "in_review",
+    "accepted",
+    "rejected",
+    "stale",
+    "archived",
+    "not_applicable"
+  ],
+  "stage_statuses": [
+    "not_started",
+    "in_progress",
+    "draft",
+    "blocked",
+    "passed",
+    "stale",
+    "archived"
+  ],
+  "decisions": [
+    "Go",
+    "Iterate",
+    "Stop",
+    "Archive"
+  ],
+  "project_types": [
+    "general",
+    "agent",
+    "rag",
+    "generation_workflow",
+    "ai_workbench",
+    "knowledge_graph",
+    "sft"
+  ],
+  "context_tags": [
+    "complex_tob",
+    "document_intelligence",
+    "compliance_review",
+    "org_approval_chain",
+    "async_workflow",
+    "platform_release"
+  ],
+  "conditional_artifacts": {
+    "structured_research_dossier": {
+      "stage_id": "F03",
+      "required_artifacts": [
+        "structured_research_dossier"
+      ],
+      "when": {
+        "context_tags_any": [
+          "complex_tob",
+          "document_intelligence",
+          "compliance_review"
+        ],
+        "assurance_profiles": [
+          "regulated"
+        ]
+      },
+      "reason": "复杂 ToB 流程、文档智能、合规审核或 regulated 档位需要字段级业务底稿。"
+    },
+    "project_approval_narrative": {
+      "stage_id": "F01",
+      "required_artifacts": [
+        "project_approval_narrative"
+      ],
+      "when": {
+        "context_tags_any": [
+          "org_approval_chain"
+        ]
+      },
+      "reason": "存在公司审批链（预算批准、出资方、定期汇报决策）时才强制立项叙事，与 M15 non_triggers 对齐。"
+    },
+    "budget_request": {
+      "stage_id": "F01",
+      "required_artifacts": [
+        "budget_request"
+      ],
+      "when": {
+        "context_tags_any": [
+          "org_approval_chain"
+        ]
+      },
+      "reason": "需要申请预算的项目才强制预算申请产物。"
+    },
+    "decision_chain": {
+      "stage_id": "F02",
+      "required_artifacts": [
+        "decision_chain"
+      ],
+      "when": {
+        "context_tags_any": [
+          "org_approval_chain"
+        ]
+      },
+      "reason": "依赖审批链推进的项目才强制决策链产物。"
+    },
+    "stakeholder_update": {
+      "stage_id": "F15",
+      "required_artifacts": [
+        "stakeholder_update"
+      ],
+      "when": {
+        "context_tags_any": [
+          "org_approval_chain"
+        ]
+      },
+      "reason": "需要向上汇报的项目才强制干系人汇报产物。"
+    },
+    "async_task_contract": {
+      "stage_id": "F10",
+      "required_artifacts": [
+        "async_task_contract"
+      ],
+      "when": {
+        "context_tags_any": [
+          "async_workflow"
+        ]
+      },
+      "reason": "出现异步、定时、自动任务或通知任务时，必须冻结任务生命周期、幂等、重试、超时、取消、时区、去重和人工接管。"
+    },
+    "platform_admission_check": {
+      "stage_id": "F06S",
+      "required_artifacts": [
+        "platform_admission_check"
+      ],
+      "when": {
+        "context_tags_any": [
+          "platform_release"
+        ]
+      },
+      "reason": "进入开发前冻结主体资质、类目归属、备案前置依赖草案与提审风险，暴露路线级不可行。"
+    },
+    "platform_submission_readiness": {
+      "stage_id": "F14",
+      "required_artifacts": [
+        "platform_submission_readiness"
+      ],
+      "input_artifacts": [
+        {
+          "type": "platform_admission_check",
+          "stage_id": "F06S"
+        }
+      ],
+      "when": {
+        "context_tags_any": [
+          "platform_release"
+        ]
+      },
+      "reason": "提交当日核对该版本是否仍可提交。"
+    }
+  },
+  "runtime_modes": [
+    "historical_record",
+    "local_reconstruction",
+    "new_validation",
+    "fake_offline",
+    "replay_only",
+    "live_blocked",
+    "live_unverified",
+    "internal_use",
+    "pilot_uat",
+    "production_verified"
+  ],
+  "security_review_policy": {
+    "max_age_days": 30,
+    "invalidate_on": [
+      "data_source_changed",
+      "permission_changed",
+      "model_provider_changed",
+      "external_action_changed",
+      "deployment_scope_changed"
+    ]
+  },
+  "assurance_profiles": {
+    "personal-local": {
+      "label": "个人本地",
+      "allow_not_applicable": true,
+      "allow_not_applicable_types": [
+        "wbs",
+        "raci",
+        "milestones",
+        "risk_register",
+        "test_cases",
+        "project_approval_narrative",
+        "budget_request",
+        "decision_chain",
+        "distribution_channel_test",
+        "monetization_review",
+        "stakeholder_update"
+      ],
+      "human_receipt": "required",
+      "requires_live_evidence": false,
+      "stage_overrides": {
+        "F12": {
+          "required_artifacts": [
+            "delivery_checklist"
+          ]
+        },
+        "F14": {
+          "required_artifacts": [
+            "distribution_channel_test"
+          ]
+        },
+        "F15": {
+          "required_artifacts": [
+            "monetization_review"
+          ]
+        }
+      }
+    },
+    "team": {
+      "label": "团队协作",
+      "allow_not_applicable": true,
+      "allow_not_applicable_types": [
+        "wbs",
+        "raci",
+        "milestones",
+        "risk_register",
+        "test_cases",
+        "project_approval_narrative",
+        "budget_request",
+        "decision_chain",
+        "stakeholder_update"
+      ],
+      "human_receipt": "required",
+      "requires_live_evidence": false,
+      "stage_overrides": {}
+    },
+    "regulated": {
+      "label": "高风险/受监管",
+      "allow_not_applicable": false,
+      "human_receipt": "required",
+      "requires_live_evidence": true,
+      "require_trusted_human_receipt": true,
+      "live_evidence_stages": [
+        "F14"
+      ]
+    }
+  },
+  "capability_overlays": {
+    "retrieval": {
+      "F10": {
+        "required_artifacts": [
+          "retrieval_spec"
+        ]
+      },
+      "F13": {
+        "required_artifacts": [
+          "retrieval_evaluation_dimensions"
+        ]
+      }
+    },
+    "generation": {
+      "F10": {
+        "required_artifacts": [
+          "generation_constraints"
+        ]
+      },
+      "F13": {
+        "required_artifacts": [
+          "generation_evaluation_dimensions"
+        ]
+      }
+    },
+    "agent_actions": {
+      "F10": {
+        "required_artifacts": [
+          "agent_execution_contract"
+        ]
+      },
+      "F13": {
+        "required_artifacts": [
+          "agent_evaluation_dimensions"
+        ]
+      }
+    },
+    "graph": {
+      "F10": {
+        "required_artifacts": [
+          "graph_schema"
+        ]
+      },
+      "F13": {
+        "required_artifacts": [
+          "graph_quality_report"
+        ]
+      }
+    },
+    "training": {
+      "F06": {
+        "required_artifacts": [
+          "training_data_card"
+        ]
+      },
+      "F10": {
+        "required_artifacts": [
+          "training_config"
+        ]
+      },
+      "F13": {
+        "required_artifacts": [
+          "generalization_report"
+        ]
+      }
+    },
+    "workbench": {
+      "F09": {
+        "required_artifacts": [
+          "artifact_contract"
+        ]
+      },
+      "F10": {
+        "required_artifacts": [
+          "step_run_contract"
+        ]
+      },
+      "F13": {
+        "required_artifacts": [
+          "replay_protocol"
+        ]
+      },
+      "F14": {
+        "required_artifacts": [
+          "export_redaction_audit"
+        ]
+      }
+    },
+    "multimodal": {
+      "F06": {
+        "required_artifacts": [
+          "multimodal_data_profile"
+        ]
+      },
+      "F10": {
+        "required_artifacts": [
+          "multimodal_contract"
+        ]
+      },
+      "F13": {
+        "required_artifacts": [
+          "multimodal_evaluation_dimensions"
+        ]
+      },
+      "F14": {
+        "required_artifacts": [
+          "multimodal_monitoring_plan"
+        ]
+      }
+    },
+    "growth": {
+      "F07": {
+        "required_artifacts": [
+          "pricing_experiment"
+        ]
+      },
+      "F14": {
+        "required_artifacts": [
+          "acquisition_funnel",
+          "retention_cohort",
+          "distribution_channel_test",
+          "monetization_readiness"
+        ]
+      },
+      "F15": {
+        "required_artifacts": [
+          "growth_metrics_review",
+          "monetization_review"
+        ]
+      }
+    },
+    "voice_realtime": {
+      "F10": {
+        "required_artifacts": [
+          "realtime_contract"
+        ]
+      },
+      "F13": {
+        "required_artifacts": [
+          "realtime_evaluation_dimensions"
+        ]
+      }
+    }
+  },
+  "route_overrides": {
+    "agent": {
+      "F10": {
+        "required_artifacts": [
+          "agent_execution_contract"
+        ]
+      },
+      "F13": {
+        "required_artifacts": [
+          "agent_evaluation_dimensions"
+        ]
+      }
+    },
+    "rag": {
+      "F10": {
+        "required_artifacts": [
+          "retrieval_spec"
+        ]
+      },
+      "F13": {
+        "required_artifacts": [
+          "rag_evaluation_dimensions"
+        ]
+      },
+      "F14": {
+        "required_artifacts": [
+          "knowledge_release_record"
+        ]
+      }
+    },
+    "generation_workflow": {
+      "F10": {
+        "required_artifacts": [
+          "generation_constraints"
+        ]
+      },
+      "F13": {
+        "required_artifacts": [
+          "platform_rule_fixtures"
+        ]
+      },
+      "F14": {
+        "required_artifacts": [
+          "template_rule_release"
+        ]
+      }
+    },
+    "ai_workbench": {
+      "F09": {
+        "required_artifacts": [
+          "artifact_contract"
+        ]
+      },
+      "F10": {
+        "required_artifacts": [
+          "step_run_contract"
+        ]
+      },
+      "F13": {
+        "required_artifacts": [
+          "replay_protocol"
+        ]
+      },
+      "F14": {
+        "required_artifacts": [
+          "export_redaction_audit"
+        ]
+      }
+    },
+    "knowledge_graph": {
+      "F10": {
+        "required_artifacts": [
+          "graph_schema"
+        ]
+      },
+      "F13": {
+        "required_artifacts": [
+          "graph_quality_report"
+        ]
+      },
+      "F14": {
+        "required_artifacts": [
+          "knowledge_update_log"
+        ]
+      }
+    },
+    "sft": {
+      "F06": {
+        "required_artifacts": [
+          "training_data_card"
+        ]
+      },
+      "F10": {
+        "required_artifacts": [
+          "training_config"
+        ]
+      },
+      "F13": {
+        "required_artifacts": [
+          "generalization_report"
+        ]
+      },
+      "F14": {
+        "required_artifacts": [
+          "model_release_record"
+        ]
+      }
+    }
+  },
+  "stages": [
+    {
+      "id": "F00",
+      "sequence": 0,
+      "name": "事实冻结",
+      "purpose": "把来源、事实、未知项、时间线和角色边界分开，避免复盘过程制造历史事实。",
+      "required_inputs": [
+        "source_materials_or_user_facts"
+      ],
+      "required_artifacts": [
+        {
+          "type": "fact_ledger",
+          "name": "事实台账"
+        },
+        {
+          "type": "evidence_map",
+          "name": "证据地图"
+        },
+        {
+          "type": "timeline",
+          "name": "时间线"
+        },
+        {
+          "type": "role_boundary",
+          "name": "角色边界"
+        }
+      ],
+      "optional_artifacts": [
+        "source_inventory",
+        "conflict_log",
+        "open_questions"
+      ],
+      "gate": [
+        "所有关键事实有 source_refs",
+        "历史事实与重建/假设分栏",
+        "角色边界没有未标注升级"
+      ],
+      "failure_states": [
+        "missing_source",
+        "unresolved_conflict",
+        "role_inflation",
+        "metric_without_scope"
+      ],
+      "next_stage": "F01",
+      "depends_on": [],
+      "applicable_project_types": [
+        "all"
+      ]
+    },
+    {
+      "id": "F01",
+      "sequence": 1,
+      "name": "立项与问题定义",
+      "purpose": "定义服务对象、待解决问题、目标、非目标、约束和决策边界；公司内路径还需把方案转成可批准的立项叙事与预算申请。",
+      "required_inputs": [
+        "fact_ledger",
+        "evidence_map",
+        "role_boundary"
+      ],
+      "required_artifacts": [
+        {
+          "type": "project_charter",
+          "name": "项目章程"
+        },
+        {
+          "type": "problem_statement",
+          "name": "Problem Statement"
+        },
+        {
+          "type": "goals_and_non_goals",
+          "name": "目标与非目标"
+        },
+        {
+          "type": "brd_draft",
+          "name": "BRD 初稿"
+        }
+      ],
+      "optional_artifacts": [
+        "constraint_register",
+        "decision_log"
+      ],
+      "gate": [
+        "问题可被观察或验证",
+        "目标包含口径和时间范围",
+        "非目标排除了不可证实承诺"
+      ],
+      "failure_states": [
+        "solution_first",
+        "vague_problem",
+        "goal_without_baseline",
+        "scope_creep"
+      ],
+      "next_stage": "F02",
+      "depends_on": [
+        "F00"
+      ],
+      "applicable_project_types": [
+        "all"
+      ]
+    },
+    {
+      "id": "F02",
+      "sequence": 2,
+      "name": "用户与干系人",
+      "purpose": "识别实际使用者、付费/决策者、被影响者、交付者和安全责任人；公司内路径还需显式化批准、出资与资源决策链。",
+      "required_inputs": [
+        "project_charter",
+        "problem_statement"
+      ],
+      "required_artifacts": [
+        {
+          "type": "user_profile",
+          "name": "用户画像"
+        },
+        {
+          "type": "customer_profile",
+          "name": "客户画像"
+        },
+        {
+          "type": "stakeholder_map",
+          "name": "干系人图"
+        },
+        {
+          "type": "pain_matrix",
+          "name": "痛点矩阵"
+        }
+      ],
+      "optional_artifacts": [
+        "jobs_to_be_done",
+        "permission_matrix_draft"
+      ],
+      "gate": [
+        "用户角色与任务对应",
+        "痛点有来源或明确待验证",
+        "高风险干系人没有被省略"
+      ],
+      "failure_states": [
+        "persona_theater",
+        "buyer_user_confusion",
+        "missing_operator",
+        "missing_risk_owner"
+      ],
+      "next_stage": "F03",
+      "depends_on": [
+        "F01"
+      ],
+      "applicable_project_types": [
+        "all"
+      ]
+    },
+    {
+      "id": "F03",
+      "sequence": 3,
+      "name": "需求调研",
+      "purpose": "通过访谈、观察、问卷或已有记录还原任务、频次、成本、例外和决策标准。",
+      "required_inputs": [
+        "user_profile",
+        "stakeholder_map",
+        "pain_matrix"
+      ],
+      "required_artifacts": [
+        {
+          "type": "research_plan",
+          "name": "调研方案"
+        },
+        {
+          "type": "research_findings",
+          "name": "调研结论"
+        },
+        {
+          "type": "scenario_analysis",
+          "name": "场景分析"
+        }
+      ],
+      "optional_artifacts": [
+        "interview_transcripts",
+        "survey_report",
+        "observation_log",
+        "task_inventory"
+      ],
+      "gate": [
+        "样本/来源和限制可追溯",
+        "事实、用户原话和解释分开",
+        "关键例外被纳入"
+      ],
+      "failure_states": [
+        "leading_questions",
+        "unsupported_generalization",
+        "missing_edge_case",
+        "research_plan_as_result"
+      ],
+      "next_stage": "F04",
+      "depends_on": [
+        "F02"
+      ],
+      "applicable_project_types": [
+        "all"
+      ]
+    },
+    {
+      "id": "F04",
+      "sequence": 4,
+      "name": "As-Is 与机会点",
+      "purpose": "把现状流程、人工决策、系统边界、等待和返工显式化，定位 AI 介入点。",
+      "required_inputs": [
+        "research_findings",
+        "scenario_analysis"
+      ],
+      "required_artifacts": [
+        {
+          "type": "as_is_process",
+          "name": "As-Is 流程"
+        },
+        {
+          "type": "baseline",
+          "name": "基线"
+        },
+        {
+          "type": "pain_and_intervention_matrix",
+          "name": "痛点与 AI 介入点"
+        }
+      ],
+      "optional_artifacts": [
+        "service_blueprint",
+        "handoff_map",
+        "cost_of_delay"
+      ],
+      "gate": [
+        "流程含输入、动作、输出和例外",
+        "基线有分母/时间窗口",
+        "AI 介入点有非 AI 替代比较"
+      ],
+      "failure_states": [
+        "missing_baseline",
+        "automation_bias",
+        "hidden_manual_step",
+        "wrong_intervention_point"
+      ],
+      "next_stage": "F05",
+      "depends_on": [
+        "F03"
+      ],
+      "applicable_project_types": [
+        "all"
+      ]
+    },
+    {
+      "id": "F05",
+      "sequence": 5,
+      "name": "竞品与替代方案",
+      "purpose": "比较人工流程、规则、既有工具、供应商和自建方案，形成差异化决策。",
+      "required_inputs": [
+        "problem_statement",
+        "as_is_process",
+        "baseline"
+      ],
+      "required_artifacts": [
+        {
+          "type": "competitor_canvas",
+          "name": "竞品画布"
+        },
+        {
+          "type": "mrd",
+          "name": "MRD"
+        },
+        {
+          "type": "alternative_decision",
+          "name": "替代方案与差异化决策"
+        }
+      ],
+      "optional_artifacts": [
+        "pricing_notes",
+        "buy_build_partner_matrix",
+        "source_verified_market_scan"
+      ],
+      "gate": [
+        "替代方案包含不做 AI 的选项",
+        "比较维度与用户任务相关",
+        "外部信息有来源日期"
+      ],
+      "failure_states": [
+        "keyword_competition",
+        "stale_market_claim",
+        "ai_default",
+        "feature_copying"
+      ],
+      "next_stage": "F06",
+      "depends_on": [
+        "F04"
+      ],
+      "applicable_project_types": [
+        "all"
+      ]
+    },
+    {
+      "id": "F06",
+      "sequence": 6,
+      "name": "AI 适用性与数据/模型可行性",
+      "purpose": "判断 AI 是否创造可验证的增量，并核查数据、模型、成本、延迟和质量可行性。",
+      "required_inputs": [
+        "baseline",
+        "alternative_decision",
+        "scenario_analysis"
+      ],
+      "required_artifacts": [
+        {
+          "type": "ai_fit_matrix",
+          "name": "AI 适用性矩阵"
+        },
+        {
+          "type": "data_availability",
+          "name": "数据可用性"
+        },
+        {
+          "type": "model_selection",
+          "name": "模型选型"
+        },
+        {
+          "type": "data_roadmap",
+          "name": "数据路线图"
+        }
+      ],
+      "optional_artifacts": [
+        "cost_latency_budget",
+        "model_risk_register",
+        "no_ai_decision"
+      ],
+      "gate": [
+        "AI 任务与非 AI 任务分层",
+        "数据和模型假设可测试",
+        "成本/延迟/质量阈值已定义"
+      ],
+      "failure_states": [
+        "ai_solutionism",
+        "data_unavailable",
+        "model_without_eval",
+        "cost_unbounded"
+      ],
+      "next_stage": "F06S",
+      "depends_on": [
+        "F05"
+      ],
+      "applicable_project_types": [
+        "all"
+      ]
+    },
+    {
+      "id": "F06S",
+      "sequence": 6.5,
+      "name": "数据权利与安全门禁",
+      "purpose": "横切检查权限、隐私、版权、删除、审计、越权、数据留存、人工升级和降级边界。",
+      "horizontal": true,
+      "required_inputs": [
+        "data_availability",
+        "model_selection",
+        "role_boundary"
+      ],
+      "required_artifacts": [
+        {
+          "type": "data_rights_register",
+          "name": "数据权利登记"
+        },
+        {
+          "type": "privacy_and_security_assessment",
+          "name": "隐私与安全评估"
+        },
+        {
+          "type": "permission_matrix",
+          "name": "权限矩阵"
+        },
+        {
+          "type": "deletion_audit_degradation_boundary",
+          "name": "删除、审计与降级边界"
+        }
+      ],
+      "optional_artifacts": [
+        "threat_model",
+        "retention_schedule",
+        "incident_runbook",
+        "copyright_review"
+      ],
+      "gate": [
+        "高风险数据有权利依据",
+        "权限按最小必要原则定义",
+        "拒答、人工升级、删除和审计路径可执行",
+        "未通过时不得进入外部数据/模型上线"
+      ],
+      "failure_states": [
+        "unclear_rights",
+        "privacy_gap",
+        "overbroad_permission",
+        "no_deletion_path",
+        "no_degradation"
+      ],
+      "next_stage": "F07",
+      "depends_on": [
+        "F06"
+      ],
+      "applicable_project_types": [
+        "all"
+      ]
+    },
+    {
+      "id": "F07",
+      "sequence": 7,
+      "name": "需求池与路线图",
+      "purpose": "把问题和可行性转成可排序需求，明确 MVP、版本边界、依赖和停止条件。",
+      "required_inputs": [
+        "ai_fit_matrix",
+        "data_roadmap",
+        "data_rights_register"
+      ],
+      "required_artifacts": [
+        {
+          "type": "requirements_backlog",
+          "name": "需求池"
+        },
+        {
+          "type": "prioritization_decision",
+          "name": "优先级决策"
+        },
+        {
+          "type": "mvp_scope",
+          "name": "MVP 范围"
+        },
+        {
+          "type": "version_roadmap",
+          "name": "版本路线图"
+        }
+      ],
+      "optional_artifacts": [
+        "dependency_map",
+        "release_policy",
+        "kill_criteria"
+      ],
+      "gate": [
+        "MVP 有明确不做项",
+        "优先级依据用户价值/风险/成本",
+        "依赖和停止条件可见"
+      ],
+      "failure_states": [
+        "everything_is_mvp",
+        "priority_without_reason",
+        "roadmap_as_commitment",
+        "ignored_gate"
+      ],
+      "next_stage": "F08",
+      "depends_on": [
+        "F06",
+        "F06S"
+      ],
+      "applicable_project_types": [
+        "all"
+      ]
+    },
+    {
+      "id": "F08",
+      "sequence": 8,
+      "name": "POC 与 MVP",
+      "purpose": "以最小闭环验证关键假设，建立成功阈值、失败证据和停止条件。",
+      "required_inputs": [
+        "mvp_scope",
+        "ai_fit_matrix",
+        "version_roadmap"
+      ],
+      "required_artifacts": [
+        {
+          "type": "poc_report",
+          "name": "POC 报告"
+        },
+        {
+          "type": "mvp_hypothesis_card",
+          "name": "MVP 假设卡"
+        },
+        {
+          "type": "poc_validation_result",
+          "name": "POC 技术验证结果"
+        },
+        {
+          "type": "mvp_validation_result",
+          "name": "MVP 用户/工作流验证结果"
+        },
+        {
+          "type": "success_thresholds",
+          "name": "成功阈值"
+        },
+        {
+          "type": "stop_conditions",
+          "name": "停止条件"
+        }
+      ],
+      "optional_artifacts": [
+        "prototype_recording",
+        "pilot_plan",
+        "cost_observation"
+      ],
+      "gate": [
+        "验证对象是关键假设而不是功能数量",
+        "数据集/样本/环境可复现",
+        "失败结果会改变决策"
+      ],
+      "validation_split": [
+        "poc_technical_feasibility",
+        "mvp_user_or_workflow_validation"
+      ],
+      "failure_states": [
+        "demo_as_validation",
+        "cherry_picking",
+        "no_stop_condition",
+        "pilot_without_owner"
+      ],
+      "next_stage": "F09",
+      "depends_on": [
+        "F07"
+      ],
+      "applicable_project_types": [
+        "all"
+      ]
+    },
+    {
+      "id": "F09",
+      "sequence": 9,
+      "name": "产品方案与架构",
+      "purpose": "将验证过的闭环落为 To-Be 业务流程、产品结构、数据清单、架构和数据流。",
+      "required_inputs": [
+        "poc_report",
+        "mvp_scope",
+        "stop_conditions"
+      ],
+      "required_artifacts": [
+        {
+          "type": "to_be_process",
+          "name": "To-Be 流程"
+        },
+        {
+          "type": "business_data_inventory",
+          "name": "业务数据清单"
+        },
+        {
+          "type": "product_structure",
+          "name": "产品结构"
+        },
+        {
+          "type": "architecture",
+          "name": "架构图"
+        },
+        {
+          "type": "data_flow",
+          "name": "数据流"
+        }
+      ],
+      "optional_artifacts": [
+        "integration_boundary",
+        "non_functional_requirements",
+        "capacity_estimate"
+      ],
+      "gate": [
+        "To-Be 与 As-Is 可比较",
+        "数据流标注来源/去向/权限",
+        "架构不超出已知边界"
+      ],
+      "failure_states": [
+        "architecture_theater",
+        "hidden_integration",
+        "unbounded_scope",
+        "data_flow_missing"
+      ],
+      "next_stage": "F10",
+      "depends_on": [
+        "F08"
+      ],
+      "applicable_project_types": [
+        "all"
+      ]
+    },
+    {
+      "id": "F10",
+      "sequence": 10,
+      "name": "AI/Agent 详细设计",
+      "purpose": "把模型、检索、工具、权限、状态、提示词、异常和人工接管写成可评测契约。",
+      "required_inputs": [
+        "architecture",
+        "data_flow",
+        "success_thresholds"
+      ],
+      "required_artifacts": [
+        {
+          "type": "intent_slot_design",
+          "name": "意图与槽位"
+        },
+        {
+          "type": "prompt_spec",
+          "name": "Prompt 规格"
+        },
+        {
+          "type": "tool_contract",
+          "name": "工具契约"
+        },
+        {
+          "type": "permission_spec",
+          "name": "权限规格"
+        },
+        {
+          "type": "state_machine",
+          "name": "状态机"
+        },
+        {
+          "type": "exception_fallback",
+          "name": "异常与兜底"
+        }
+      ],
+      "optional_artifacts": [
+        "retrieval_spec",
+        "generation_constraints",
+        "model_routing_policy",
+        "human_handoff_policy"
+      ],
+      "gate": [
+        "每个外部副作用有确认/回执边界",
+        "工具参数和失败码可验证",
+        "状态机覆盖重试/中断/降级",
+        "安全规则先于模型输出"
+      ],
+      "failure_states": [
+        "prompt_only_design",
+        "tool_without_permission",
+        "side_effect_without_confirm",
+        "silent_failure"
+      ],
+      "next_stage": "F11",
+      "depends_on": [
+        "F09"
+      ],
+      "applicable_project_types": [
+        "agent",
+        "rag",
+        "generation_workflow",
+        "ai_workbench",
+        "knowledge_graph",
+        "sft",
+        "general"
+      ]
+    },
+    {
+      "id": "F11",
+      "sequence": 11,
+      "name": "PRD 与原型",
+      "purpose": "将产品和 AI 契约转成页面链路、字段、交互状态和可验收的 PRD/原型。",
+      "required_inputs": [
+        "product_structure",
+        "state_machine",
+        "exception_fallback"
+      ],
+      "required_artifacts": [
+        {
+          "type": "prd",
+          "name": "PRD"
+        },
+        {
+          "type": "page_flow",
+          "name": "页面链路"
+        },
+        {
+          "type": "prototype",
+          "name": "原型"
+        },
+        {
+          "type": "field_and_state_spec",
+          "name": "字段与交互状态"
+        },
+        {
+          "type": "acceptance_criteria",
+          "name": "验收标准"
+        }
+      ],
+      "optional_artifacts": [
+        "content_spec",
+        "accessibility_notes",
+        "copy_deck"
+      ],
+      "gate": [
+        "主流程和失败流程均可走通",
+        "每个关键状态有用户可见反馈",
+        "验收标准可执行而非形容词"
+      ],
+      "failure_states": [
+        "happy_path_only",
+        "prototype_as_prd",
+        "missing_empty_state",
+        "unverifiable_acceptance"
+      ],
+      "next_stage": "F12",
+      "depends_on": [
+        "F10"
+      ],
+      "applicable_project_types": [
+        "all"
+      ]
+    },
+    {
+      "id": "F12",
+      "sequence": 12,
+      "name": "项目交付",
+      "purpose": "把方案拆成可交付任务、职责、里程碑、风险、测试和缺陷闭环；个人本地路径收敛为一张单人交付清单，重型协作产物可标不适用。",
+      "required_inputs": [
+        "prd",
+        "acceptance_criteria",
+        "architecture"
+      ],
+      "required_artifacts": [
+        {
+          "type": "wbs",
+          "name": "WBS"
+        },
+        {
+          "type": "raci",
+          "name": "RACI"
+        },
+        {
+          "type": "milestones",
+          "name": "里程碑"
+        },
+        {
+          "type": "risk_register",
+          "name": "风险台账"
+        },
+        {
+          "type": "test_cases",
+          "name": "测试用例"
+        },
+        {
+          "type": "bug_log",
+          "name": "Bug 表"
+        }
+      ],
+      "optional_artifacts": [
+        "release_checklist",
+        "runbook",
+        "handoff_receipt"
+      ],
+      "gate": [
+        "交付责任和完成定义明确",
+        "高风险路径有测试",
+        "未解决缺陷有影响等级和决策"
+      ],
+      "failure_states": [
+        "ownerless_work",
+        "test_gap",
+        "risk_ignored",
+        "done_without_receipt"
+      ],
+      "next_stage": "F13",
+      "depends_on": [
+        "F11"
+      ],
+      "applicable_project_types": [
+        "all"
+      ]
+    },
+    {
+      "id": "F13",
+      "sequence": 13,
+      "name": "评测与验收",
+      "purpose": "用代表性评测集、标注规则、Badcase、回归和 UAT 判断产品是否达到阈值。",
+      "required_inputs": [
+        "success_thresholds",
+        "test_cases",
+        "acceptance_criteria"
+      ],
+      "required_artifacts": [
+        {
+          "type": "evaluation_set",
+          "name": "评测集"
+        },
+        {
+          "type": "labeling_guideline",
+          "name": "标注规则"
+        },
+        {
+          "type": "evaluation_report",
+          "name": "评测报告"
+        },
+        {
+          "type": "badcase_register",
+          "name": "Badcase"
+        },
+        {
+          "type": "regression_report",
+          "name": "回归报告"
+        },
+        {
+          "type": "uat_record",
+          "name": "UAT 记录"
+        }
+      ],
+      "optional_artifacts": [
+        "rater_agreement",
+        "error_taxonomy",
+        "release_recommendation"
+      ],
+      "gate": [
+        "评测集覆盖真实任务和风险样本",
+        "结果包含样本量/口径/版本",
+        "Badcase 有归因和修复优先级",
+        "UAT 不等于生产价值"
+      ],
+      "failure_states": [
+        "benchmark_without_task",
+        "metric_without_denominator",
+        "replay_as_live",
+        "badcase_ignored",
+        "uat_overclaim"
+      ],
+      "next_stage": "F14",
+      "depends_on": [
+        "F12"
+      ],
+      "applicable_project_types": [
+        "all"
+      ]
+    },
+    {
+      "id": "F14",
+      "sequence": 14,
+      "name": "上线与运营",
+      "purpose": "定义灰度、埋点、监控、指标、人工反馈、降级、回滚、版本和运营节奏；启用 growth overlay 或走商业化路径时，追加获客漏斗、留存队列、定价实验与渠道验证。",
+      "required_inputs": [
+        "evaluation_report",
+        "uat_record",
+        "risk_register",
+        "bug_log"
+      ],
+      "required_artifacts": [
+        {
+          "type": "rollout_plan",
+          "name": "灰度方案"
+        },
+        {
+          "type": "telemetry_spec",
+          "name": "埋点与指标"
+        },
+        {
+          "type": "monitoring_plan",
+          "name": "监控方案"
+        },
+        {
+          "type": "degradation_plan",
+          "name": "降级方案"
+        },
+        {
+          "type": "rollback_plan",
+          "name": "回滚方案"
+        },
+        {
+          "type": "feedback_loop",
+          "name": "反馈闭环"
+        },
+        {
+          "type": "version_log",
+          "name": "版本日志"
+        },
+        {
+          "type": "runtime_evidence",
+          "name": "运行/部署证据"
+        }
+      ],
+      "optional_artifacts": [
+        "on_call_runbook",
+        "incident_report",
+        "launch_decision"
+      ],
+      "requires_live_evidence": true,
+      "gate": [
+        "上线状态由真实部署/运行证据支持",
+        "监控指标能触发动作",
+        "灰度失败可回滚",
+        "没有把离线评测写成业务收益"
+      ],
+      "failure_states": [
+        "deployment_unproven",
+        "monitoring_without_action",
+        "no_rollback",
+        "offline_as_production",
+        "value_overclaim"
+      ],
+      "next_stage": "F15",
+      "depends_on": [
+        "F13"
+      ],
+      "applicable_project_types": [
+        "all"
+      ]
+    },
+    {
+      "id": "F15",
+      "sequence": 15,
+      "name": "商业复盘与表达",
+      "purpose": "复盘决策、成本、价值、失败和可迁移能力，并生成事实边界内的面试/作品集材料；按路径分轨补变现复盘、增长指标复盘或向上汇报材料。",
+      "required_inputs": [
+        "version_log",
+        "feedback_loop",
+        "evaluation_report"
+      ],
+      "required_artifacts": [
+        {
+          "type": "roi_tco",
+          "name": "ROI/TCO"
+        },
+        {
+          "type": "retrospective",
+          "name": "复盘"
+        },
+        {
+          "type": "failure_reflection",
+          "name": "失败反思"
+        },
+        {
+          "type": "interview_story",
+          "name": "面试材料"
+        },
+        {
+          "type": "portfolio_case",
+          "name": "作品集材料"
+        },
+        {
+          "type": "metric_claim_card",
+          "name": "指标主张卡"
+        },
+        {
+          "type": "attribution_card",
+          "name": "归因卡"
+        },
+        {
+          "type": "counterfactual_or_limitations",
+          "name": "反事实或限制卡"
+        }
+      ],
+      "optional_artifacts": [
+        "decision_timeline",
+        "counterfactuals",
+        "next_experiment"
+      ],
+      "gate": [
+        "价值结论有归因和证据标签",
+        "个人贡献与团队/平台能力分开",
+        "建议/重建不写成历史上线事实"
+      ],
+      "failure_states": [
+        "roi_without_counterfactual",
+        "team_credit_as_personal",
+        "prototype_as_customer_result",
+        "polished_overclaim"
+      ],
+      "next_stage": null,
+      "depends_on": [
+        "F14"
+      ],
+      "applicable_project_types": [
+        "all"
+      ]
+    }
+  ]
+}

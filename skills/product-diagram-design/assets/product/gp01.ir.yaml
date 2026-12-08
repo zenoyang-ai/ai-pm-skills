@@ -1,0 +1,106 @@
+diagram:
+  type: architecture
+  presentation_grammar: capability_matrix
+  architecture_mode: product_capability
+  style: layered
+  title: AI 客服知识问答 · 产品架构总览（泛化探针 2 列）
+  subtitle: 2 列能力域 × 2/4 卡混合 · 泛化探针 GP01 · 证明 renderer 不锁 3×3
+  target_surface: prd
+  category: golden
+layers:
+- id: L1
+  title: L1 · 入口与问答层（2 列）
+  groups:
+  - id: L1-A
+    title: 多端问答入口
+    tag:
+      text: 入口
+      color: '#2563EB'
+    capabilities:
+    - title: Web / IM / 语音
+    - title: 会话续接
+  - id: L1-B
+    title: 对话式问答
+    tag:
+      text: AI
+      color: '#8B5CF6'
+    capabilities:
+    - title: 自然语言提问
+    - title: 多轮上下文追问
+    - title: 澄清反问补全
+    - title: 结构化引用卡片
+- id: L2
+  title: L2 · 检索与生成层（2 列）
+  groups:
+  - id: L2-A
+    title: 混合检索
+    tag:
+      text: AI
+      color: '#8B5CF6'
+    capabilities:
+    - title: 向量密集检索
+    - title: 关键词稀疏检索
+    - title: 重排融合排序
+  - id: L2-B
+    title: 生成与校验
+    tag:
+      text: 风控
+      color: '#EA580C'
+    capabilities:
+    - title: 受控生成
+    - title: 事实一致性校验
+    - title: 置信度门禁
+    - title: 幻觉兜底降级
+- id: L3
+  title: L3 · 治理与底座层（2 列）
+  groups:
+  - id: L3-A
+    title: 知识治理
+    tag:
+      text: 治理
+      color: '#EA580C'
+    capabilities:
+    - title: 入库流水线
+    - title: 权限与合规
+    - title: 质量监控
+    - title: 版本回滚
+  - id: L3-B
+    title: 知识底座
+    tag:
+      text: 数据
+      color: '#64748B'
+    capabilities:
+    - title: 知识库 / FAQ
+    - title: 向量索引
+cross_cutting:
+  placement: right_rail
+  kind: governance
+  title: 内容治理
+  items:
+  - title: 知识域权限
+    anchor_layer: L1
+  - title: 引用须溯源
+    span_layers:
+    - L2
+    - L3
+  - title: 更新审批
+    anchor_layer: L3
+    emph: true
+mechanism:
+  title: 核心设计机制
+  cards:
+  - number: A
+    title: 动静分流
+    description: 确定性检索结果与生成内容分离，结构卡片不参与 LLM 改写
+  - number: B
+    title: 引用绑定
+    description: 每条回答绑定知识出处，溯源链完整可点击展开
+  - number: C
+    title: 转人工闸门
+    description: 连续追问不命中或置信度不足时，自动转接人工坐席
+  - number: D
+    title: 权限穿透
+    description: 知识域细粒度授权贯穿整条问答链路，越权零放行
+dependency_edges: []
+_build:
+  canonical: unseen

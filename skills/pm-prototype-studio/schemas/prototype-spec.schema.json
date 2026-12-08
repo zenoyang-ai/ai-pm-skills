@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codex.local/pm-prototype-studio/prototype-spec.schema.json",
+  "title": "PM Prototype Studio Spec",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spec_version", "project", "review_mode", "screens", "flow", "design", "components", "references", "acceptance"],
+  "properties": {
+    "spec_version": {"type": "string", "minLength": 1},
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "platform", "viewport", "primary_user", "primary_task"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "platform": {"type": "string", "enum": ["web", "desktop", "mobile", "tablet"]},
+        "viewport": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["width", "height"],
+          "properties": {
+            "width": {"type": "integer", "minimum": 1},
+            "height": {"type": "integer", "minimum": 1}
+          }
+        },
+        "primary_user": {"type": "string", "minLength": 1},
+        "primary_task": {"type": "string", "minLength": 1}
+      }
+    },
+    "review_mode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {"type": {"type": "string", "enum": ["fast", "standard", "strict"]}}
+    },
+    "screens": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "purpose", "states", "components", "entry", "exit"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "purpose": {"type": "string", "minLength": 1},
+          "states": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+          "components": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "entry": {"type": "boolean"},
+          "exit": {"type": "boolean"}
+        }
+      }
+    },
+    "flow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary_path"],
+      "properties": {
+        "primary_path": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "secondary_paths": {"type": "array", "items": {"type": "array", "items": {"type": "string", "minLength": 1}}},
+        "human_confirmations": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tokens", "typography", "spacing"],
+      "properties": {
+        "tokens": {"type": "object"},
+        "typography": {"type": "object"},
+        "spacing": {"type": "object"},
+        "radius": {"type": "object"},
+        "shadows": {"type": "object"},
+        "icon_policy": {"type": "string"}
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "provenance"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "provenance": {"type": "string", "enum": ["library", "project_local", "local_new", "primitive"]},
+          "source": {"type": "string"},
+          "reason": {"type": "string"},
+          "variants": {"type": "array", "items": {"type": "string"}},
+          "states": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "inherit", "exclude"],
+        "properties": {
+          "source": {"type": "string", "minLength": 1},
+          "inherit": {"type": "array", "items": {"type": "string"}},
+          "exclude": {"type": "array", "items": {"type": "string"}},
+          "observations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["property", "value", "confidence"],
+              "properties": {
+                "property": {"type": "string", "minLength": 1},
+                "value": {},
+                "confidence": {"type": "string", "enum": ["observed", "inferred", "unknown"]},
+                "source": {"type": "string"},
+                "notes": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required_states", "required_interactions", "primary_path"],
+      "properties": {
+        "required_states": {"type": "array", "items": {"type": "string"}},
+        "required_interactions": {"type": "array", "items": {"type": "string"}},
+        "primary_path": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "reference_fidelity": {"type": "string"},
+        "visual_regression": {"type": "string"}
+      }
+    }
+  }
+}

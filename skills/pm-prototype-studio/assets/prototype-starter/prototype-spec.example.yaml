@@ -1,0 +1,59 @@
+{
+  "spec_version": "0.1",
+  "project": {
+    "name": "工作学习助手",
+    "platform": "web",
+    "viewport": {"width": 1440, "height": 900},
+    "primary_user": "需要同时管理工作与学习任务的知识工作者",
+    "primary_task": "查看今日优先级并让助手拆解下一步"
+  },
+  "review_mode": {"type": "standard"},
+  "screens": [
+    {
+      "id": "overview",
+      "purpose": "展示今日任务、进度与助手入口",
+      "states": ["default", "task_checked", "chat_replied", "confirmation_pending"],
+      "components": ["Sidebar", "MetricCards", "TaskList", "AIChat", "AgentRun", "HumanGate"],
+      "entry": true,
+      "exit": true
+    }
+  ],
+  "flow": {
+    "primary_path": ["overview"],
+    "secondary_paths": [["overview"]],
+    "human_confirmations": ["外部日历写入前确认"]
+  },
+  "design": {
+    "tokens": {"brand": "#5367E8", "background": "#F5F7FB", "surface": "#FFFFFF", "ink": "#172033"},
+    "typography": {"family": "Inter, system-ui, sans-serif", "body": "14px", "heading": "32px"},
+    "spacing": {"base": "4px", "card": "22px", "section": "18px"},
+    "radius": {"card": "20px", "control": "10px"},
+    "shadows": {"card": "0 12px 35px rgba(35, 49, 85, 0.08)"},
+    "icon_policy": "优先使用项目图标库；模板仅使用可替换字符占位"
+  },
+  "components": [
+    {"id": "Sidebar", "provenance": "local_new", "reason": "当前项目没有可复用的深色侧边栏组件", "variants": ["compact", "expanded"], "states": ["active", "idle"]},
+    {"id": "MetricCards", "provenance": "primitive", "variants": ["default", "with_progress"]},
+    {"id": "TaskList", "provenance": "local_new", "reason": "需要将任务勾选、状态和截止时间组合为本项目局部模式", "variants": ["default"], "states": ["open", "checked"]},
+    {"id": "AIChat", "provenance": "local_new", "reason": "需要支持用户消息与助手回复的最小可点击状态", "variants": ["default"], "states": ["empty", "conversation"]},
+    {"id": "AgentRun", "provenance": "primitive", "states": ["completed", "pending", "planned"]},
+    {"id": "HumanGate", "provenance": "primitive", "states": ["waiting", "confirmed"]}
+  ],
+  "references": [
+    {
+      "source": "example_reference:assistant-dashboard",
+      "inherit": ["sidebar_and_main_content_split", "soft_surface_cards"],
+      "exclude": ["example_brand_assets", "unreadable_copy"],
+      "observations": [
+        {"property": "layout", "value": "persistent navigation beside the main workspace", "confidence": "observed"}
+      ]
+    }
+  ],
+  "acceptance": {
+    "required_states": ["default", "task_checked", "chat_replied", "confirmation_pending"],
+    "required_interactions": ["勾选任务并看到状态反馈", "发送消息并追加助手回复", "点击等待确认并显示未执行提示"],
+    "primary_path": ["overview"],
+    "reference_fidelity": "无参考图；以需求和 Spec 为准",
+    "visual_regression": "1440x900 固定视口下布局不溢出，关键区域可截图比较"
+  }
+}

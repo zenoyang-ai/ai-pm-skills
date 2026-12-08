@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="640" viewBox="0 0 1400 640" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<rect x="0" y="0" width="1400" height="640" fill="#FAFAFB"/>
+<defs>
+<marker id="a-control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563EB"/></marker>
+<marker id="a-exception" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2626"/></marker>
+</defs>
+<style>
+.n-box{fill:#FFFFFF;stroke:#D8DCE3;stroke-width:1.2}
+.n-title{fill:#1F2937;font-size:14px;font-weight:600}
+.n-desc{fill:#6B7280;font-size:11.5px}
+.n-rule{fill:#475569;font-size:10.5px}
+.n-box.primary{fill:#EFF6FF;stroke:#2563EB}
+.n-box.startend{fill:#F1F5F9;stroke:#64748B}
+.n-box.decision{fill:#FFFBEB;stroke:#D97706}
+.n-box.exception{fill:#FEF2F2;stroke:#DC2626}
+.n-box.rule_group{fill:#FFFFFF;stroke:#64748B;stroke-dasharray:4 3}
+.edge{fill:none;stroke-width:1.6}
+.edge.control{stroke:#2563EB}
+.edge.data{stroke:#64748B;stroke-dasharray:5 3}
+.edge.exception{stroke:#DC2626;stroke-dasharray:5 3}
+.edge.timeout{stroke:#D97706;stroke-dasharray:5 3}
+.edge.rollback{stroke:#DC2626;stroke-dasharray:6 3}
+.elabel{fill:#6B7280;font-size:10.5px}
+.clabel{fill:#FFFFFF;stroke:#D8DCE3}
+.lane-head{fill:#F1F5F9}
+.lane-title{fill:#1F2937;font-size:12.5px;font-weight:600}
+.lane-sub{fill:#475569;font-size:10.5px}
+.lane-panel{stroke:#D8DCE3;stroke-width:1}
+.phase{fill:none;stroke:#D8DCE3}
+.phase-title{fill:#475569;font-size:12px;font-weight:600}
+.phase-goal{fill:#6B7280;font-size:10.5px}
+.gtitle{fill:#1F2937;font-size:20px;font-weight:700}
+.refnote{fill:#475569;font-size:10.5px;font-weight:600}
+</style>
+<g id="background">
+
+</g>
+<g id="edges">
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 700 88 L 700 130"/>
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 700 184 L 700 230"/>
+<path class="edge control" data-kind="control" marker-end="url(#a-control)" d="M 700 310 L 700 355"/>
+<g><rect data-role="edge-label" x="686.0" y="321.5" width="56.0" height="16" fill="white" stroke="#D8DCE3" rx="3"/><text x="714" y="332" class="elabel" text-anchor="middle" font-size="10.5">否</text></g>
+<path class="edge exception" data-kind="exception" marker-end="url(#a-exception)" d="M 770 270 L 860 270"/>
+<g><rect data-role="edge-label" x="785.5" y="247.0" width="59.0" height="16" fill="white" stroke="#D8DCE3" rx="3"/><text x="815" y="258" class="elabel" text-anchor="middle" font-size="10.5">是(异常)</text></g>
+<path class="edge exception" data-kind="exception" marker-end="url(#a-exception)" d="M 980 297 L 980 330"/>
+<path class="edge exception" data-kind="exception" marker-end="url(#a-exception)" d="M 980 410 L 980 520"/>
+<g><rect data-role="edge-label" x="966.0" y="454.0" width="56.0" height="16" fill="white" stroke="#D8DCE3" rx="3"/><text x="994" y="465" class="elabel" text-anchor="middle" font-size="10.5">成功</text></g>
+<path class="edge exception" data-kind="exception" marker-end="url(#a-exception)" d="M 890 370 L 890 470 L 805 470"/>
+<g><rect data-role="edge-label" x="876.0" y="409.0" width="56.0" height="16" fill="white" stroke="#D8DCE3" rx="3"/><text x="904" y="420" class="elabel" text-anchor="middle" font-size="10.5">失败</text></g>
+<path class="edge exception" data-kind="exception" marker-end="url(#a-exception)" d="M 805 524 L 805 560"/>
+<g><rect data-role="edge-label" x="790.0" y="531.0" width="58.0" height="16" fill="white" stroke="#D8DCE3" rx="3"/><text x="819" y="542" class="elabel" text-anchor="middle" font-size="10.5">回滚完成</text></g>
+</g>
+<g id="nodes">
+<g class="node" data-id="a1" data-type="start">
+<rect x="625" y="50" width="150" height="38" rx="19.0" class="n-box startend"/>
+<text x="700" y="69" class="n-title" text-anchor="middle" font-size="14">支付成功</text>
+</g>
+<g class="node" data-id="a2" data-type="task">
+<rect x="590" y="130" width="220" height="54" rx="8" class="n-box primary"/>
+<text x="700" y="157" class="n-title" text-anchor="middle" font-size="14">对账与风控核查</text>
+</g>
+<g class="node" data-id="a3" data-type="decision">
+<polygon points="700.0,230 770,270.0 700.0,310 630,270.0" class="n-box decision"/>
+<text x="700" y="270" class="n-title" text-anchor="middle" font-size="14">发现异常?</text>
+</g>
+<g class="node" data-id="a4" data-type="end">
+<rect x="630" y="355" width="140" height="38" rx="19.0" class="n-box startend"/>
+<text x="700" y="374" class="n-title" text-anchor="middle" font-size="14">订单正常完成</text>
+</g>
+<g class="node" data-id="b1" data-type="task">
+<rect x="860" y="243" width="240" height="54" rx="8" class="n-box exception"/>
+<text x="980" y="270" class="n-title" text-anchor="middle" font-size="14">冻结资金并发起退款</text>
+</g>
+<g class="node" data-id="b2" data-type="decision">
+<polygon points="980.0,330 1070,370.0 980.0,410 890,370.0" class="n-box decision"/>
+<text x="980" y="370" class="n-title" text-anchor="middle" font-size="14">退款执行结果?</text>
+</g>
+<g class="node" data-id="e2" data-type="end">
+<rect x="905" y="520" width="150" height="38" rx="19.0" class="n-box startend"/>
+<text x="980" y="539" class="n-title" text-anchor="middle" font-size="14">客户已退款</text>
+</g>
+<g class="node" data-id="d1" data-type="task">
+<rect x="700" y="470" width="210" height="54" rx="8" class="n-box exception"/>
+<text x="805" y="497" class="n-title" text-anchor="middle" font-size="14">回滚到原交易状态</text>
+</g>
+<g class="node" data-id="e3" data-type="end">
+<rect x="700" y="560" width="210" height="38" rx="19.0" class="n-box exception"/>
+<text x="805" y="579" class="n-title" text-anchor="middle" font-size="14">已回滚至原状</text>
+</g>
+</g>
+</svg>

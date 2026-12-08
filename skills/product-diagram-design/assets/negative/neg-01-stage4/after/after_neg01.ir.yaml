@@ -1,0 +1,30 @@
+diagram:
+  purpose: 阶段4 决策与风控：归因结论分型 + 调价规则集 5 道拦截
+  audience: 产品评审
+  target_surface: proposal
+  type: flowchart
+  detail_level: detail
+  notation_mode: editorial_product
+nodes:
+  - {id: n0, type: start, title: 阶段3 置信达标, importance: primary, path_role: happy_path}
+  - {id: c, type: decision, title: "归因结论类型?", importance: primary, path_role: happy_path}
+  - {id: e1, type: end, title: 排查完成, importance: secondary, path_role: happy_path}
+  - {id: r, type: task, title: 产出补货/调拨建议, importance: secondary, path_role: happy_path}
+  - {id: e2, type: end, title: 补货已产出, importance: secondary, path_role: happy_path}
+  - {id: p, type: task, title: 生成调价建议, importance: primary, path_role: happy_path}
+  - {id: rg, type: rule_group, title: 调价风控规则集, importance: primary, path_role: happy_path}
+  - {id: pd, type: decision, title: "全部通过?", importance: primary, path_role: happy_path}
+  - {id: to5, type: end, title: 进入阶段 5 审批, importance: primary, path_role: happy_path}
+  - {id: bk, type: task, title: 拦截改价并告警, importance: secondary, path_role: exception}
+  - {id: e3, type: end, title: 超限拦截, importance: secondary, path_role: exception}
+edges:
+  - {from: n0, to: c, type: control, label: "", handoff: false}
+  - {from: c, to: e1, type: control, label: 无异常, handoff: false}
+  - {from: c, to: r, type: control, label: 断货, handoff: false}
+  - {from: r, to: e2, type: control, label: "", handoff: false}
+  - {from: c, to: p, type: control, label: 价格问题, handoff: false}
+  - {from: p, to: rg, type: control, label: "", handoff: false}
+  - {from: rg, to: pd, type: control, label: "", handoff: false}
+  - {from: pd, to: to5, type: control, label: 是, handoff: false}
+  - {from: pd, to: bk, type: exception, label: "否(任一违反)", handoff: false}
+  - {from: bk, to: e3, type: exception, label: "", handoff: false}

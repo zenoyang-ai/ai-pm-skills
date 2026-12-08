@@ -1,0 +1,106 @@
+name: diagram-skill-ci
+
+# v1.0 Flowchart + Swimlane 治理保险 + v1.1 Architecture / Product 自动化回归。
+# 任一失败 → push / PR 红灯，阻止"模型改完忘记跑测试就合入 main"。
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 依赖
+        run: |
+          pip install pyyaml
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin fonts-noto-cjk
+          fc-match "Noto Sans CJK SC"
+
+      - name: Regression（四层核心 + required 时 Relation QA）
+        run: python evals/regression_runner.py
+
+      - name: Contract hardening tests（共享 Renderer / IR / QA 契约）
+        run: python -m unittest evals.test_contract_hardening -v
+
+      - name: Swimlane Production Freeze Guard（2 Unseen + 5 Negative）
+        run: python evals/swimlane_freeze_runner.py
+
+      - name: Mutation 杀菌（16/16 must ALL-KILLED）
+        run: python evals/mutation_runner.py
+
+      - name: Architecture 自校验（7/7 分发 PASS + NEG before 必须 FAIL）
+        run: python scripts/build_arch.py --validate
+
+      - name: Architecture Mutation（12/12 must ALL-KILLED）
+        run: python evals/arch_mutation_runner.py
+
+      - name: Product Capability 自校验（7/7 PASS + NEG-P01 必须 FAIL）
+        run: python scripts/build_product.py --validate
+
+      - name: Product Mutation（22/22 must ALL-KILLED + 正控 0 issue）
+        run: python evals/product_mutation_runner.py
+
+      - name: Product Production Entry E2E（fresh IR → CLI → SVG + PNG + IR）
+        run: |
+          python -c "
+          import yaml, os
+          ir = {
+            'diagram': {'type':'architecture','presentation_grammar':'capability_matrix',
+                        'architecture_mode':'product_capability','style':'layered',
+                        'title':'CI Fresh Minimal Product','target_surface':'prd','category':'unseen'},
+            'layers': [
+              {'id':'L1','title':'感知层','groups':[{'title':'输入','capabilities':[{'title':'意图识别'},{'title':'情绪识别'}]},
+                                                    {'title':'聚合','capabilities':[{'title':'事件合并'},{'title':'去重'}]}]},
+              {'id':'L2','title':'决策层','groups':[{'title':'规划','capabilities':[{'title':'拆解目标'},{'title':'编排子任务'}]},
+                                                    {'title':'策略','capabilities':[{'title':'预算约束'},{'title':'风控'}]}]},
+              {'id':'L3','title':'执行层','groups':[{'title':'交付','capabilities':[{'title':'消息触达'},{'title':'工单'}]},
+                                                    {'title':'回调','capabilities':[{'title':'状态回写'},{'title':'反馈'}]}]},
+            ],
+            'cross_cutting': {'placement':'right_rail','kind':'governance','title':'治理',
+                              'items':[{'title':'全链路审计','span_layers':['L1','L3']},
+                                       {'title':'数据脱敏','anchor_layer':'L2'}]},
+            'dependency_edges': [],
+          }
+          open('/tmp/fresh-product.ir.yaml','w',encoding='utf-8').write(yaml.safe_dump(ir, allow_unicode=True, sort_keys=False))
+          "
+          python scripts/build_product.py --from-ir /tmp/fresh-product.ir.yaml --out /tmp/e2e-fresh
+          test -s /tmp/e2e-fresh.svg && test -s /tmp/e2e-fresh.png \
+            && test -s /tmp/e2e-fresh.ir.yaml && echo "FRESH E2E OK"
+
+      - name: Product Schema Guard E2E（arbitrary layer id 必须 Hard-Fail）
+        run: |
+          python -c "
+          import yaml
+          ir = {
+            'diagram': {'type':'architecture','presentation_grammar':'capability_matrix',
+                        'architecture_mode':'product_capability','style':'layered',
+                        'title':'CI Schema Guard','target_surface':'prd'},
+            'layers': [
+              {'id':'ux','title':'L1','groups':[{'title':'G1','capabilities':[{'title':'a'},{'title':'b'}]},
+                                                 {'title':'G2','capabilities':[{'title':'c'},{'title':'d'}]}]},
+              {'id':'ai','title':'L2','groups':[{'title':'G1','capabilities':[{'title':'a'},{'title':'b'}]},
+                                                 {'title':'G2','capabilities':[{'title':'c'},{'title':'d'}]}]},
+              {'id':'data','title':'L3','groups':[{'title':'G1','capabilities':[{'title':'a'},{'title':'b'}]},
+                                                 {'title':'G2','capabilities':[{'title':'c'},{'title':'d'}]}]},
+            ],
+            'cross_cutting': {'placement':'right_rail','kind':'governance','title':'G',
+                              'items':[{'title':'AI 治理','anchor_layer':'ai'}]},
+            'dependency_edges': [],
+          }
+          open('/tmp/invalid-product.ir.yaml','w',encoding='utf-8').write(yaml.safe_dump(ir, allow_unicode=True, sort_keys=False))
+          "
+          set +e
+          python scripts/build_product.py --from-ir /tmp/invalid-product.ir.yaml --out /tmp/e2e-invalid >/dev/null 2>&1
+          rc=$?
+          set -e
+          test "$rc" -ne 0 && echo "SCHEMA-GUARD OK (noncanonical layer id rejected)"
+
+      - name: Surface 集成（4 档 + fail-fast + missing-IR）
+        run: python evals/surface_integration.py

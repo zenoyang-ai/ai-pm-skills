@@ -1,0 +1,149 @@
+diagram:
+  type: architecture
+  presentation_grammar: capability_matrix
+  architecture_mode: product_capability
+  style: layered
+  title: 企业级 RAG 知识问答平台 · 产品架构总览
+  subtitle: 四层业务视图 · 横切企业安全与知识治理 · 面向企业内部知识问答
+  target_surface: prd
+  category: unseen
+layers:
+- id: L1
+  title: L1 · 用户触达与查询层
+  groups:
+  - id: L1-A
+    title: 多端查询入口
+    tag:
+      text: 入口
+      color: '#2563EB'
+    capabilities:
+    - title: Web / 桌面 / 移动端
+    - title: 企业 IM 内嵌问答
+    - title: 语音转写查询
+  - id: L1-B
+    title: 查询理解
+    tag:
+      text: AI
+      color: '#8B5CF6'
+    capabilities:
+    - title: 问题改写与补全
+    - title: 意图与实体识别
+    - title: 查询语义检索
+  - id: L1-C
+    title: 结果呈现
+    tag:
+      text: UX
+      color: '#64748B'
+    capabilities:
+    - title: 结构化片段卡片
+    - title: 引用出处高亮
+    - title: 流式生成回复
+- id: L2
+  title: L2 · 知识检索与生成层
+  groups:
+  - id: L2-A
+    title: 混合检索
+    tag:
+      text: AI
+      color: '#8B5CF6'
+    capabilities:
+    - title: 向量密集检索
+    - title: 关键词稀疏检索
+    - title: 重排融合排序
+  - id: L2-B
+    title: 生成与校验
+    tag:
+      text: 风控
+      color: '#EA580C'
+    capabilities:
+    - title: 受控生成
+    - title: 事实一致性校验
+    - title: 置信度门禁
+  - id: L2-C
+    title: 多轮对话编排
+    tag:
+      text: AI
+      color: '#8B5CF6'
+    capabilities:
+    - title: 上下文维护
+    - title: 指代消解
+    - title: 澄清反问
+- id: L3
+  title: L3 · 知识治理与运维层
+  groups:
+  - id: L3-A
+    title: 知识入库流水线
+    tag:
+      text: 知识
+      color: '#64748B'
+    capabilities:
+    - title: 文档解析与切分
+    - title: 向量化与索引
+    - title: 增量同步
+  - id: L3-B
+    title: 权限与合规
+    tag:
+      text: 安全
+      color: '#EA580C'
+    capabilities:
+    - title: 知识域细粒度授权
+    - title: 密级与访问审计
+    - title: 合规脱敏
+  - id: L3-C
+    title: 质量监控
+    tag:
+      text: 质量
+      color: '#64748B'
+    capabilities:
+    - title: 命中率 / 拒答率追踪
+    - title: Badcase 回收
+    - title: 评测集回归
+- id: L4
+  title: L4 · 数据与基础设施层
+  groups:
+  - id: L4-A
+    title: 知识数据源
+    tag:
+      text: 数据
+      color: '#64748B'
+    capabilities:
+    - title: 知识库与文档中心
+    - title: FAQ 与结构化条目
+    - title: 外部授权资料
+  - id: L4-B
+    title: 基础服务
+    tag:
+      text: 底座
+      color: '#64748B'
+    capabilities:
+    - title: 向量数据库
+    - title: 对象存储
+    - title: 消息与任务队列
+  - id: L4-C
+    title: 可观测性
+    tag:
+      text: 运维
+      color: '#64748B'
+    capabilities:
+    - title: 链路追踪
+    - title: 成本与用量统计
+    - title: 告警与容量规划
+cross_cutting:
+  placement: right_rail
+  kind: governance
+  title: 知识安全与治理
+  items:
+  - title: 细粒度权限隔离
+    anchor_layer: L1
+  - title: 敏感内容脱敏
+    span_layers:
+    - L2
+  - title: 引用须可溯源
+    anchor_layer: L3
+  - title: 知识更新审批
+    anchor_layer: L4
+    emph: true
+mechanism: null
+dependency_edges: []
+_build:
+  canonical: unseen

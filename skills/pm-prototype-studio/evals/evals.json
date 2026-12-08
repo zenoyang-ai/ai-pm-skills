@@ -1,0 +1,34 @@
+{
+  "version": "0.1",
+  "skill": "pm-prototype-studio",
+  "purpose": "用三类最小场景验证输入识别、Spec 约束、交互状态和交付诚实性",
+  "cases": [
+    {
+      "id": "clone",
+      "fixture": "fixtures/clone.json",
+      "mode": "reference_clone",
+      "must_preserve": ["页面骨架", "主视觉层级", "关键内容密度", "同级内容左基线", "固定导航底部安全区", "按交付目的区分墨刀 HTML/.fig/SVG 路线"],
+      "must_not_invent": ["看不清的业务文案", "不可验证的组件状态"],
+      "required_artifacts": ["prototype-spec.yaml", "dist/index.html", "screen-map.md", "decision-log.md", "screenshots/baseline", "geometry-audit.json", "design-handoff.json", "figma-prompt.md", "figma-import.svg", "modao-prompt.md"]
+      ,"assertions": ["几何 actual 来自 DOM 且绑定当前 HTML 哈希", "快速连续动作不会被旧计时器覆盖", "SVG 源校验不冒充 Figma/墨刀导入通过", "Manifest artifacts 均可解析"]
+    },
+    {
+      "id": "requirement",
+      "fixture": "fixtures/requirement.json",
+      "mode": "requirement_first",
+      "must_preserve": ["主任务", "角色权限边界", "人类确认点"],
+      "must_not_invent": ["没有写进需求的外部副作用", "不存在的品牌资产"],
+      "required_artifacts": ["prototype-spec.yaml", "dist/index.html", "test-report.html", "manifest.json"]
+      ,"assertions": ["主流程 passed 时存在依赖锁和原始测试结果", "组合状态与异步回收有回归用例", "写入动作保留人类确认点"]
+    },
+    {
+      "id": "hybrid",
+      "fixture": "fixtures/hybrid.json",
+      "mode": "hybrid_reference_requirement",
+      "must_preserve": ["参考 A 的布局比例", "参考 B 的卡片密度", "PRD 的审批流程"],
+      "must_not_invent": ["把参考图的装饰误认为产品规则", "跳过冲突记录"],
+      "required_artifacts": ["prototype-spec.yaml", "decision-log.md", "figma-handoff.md", "modao-checklist.md", "geometry-audit.json", "design-handoff.json", "figma-prompt.md", "figma-import.svg", "modao-prompt.md"]
+      ,"assertions": ["冲突取舍写入 decision-log", "参考坐标与用户确认 refinement 分开记录", "目标工具状态不超出真实验证"]
+    }
+  ]
+}

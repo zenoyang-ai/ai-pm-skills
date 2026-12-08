@@ -1,0 +1,18 @@
+id: u03
+title: 支付异常：退款与回滚
+diagram_type: flowchart
+surface: 资金 / 风控
+scenario: 支付成功后对账与风控核查发现异常，冻结资金并发起退款；退款失败则回滚到原交易状态。
+happy_path: 支付成功 → 对账与风控核查 → 发现异常?(否) → 订单正常完成
+branches:
+  - {trigger: 发现异常?(是), path: 冻结资金并发起退款 → 退款执行结果?(成功) → 客户已退款, type: exception}
+  - {trigger: 退款执行结果?(失败), path: 回滚到原交易状态 → 已回滚至原状, type: rollback}
+key_disciplines:
+  - rollback 动作必须命名回滚目标（回滚到原交易状态）
+  - 回滚出边带明确目标标签
+  - 主 happy path 单列竖直，异常/回滚走外围
+expect: 自动 QA（几何 / 语义 / 布局 / 目标尺寸可读性）全 PASS（语义含 rollback 目标检查），无 Hard Fail，总分 ≥88
+artifacts:
+  svg: assets/unseen/u03_refund/u03_refund.svg
+  png: assets/unseen/u03_refund/u03_refund.png
+  ir:  assets/unseen/u03_refund/u03.ir.yaml

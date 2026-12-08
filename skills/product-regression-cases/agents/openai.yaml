@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bug 回归用例维护"
+  short_description: "从已确认问题整理可复用回归用例，并按版本变更选择本次检查范围"
+  default_prompt: "请使用 $product-regression-cases，独立完成我提供的这项工作；复用已知资料，只追问影响本次交付的缺口。"

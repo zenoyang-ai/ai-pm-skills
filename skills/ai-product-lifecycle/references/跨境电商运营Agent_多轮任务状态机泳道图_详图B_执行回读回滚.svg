@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="960" viewBox="0 0 1400 960">
+  <defs>
+    <filter id="cs" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+    <marker id="ag" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#ef4444"/>
+    </marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#ea580c"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; }
+      .tt  { font-size:22px; font-weight:800; fill:#0f172a; text-anchor:middle; }
+      .ts  { font-size:11px; fill:#64748b; text-anchor:middle; }
+      .lh  { font-size:14px; font-weight:700; text-anchor:middle; dominant-baseline:middle; }
+      .ls  { font-size:10.5px; fill:#64748b; text-anchor:middle; dominant-baseline:middle; }
+      .pn2 { font-size:11px; font-weight:700; fill:#334155; }
+      .pg  { font-size:10.5px; fill:#64748b; }
+      .bt  { font-size:12.5px; font-weight:700; fill:#1e293b; text-anchor:middle; dominant-baseline:middle; }
+      .bd  { font-size:10.5px; fill:#64748b; text-anchor:middle; dominant-baseline:middle; }
+      .dt  { font-size:12px; font-weight:700; fill:#92400e; text-anchor:middle; dominant-baseline:middle; }
+      .dd  { font-size:10.5px; font-weight:500; fill:#b45309; text-anchor:middle; dominant-baseline:middle; }
+      .el  { font-size:10.5px; font-weight:600; text-anchor:middle; dominant-baseline:middle; }
+      .sb  { font-size:10.5px; font-weight:700; fill:#ffffff; text-anchor:middle; dominant-baseline:middle; }
+      .ref { font-size:10.5px; fill:#7c3aed; font-weight:600; text-anchor:middle; dominant-baseline:middle; font-style:italic; }
+      .lg  { font-size:10.5px; fill:#334155; }
+      .cg  { fill:none; stroke:#64748b; stroke-width:1.8; marker-end:url(#ag); }
+      .cb  { fill:none; stroke:#2563eb; stroke-width:2; marker-end:url(#ab); }
+      .erd { fill:none; stroke:#ef4444; stroke-width:1.8; stroke-dasharray:5 3; marker-end:url(#ar); }
+      .otd { fill:none; stroke:#ea580c; stroke-width:1.8; stroke-dasharray:5 3; marker-end:url(#ao); }
+      .dta { fill:none; stroke:#94a3b8; stroke-width:1.8; stroke-dasharray:5 3; marker-end:url(#ag); }
+    </style>
+  </defs>  <rect width="1400" height="960" fill="#f8fafc"/>
+  <text x="700" y="34" class="tt">阶段 6 · 执行·回读·回滚 · 详图 B</text>
+  <text x="700" y="54" class="ts">SKU 写锁 · 幂等改价 → 回读确认（三分支）→ 撤回窗口（Timer）→ 乐观锁回滚</text>
+  <rect x="50" y="72" width="310" height="808" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <rect x="50" y="72" width="310" height="44" rx="8" fill="#eff6ff"/>
+  <rect x="50" y="110" width="310" height="6" fill="#eff6ff"/>
+  <line x1="50" y1="116" x2="360" y2="116" stroke="#bfdbfe" stroke-width="1.2"/>
+  <text x="205" y="88" class="lh" fill="#1e40af">1 · 一线运营人员</text>
+  <text x="205" y="104" class="ls">改价确认 · 撤回决策</text>
+  <rect x="375" y="72" width="310" height="808" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <rect x="375" y="72" width="310" height="44" rx="8" fill="#eff6ff"/>
+  <rect x="375" y="110" width="310" height="6" fill="#eff6ff"/>
+  <line x1="375" y1="116" x2="685" y2="116" stroke="#bfdbfe" stroke-width="1.2"/>
+  <text x="530" y="88" class="lh" fill="#1e40af">2 · Agent 编排引擎</text>
+  <text x="530" y="104" class="ls">失败通知 · 人工对账</text>
+  <rect x="700" y="72" width="310" height="808" rx="8" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.2"/>
+  <rect x="700" y="72" width="310" height="44" rx="8" fill="#f0fdf4"/>
+  <rect x="700" y="110" width="310" height="6" fill="#f0fdf4"/>
+  <line x1="700" y1="116" x2="1010" y2="116" stroke="#bbf7d0" stroke-width="1.2"/>
+  <text x="855" y="88" class="lh" fill="#166534">3 · 确定性计算层</text>
+  <text x="855" y="104" class="ls">锁校验 · 乐观锁回滚</text>
+  <rect x="1025" y="72" width="325" height="808" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="1025" y="72" width="325" height="44" rx="8" fill="#f1f5f9"/>
+  <rect x="1025" y="110" width="325" height="6" fill="#f1f5f9"/>
+  <line x1="1025" y1="116" x2="1350" y2="116" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="1188" y="88" class="lh" fill="#334155">4 · 数据与业务系统</text>
+  <text x="1188" y="104" class="ls">价格写入 · 回读确认</text>
+  <rect x="50" y="116" width="1300" height="26" rx="4" fill="#f1f5f9"/>
+  <rect x="50" y="116" width="4" height="26" fill="#ea580c"/>
+  <text x="62" y="129" class="pn2">阶段 6 · 执行·回读·回滚</text>
+  <text x="360" y="129" class="pg">目标：幂等写 · 回读确认 · 乐观锁回滚闭环 · 入口：阶段 5 运营已确认</text>
+  <text x="855" y="158" class="el" fill="#64748b" text-anchor="middle">↓ 来自阶段 5（运营已确认）</text>
+  <rect x="807" y="144" width="96" height="18" rx="9" fill="#7c3aed"/>
+  <text x="855" y="153" class="sb">⏸ 状态机进入</text>
+  <rect x="730" y="176" width="250" height="54" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="855" y="193" class="bt">校验 SKU 锁与幂等键</text>
+  <text x="855" y="207" class="bd">乐观锁条件写 · 防重=task+SKU</text>
+  <text x="855" y="221" class="bd">目标价+版本号 · 崩溃可恢复</text>
+  <rect x="933" y="186" width="40" height="18" rx="9" fill="#16a34a"/>
+  <text x="953" y="195" class="sb">规则</text>
+  <rect x="1062" y="176" width="250" height="54" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="1187" y="193" class="bt">调用业务系统改价</text>
+  <text x="1187" y="207" class="bd">含操作人 · 幂等键</text>
+  <text x="1187" y="221" class="bd">API 写入 · 同步返回码</text>
+  <path d="M 980 203 L 1062 203" class="cb"/>
+  <rect x="984" y="193" width="56" height="20" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="1012" y="203" class="el" fill="#2563eb">交业务系统</text>
+  <circle cx="1334" cy="203" r="12" fill="#ef4444" stroke="#dc2626" stroke-width="1.6" filter="url(#cs)"/>
+  <line x1="1328" y1="197" x2="1340" y2="209" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  <line x1="1328" y1="209" x2="1340" y2="197" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  <rect x="1062" y="270" width="250" height="54" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="1187" y="287" class="bt">回读确认平台实际价</text>
+  <text x="1187" y="301" class="bd">成功/失败均回读</text>
+  <text x="1187" y="315" class="bd">防伪确认 · 含时间戳</text>
+  <rect x="1265" y="280" width="40" height="18" rx="9" fill="#16a34a"/>
+  <text x="1285" y="289" class="sb">规则</text>
+  <path d="M 1187 230 L 1187 270" class="cg"/>
+  <path d="M 1312 203 L 1325 203 L 1325 278 L 530 278 L 530 278" class="erd"/>
+  <rect x="1240" y="193" width="70" height="20" rx="4" fill="#ffffff" stroke="#ef4444" stroke-width="1"/>
+  <text x="1275" y="203" class="el" fill="#ef4444">失败/超时</text>
+  <rect x="405" y="278" width="250" height="38" rx="19" fill="#64748b" stroke="#475569" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="530" y="297" class="bt" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">⏸ 结束：转人工（接口失败）</text>
+  <path d="M 1062 297 L 980 297" class="erd"/>
+  <rect x="1000" y="287" width="50" height="20" rx="4" fill="#ffffff" stroke="#ef4444" stroke-width="1"/>
+  <text x="1025" y="297" class="el" fill="#ef4444">未生效</text>
+  <rect x="730" y="278" width="250" height="38" rx="19" fill="#ef4444" stroke="#dc2626" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="855" y="297" class="bt" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">✕ 已失败：未生效</text>
+  <path d="M 1187 324 L 1187 340 L 530 340 L 530 356" class="erd"/>
+  <rect x="880" y="330" width="88" height="20" rx="4" fill="#ffffff" stroke="#ef4444" stroke-width="1"/>
+  <text x="924" y="340" class="el" fill="#ef4444">无法判定</text>
+  <rect x="405" y="356" width="250" height="38" rx="19" fill="#64748b" stroke="#475569" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="530" y="375" class="bt" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">⏸ 结束：转人工（无法判定）</text>
+  <rect x="157" y="410" width="96" height="18" rx="9" fill="#7c3aed"/>
+  <text x="205" y="419" class="sb">⏸ 撤回窗口</text>
+  <rect x="80" y="430" width="250" height="50" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="205" y="448" class="bt">改价生效 · 开启撤回窗口</text>
+  <text x="205" y="464" class="bd">线上同步 · 快照 · 10 分钟</text>
+  <path d="M 1062 297 L 1002 297 L 1002 455 L 330 455" class="cb"/>
+  <rect x="920" y="445" width="80" height="20" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="960" y="455" class="el" fill="#2563eb">已生效</text>
+  <circle cx="108" cy="412" r="13" fill="#fffbeb" stroke="#d97706" stroke-width="1.6" filter="url(#cs)"/>
+  <circle cx="108" cy="412" r="9" fill="none" stroke="#d97706" stroke-width="1.2"/>
+  <line x1="108" y1="412" x2="108" y2="403" stroke="#92400e" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="108" y1="412" x2="116" y2="412" stroke="#92400e" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="108" cy="412" r="1.5" fill="#92400e"/>
+  <path d="M 80 455 L 64 455 L 64 536 L 530 536 L 530 536" class="otd"/>
+  <rect x="160" y="459" width="120" height="20" rx="4" fill="#ffffff" stroke="#ea580c" stroke-width="1"/>
+  <text x="220" y="469" class="el" fill="#ea580c">超时/未撤回</text>
+  <rect x="405" y="536" width="250" height="38" rx="19" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="530" y="555" class="bt" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">→ 进入阶段 7 效果追踪</text>
+  <circle cx="64" cy="433" r="11" fill="#fffbeb" stroke="#d97706" stroke-width="1.6" filter="url(#cs)"/>
+  <circle cx="64" cy="433" r="7" fill="none" stroke="#d97706" stroke-width="1.2"/>
+  <line x1="64" y1="433" x2="64" y2="426" stroke="#92400e" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="64" y1="433" x2="70" y2="433" stroke="#92400e" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="64" cy="433" r="1.5" fill="#92400e"/>
+  <path d="M 205 480 L 205 516" class="cg"/>
+  <polygon points="205,516 305,550 205,584 105,550" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="205" y="544" class="dt">窗口内撤回？</text>
+  <text x="205" y="560" class="dd">误操作补救</text>
+  <path d="M 205 584 L 205 630" class="cg"/>
+  <rect x="209" y="588" width="50" height="20" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
+  <text x="234" y="598" class="el" fill="#64748b">不撤回</text>
+  <rect x="80" y="630" width="250" height="38" rx="19" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="205" y="649" class="bt" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">→ 进入阶段 7 效果追踪</text>
+  <rect x="730" y="520" width="250" height="50" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="855" y="535" class="bt">乐观锁校验后回滚</text>
+  <text x="855" y="549" class="bd">当前价=快照才回滚</text>
+  <text x="855" y="563" class="bd">冲突转人工 · 留痕防重</text>
+  <rect x="933" y="530" width="40" height="18" rx="9" fill="#16a34a"/>
+  <text x="953" y="539" class="sb">规则</text>
+  <path d="M 305 550 L 305 545 L 730 545" class="cb"/>
+  <rect x="565" y="535" width="110" height="20" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="620" y="545" class="el" fill="#2563eb">点击撤回·二次确认</text>
+  <path d="M 855 570 L 855 630" class="cg"/>
+  <rect x="859" y="574" width="70" height="20" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1"/>
+  <text x="894" y="584" class="el" fill="#16a34a">回滚成功</text>
+  <rect x="730" y="630" width="250" height="38" rx="19" fill="#16a34a" stroke="#15803d" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="855" y="649" class="bt" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">✓ 已成功：已回滚</text>
+  <path d="M 730 545 L 655 545 L 655 630 L 530 630 L 530 630" class="erd"/>
+  <rect x="580" y="535" width="90" height="20" rx="4" fill="#ffffff" stroke="#ef4444" stroke-width="1"/>
+  <text x="625" y="545" class="el" fill="#ef4444">回滚失败/冲突</text>
+  <rect x="405" y="630" width="250" height="38" rx="19" fill="#64748b" stroke="#475569" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="530" y="649" class="bt" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">⏸ 结束：转人工（回滚冲突）</text>
+  <rect x="50" y="860" width="1300" height="96" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="50" y="860" width="1300" height="24" rx="8" fill="#f1f5f9"/>
+  <line x1="50" y1="884" x2="1350" y2="884" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="66" y="874" class="pn2">图例</text>
+  <line x1="70" y1="904" x2="114" y2="904" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ab)"/>
+  <text x="122" y="904" class="lg">控制流（跨道调度）</text>
+  <line x1="260" y1="904" x2="304" y2="904" stroke="#64748b" stroke-width="1.8" marker-end="url(#ag)"/>
+  <text x="312" y="904" class="lg">同泳道流转</text>
+  <line x1="400" y1="904" x2="444" y2="904" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#ag)"/>
+  <text x="452" y="904" class="lg">数据回传</text>
+  <line x1="545" y1="904" x2="589" y2="904" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+  <text x="597" y="904" class="lg">异常·失败</text>
+  <line x1="695" y1="904" x2="739" y2="904" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#ao)"/>
+  <text x="747" y="904" class="lg">超时转移（Timer）</text>
+  <rect x="70" y="919" width="68" height="18" rx="9" fill="#7c3aed"/>
+  <text x="104" y="928" class="sb">⏸ 等待</text>
+  <text x="148" y="928" class="lg">状态机挂起点</text>
+  <rect x="252" y="919" width="40" height="18" rx="9" fill="#16a34a"/>
+  <text x="272" y="928" class="sb">规则</text>
+  <text x="302" y="928" class="lg">确定性规则节点</text>
+  <polygon points="430,921 437,928 430,935 423,928" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <text x="480" y="928" class="lg">业务判断（网关）</text>
+  <circle cx="605" cy="928" r="11" fill="#fffbeb" stroke="#d97706" stroke-width="1.6" filter="url(#cs)"/>
+  <circle cx="605" cy="928" r="7" fill="none" stroke="#d97706" stroke-width="1.2"/>
+  <line x1="605" y1="928" x2="605" y2="921" stroke="#92400e" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="605" y1="928" x2="611" y2="928" stroke="#92400e" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="605" cy="928" r="1.5" fill="#92400e"/>
+  <text x="650" y="928" class="lg">定时事件</text>
+  <circle cx="745" cy="928" r="11" fill="#ef4444" stroke="#dc2626" stroke-width="1.6" filter="url(#cs)"/>
+  <line x1="740" y1="922" x2="750" y2="934" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  <line x1="740" y1="934" x2="750" y2="922" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  <text x="790" y="928" class="lg">错误事件</text>
+  <text x="880" y="928" class="lg" font-weight="600">终态：</text>
+  <text x="930" y="928" class="lg" fill="#16a34a">✓ 已成功</text>
+  <text x="1000" y="928" class="lg" fill="#dc2626">✕ 已失败</text>
+  <text x="1070" y="928" class="lg" fill="#475569">✕ 已取消</text>
+  <text x="1145" y="928" class="lg" fill="#16a34a">✓ 已回滚</text>
+  <text x="1220" y="928" class="lg" fill="#64748b">⏸ 转人工</text>
+</svg>

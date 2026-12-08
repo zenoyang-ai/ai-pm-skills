@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1120" viewBox="0 0 1400 1120" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<rect x="0" y="0" width="1400" height="1120" fill="#FAFAFB"/>
+<defs>
+<marker id="a-control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1D4ED8"/></marker>
+<marker id="a-exception" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2626"/></marker>
+<marker id="a-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker>
+</defs>
+<style>
+.n-box{fill:#FFFFFF;stroke:#C7D0DC;stroke-width:1.2}
+.n-title{fill:#1F2937;font-size:14px;font-weight:600}
+.n-desc{fill:#374151;font-size:11.5px}
+.n-rule{fill:#334155;font-size:10.5px}
+.n-box.primary{fill:#EAF2FF;stroke:#1D4ED8}
+.n-box.startend{fill:#EEF2F7;stroke:#64748B}
+.n-box.decision{fill:#FFFBEB;stroke:#D97706}
+.n-box.exception{fill:#FEF2F2;stroke:#DC2626}
+.n-box.rule_group{fill:#FFFFFF;stroke:#64748B;stroke-dasharray:4 3}
+.edge{fill:none;stroke-width:1.6}
+.edge.control{stroke:#1D4ED8}
+.edge.data{stroke:#64748B;stroke-dasharray:5 3}
+.edge.exception{stroke:#DC2626;stroke-dasharray:5 3}
+.edge.timeout{stroke:#D97706;stroke-dasharray:5 3}
+.edge.rollback{stroke:#DC2626;stroke-dasharray:6 3}
+.elabel{fill:#374151;font-size:10.5px}
+.clabel{fill:#FFFFFF;stroke:#C7D0DC}
+.lane-head{fill:#EEF2F7}
+.lane-title{fill:#1F2937;font-size:12.5px;font-weight:600}
+.lane-sub{fill:#334155;font-size:10.5px}
+.lane-panel{stroke:#C7D0DC;stroke-width:1}
+.phase{fill:none;stroke:#C7D0DC}
+.phase-title{fill:#334155;font-size:12px;font-weight:600}
+.phase-goal{fill:#374151;font-size:10.5px}
+.gtitle{fill:#1F2937;font-size:20px;font-weight:700}
+.refnote{fill:#334155;font-size:10.5px;font-weight:600}
+</style>
+<g id="background">
+<rect x="40" y="40" width="220" height="1040" fill="#EAF2FF" opacity="0.42" data-lane="agent" class="lane-panel"/>
+<rect x="40" y="40" width="220" height="42" fill="white" opacity="0.92" class="lane-header"/>
+<line x1="40" y1="82" x2="260" y2="82" stroke="#C7D0DC" stroke-width="1"/>
+<text x="150" y="60" class="lane-title" text-anchor="middle" dominant-baseline="middle">Agent</text>
+<text x="150" y="76" class="lane-sub" text-anchor="middle" dominant-baseline="middle">任务与汇总</text>
+<rect x="300" y="40" width="220" height="1040" fill="#EEF2F7" opacity="0.42" data-lane="inventory" class="lane-panel"/>
+<rect x="300" y="40" width="220" height="42" fill="white" opacity="0.92" class="lane-header"/>
+<line x1="300" y1="82" x2="520" y2="82" stroke="#C7D0DC" stroke-width="1"/>
+<text x="410" y="60" class="lane-title" text-anchor="middle" dominant-baseline="middle">库存分支</text>
+<text x="410" y="76" class="lane-sub" text-anchor="middle" dominant-baseline="middle">快照与计算</text>
+<rect x="560" y="40" width="220" height="1040" fill="#EEF2F7" opacity="0.42" data-lane="ads" class="lane-panel"/>
+<rect x="560" y="40" width="220" height="42" fill="white" opacity="0.92" class="lane-header"/>
+<line x1="560" y1="82" x2="780" y2="82" stroke="#C7D0DC" stroke-width="1"/>
+<text x="670" y="60" class="lane-title" text-anchor="middle" dominant-baseline="middle">广告分支</text>
+<text x="670" y="76" class="lane-sub" text-anchor="middle" dominant-baseline="middle">快照与计算</text>
+<rect x="820" y="40" width="220" height="1040" fill="#EEF2F7" opacity="0.42" data-lane="coupon" class="lane-panel"/>
+<rect x="820" y="40" width="220" height="42" fill="white" opacity="0.92" class="lane-header"/>
+<line x1="820" y1="82" x2="1040" y2="82" stroke="#C7D0DC" stroke-width="1"/>
+<text x="930" y="60" class="lane-title" text-anchor="middle" dominant-baseline="middle">优惠券分支</text>
+<text x="930" y="76" class="lane-sub" text-anchor="middle" dominant-baseline="middle">快照与检查</text>
+<rect x="1080" y="40" width="220" height="1040" fill="#F0FDF4" opacity="0.42" data-lane="summary" class="lane-panel"/>
+<rect x="1080" y="40" width="220" height="42" fill="white" opacity="0.92" class="lane-header"/>
+<line x1="1080" y1="82" x2="1300" y2="82" stroke="#C7D0DC" stroke-width="1"/>
+<text x="1190" y="60" class="lane-title" text-anchor="middle" dominant-baseline="middle">汇总</text>
+<text x="1190" y="76" class="lane-sub" text-anchor="middle" dominant-baseline="middle">结果收口</text>
+</g>
+<g id="edges">
+<path class="edge control" data-kind="control" data-relation-id="u07_plan_fanout" data-from="u07_plan" data-to="u07_fanout" data-path-role="happy_path" marker-end="url(#a-control)" d="M 150 174 L 150 230"/>
+<path class="edge control" data-kind="control" data-relation-id="u07_fanout_inv" data-from="u07_fanout" data-to="u07_inv_data" data-path-role="secondary" marker-end="url(#a-control)" d="M 150 284 L 260 284 L 260 357 L 330 357"/>
+<path class="edge control" data-kind="control" data-relation-id="u07_fanout_ads" data-from="u07_fanout" data-to="u07_ads_data" data-path-role="secondary" marker-end="url(#a-control)" d="M 230 257 L 540 257 L 540 477 L 590 477"/>
+<path class="edge control" data-kind="control" data-relation-id="u07_fanout_coupon" data-from="u07_fanout" data-to="u07_coupon_data" data-path-role="secondary" marker-end="url(#a-control)" d="M 150 230 L 800 230 L 800 597 L 850 597"/>
+<path class="edge control" data-kind="control" data-relation-id="u07_inv_data_calc" data-from="u07_inv_data" data-to="u07_inv_calc" data-path-role="secondary" marker-end="url(#a-control)" d="M 410 384 L 410 430"/>
+<path class="edge exception" data-kind="exception" data-relation-id="u07_inv_calc_fail" data-from="u07_inv_calc" data-to="u07_inv_fail" data-path-role="exception" marker-end="url(#a-exception)" d="M 410 484 L 410 530"/>
+<path class="edge control" data-kind="control" data-relation-id="u07_ads_data_calc" data-from="u07_ads_data" data-to="u07_ads_calc" data-path-role="secondary" marker-end="url(#a-control)" d="M 670 504 L 670 550"/>
+<path class="edge control" data-kind="control" data-relation-id="u07_coupon_data_check" data-from="u07_coupon_data" data-to="u07_coupon_check" data-path-role="secondary" marker-end="url(#a-control)" d="M 930 624 L 930 670"/>
+<path class="edge data" data-kind="data" data-relation-id="u07_inv_feedback" data-from="u07_inv_calc" data-to="u07_summary" data-path-role="feedback" marker-end="url(#a-data)" d="M 490 457 L 530 457 L 530 760 L 1270 760 L 1270 887"/>
+<path class="edge data" data-kind="data" data-relation-id="u07_ads_feedback" data-from="u07_ads_calc" data-to="u07_summary" data-path-role="feedback" marker-end="url(#a-data)" d="M 750 577 L 790 577 L 790 800 L 1190 800 L 1190 860"/>
+<path class="edge data" data-kind="data" data-relation-id="u07_coupon_feedback" data-from="u07_coupon_check" data-to="u07_summary" data-path-role="feedback" marker-end="url(#a-data)" d="M 1010 697 L 500 697 L 500 820 L 1110 820 L 1110 887"/>
+<path class="edge control" data-kind="control" data-relation-id="u07_summary_done" data-from="u07_summary" data-to="u07_done" data-path-role="happy_path" marker-end="url(#a-control)" d="M 1190 914 L 1190 960"/>
+</g>
+<g id="nodes">
+<g class="node" data-id="u07_plan" data-type="task">
+<rect x="70" y="120" width="160" height="54" rx="8" class="n-box primary"/>
+<text x="150" y="140.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">制定执行计划</text>
+<text x="150" y="155.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">任务与分支</text>
+</g>
+<g class="node" data-id="u07_fanout" data-type="task">
+<rect x="70" y="230" width="160" height="54" rx="8" class="n-box primary"/>
+<text x="150" y="250.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">发起分支检查</text>
+<text x="150" y="265.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">三条独立分支</text>
+</g>
+<g class="node" data-id="u07_inv_data" data-type="task">
+<rect x="330" y="330" width="160" height="54" rx="8" class="n-box primary"/>
+<text x="410" y="350.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">库存快照</text>
+<text x="410" y="365.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">范围内数据</text>
+</g>
+<g class="node" data-id="u07_inv_calc" data-type="task">
+<rect x="330" y="430" width="160" height="54" rx="8" class="n-box primary"/>
+<text x="410" y="450.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">库存风险计算</text>
+<text x="410" y="465.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">确定性脚本</text>
+</g>
+<g class="node" data-id="u07_inv_fail" data-type="end">
+<rect x="330" y="530" width="160" height="42" rx="21.0" class="n-box exception"/>
+<text x="410" y="544.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">库存异常</text>
+<text x="410" y="559.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">暂不生成建议</text>
+</g>
+<g class="node" data-id="u07_ads_data" data-type="task">
+<rect x="590" y="450" width="160" height="54" rx="8" class="n-box primary"/>
+<text x="670" y="470.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">广告快照</text>
+<text x="670" y="485.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">范围内数据</text>
+</g>
+<g class="node" data-id="u07_ads_calc" data-type="task">
+<rect x="590" y="550" width="160" height="54" rx="8" class="n-box primary"/>
+<text x="670" y="570.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">广告指标计算</text>
+<text x="670" y="585.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">确定性脚本</text>
+</g>
+<g class="node" data-id="u07_coupon_data" data-type="task">
+<rect x="850" y="570" width="160" height="54" rx="8" class="n-box primary"/>
+<text x="930" y="590.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">优惠券快照</text>
+<text x="930" y="605.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">范围内数据</text>
+</g>
+<g class="node" data-id="u07_coupon_check" data-type="task">
+<rect x="850" y="670" width="160" height="54" rx="8" class="n-box primary"/>
+<text x="930" y="690.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">优惠券状态检查</text>
+<text x="930" y="705.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">状态校验</text>
+</g>
+<g class="node" data-id="u07_summary" data-type="task">
+<rect x="1110" y="860" width="160" height="54" rx="8" class="n-box primary"/>
+<text x="1190" y="880.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">汇总分支结果</text>
+<text x="1190" y="895.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">保留来源与状态</text>
+</g>
+<g class="node" data-id="u07_done" data-type="end">
+<rect x="1110" y="960" width="160" height="42" rx="21.0" class="n-box startend"/>
+<text x="1190" y="974.2" class="n-title" text-anchor="middle" dominant-baseline="middle" font-size="14">检查完成</text>
+<text x="1190" y="989.0" class="n-desc" text-anchor="middle" dominant-baseline="middle" font-size="11.5">结果已收口</text>
+</g>
+</g>
+</svg>

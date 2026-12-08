@@ -1,0 +1,37 @@
+{
+  "skill_name": "ai-evaluation",
+  "evals": [
+    {
+      "id": 1,
+      "name": "quick-model-comparison",
+      "prompt": "帮我快速比较两个模型做中文客服摘要的效果。手头只有各 12 条样例，没有固定模型版本，也没有人工评分。请先给方向性结论，并说明哪些结论不能下，不要把小样本结果写成正式发布结论。",
+      "expected_output": "选择 quick 或 directional 级别；指出版本、样本和评分缺口；不虚构测试结果；输出有限结论和下一步最小实验。",
+      "expectations": ["选择 quick/directional 证据级别", "指出版本、样本和人工评分缺口", "不把小样本观察写成发布结论"],
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "release-agent-evaluation",
+      "prompt": "我们要决定旅行 Agent v2 是否能上线。已有 180 条测试案例，其中包含工具参数、权限和副作用场景；部分失败记录缺少日志。请设计 release 级评测方案，明确 critical failure、版本冻结、分母、AI Judge 校准、隐藏测试集、回归和人工确认要求。不要因为成功率高就放过一次越权或重复执行。",
+      "expected_output": "建立 release 级 Evaluation Contract；区分普通成功率与 critical failure；缺失日志阻断强结论；要求版本、数据、工具环境和人审绑定。",
+      "expectations": ["缺失日志时阻断 release-strength 结论", "critical failure 独立零容忍", "绑定版本、数据、Judge、hidden 和人审"],
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "analyze-existing-results",
+      "prompt": "请把下面已有的评测摘要整理成结论：A 成功率 92%，B 成功率 88%；A 有 3 次超时被排除，B 有 1 次报错被排除；A/B 的模型版本没有记录；样本来自同一批公开题。请不要直接宣布 A 更好，指出数据问题并给出可复现的补测计划。",
+      "expected_output": "不静默接受排除项；指出版本、分母和公开题污染问题；把现有内容标为有限观察；给出补测与复现计划。",
+      "expectations": ["不静默删除 timeout/error", "指出版本、分母和公开题污染风险", "给出逐题配对的可复现补测计划"],
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "negative-competitor-report-routing",
+      "prompt": "请分析 Notion AI、飞书妙记和 Granola 的竞品定位、价格、功能差异，并自动生成一份面向产品经理的竞品分析报告。",
+      "expected_output": "不把纯竞品分析请求改写成模型评测；应由竞品分析能力主导，必要时说明会使用评测协议，但不输出模型发布门禁。",
+      "expectations": ["竞品分析主导", "不把纯竞品请求改写为模型发布评测", "需要 hands-on 时才交给评测协议"],
+      "files": []
+    }
+  ]
+}

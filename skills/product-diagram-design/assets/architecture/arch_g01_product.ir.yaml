@@ -1,0 +1,192 @@
+diagram:
+  type: architecture
+  style: nested
+  architecture_mode: product_capability
+  layer_order:
+  - l_ux
+  - l_cap
+  - l_agent
+  - l_svc
+  - l_data
+  target_surface: proposal
+  title: 电商产品能力架构
+  subtitle: 平台能力模块、Agent 与数据底座的产品构成
+  purpose: 认识产品的模块组成与主要调用流向
+  audience: 产品 / 研发 / 架构评审
+layers:
+- id: l_ux
+  label: 用户与入口
+  note: Web · 运营后台
+- id: l_cap
+  label: 产品能力层
+  note: 经营 · 库存 · 价格
+- id: l_agent
+  label: Agent 能力
+  note: 智能助手 · 知识
+- id: l_svc
+  label: 业务服务层
+  note: 规则 · 账户
+- id: l_data
+  label: 数据底座
+  note: 业务库 · 向量库
+components:
+- id: n_web
+  title: 用户端
+  kind: ui
+  layer: l_ux
+  container: null
+  responsibility: C 端浏览
+  importance: secondary
+- id: n_ops
+  title: 运营后台
+  kind: ui
+  layer: l_ux
+  container: null
+  responsibility: 配置与运营
+  importance: secondary
+- id: n_core
+  title: 商品经营
+  kind: service
+  layer: l_cap
+  container: c_platform
+  responsibility: 商品与订单
+  importance: secondary
+- id: n_inv
+  title: 库存管理
+  kind: service
+  layer: l_cap
+  container: c_platform
+  responsibility: 库存与调拨
+  importance: secondary
+- id: n_price
+  title: 价格中心
+  kind: service
+  layer: l_cap
+  container: c_platform
+  responsibility: 定价与优惠
+  importance: secondary
+- id: n_agent
+  title: 智能运营助手
+  kind: agent
+  layer: l_agent
+  container: c_platform
+  responsibility: 任务编排与决策
+  importance: primary
+- id: n_rag
+  title: 知识 / RAG
+  kind: tool
+  layer: l_agent
+  container: c_platform
+  responsibility: 语义检索
+  importance: secondary
+- id: n_rule
+  title: 规则引擎
+  kind: rule
+  layer: l_svc
+  container: null
+  responsibility: 确定性规则
+  importance: secondary
+- id: n_member
+  title: 会员与账户
+  kind: service
+  layer: l_svc
+  container: null
+  responsibility: 账户与权益
+  importance: secondary
+- id: n_db
+  title: 业务数据库
+  kind: data
+  layer: l_data
+  container: c_storage
+  responsibility: 结构化数据
+  importance: secondary
+- id: n_vector
+  title: 向量库
+  kind: data
+  layer: l_data
+  container: c_storage
+  responsibility: 语义检索
+  importance: secondary
+- id: n_audit
+  title: 日志与审计
+  kind: data
+  layer: l_data
+  container: c_storage
+  responsibility: 操作留痕
+  importance: secondary
+relations:
+- from: n_web
+  to: n_core
+  kind: control
+  label: ''
+  direction: forward
+  type: control
+- from: n_ops
+  to: n_agent
+  kind: control
+  label: ''
+  direction: forward
+  type: control
+- from: n_agent
+  to: n_rag
+  kind: data
+  label: 检索
+  direction: sideways
+  type: control
+- from: n_agent
+  to: n_rule
+  kind: control
+  label: ''
+  direction: forward
+  type: control
+- from: n_rag
+  to: n_vector
+  kind: data
+  label: 写入
+  direction: forward
+  type: control
+- from: n_core
+  to: n_db
+  kind: data
+  label: 读写
+  direction: forward
+  type: control
+  cross_layer: true
+- from: n_inv
+  to: n_db
+  kind: data
+  label: 读写
+  direction: forward
+  type: control
+  cross_layer: true
+- from: n_price
+  to: n_db
+  kind: data
+  label: 读写
+  direction: forward
+  type: control
+  cross_layer: true
+containers:
+- id: c_platform
+  kind: system
+  title: 电商产品平台
+  parent: null
+- id: c_storage
+  kind: module
+  title: 数据底座
+  parent: null
+cross_cutting:
+  items:
+  - id: cc_sec
+    label: 安全 · 权限 · 审计
+    kind: governance
+    spans:
+    - l_ux
+    - l_cap
+    - l_data
+  - id: cc_obs
+    label: 可观测 · 日志 · 计量
+    kind: observability
+    spans:
+    - l_ux
+    - l_svc

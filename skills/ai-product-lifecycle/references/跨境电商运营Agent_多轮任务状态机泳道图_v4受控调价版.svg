@@ -1,0 +1,661 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="3680" viewBox="0 0 1400 3680">
+  <defs>
+    <filter id="cs" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/></filter>
+    <marker id="ag" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#64748b"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#ef4444"/></marker>
+    <style>
+      .tt { font-family: -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; font-size:24px; font-weight:800; fill:#0f172a; text-anchor:middle; }
+      .ts { font-family: -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; font-size:11.5px; fill:#64748b; text-anchor:middle; }
+      .lh { font-family: -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; font-size:15px; font-weight:700; text-anchor:middle; dominant-baseline:middle; }
+      .ls { font-family: -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; font-size:10.5px; fill:#64748b; text-anchor:middle; dominant-baseline:middle; }
+      .pn { font-family: -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; font-size:13px; font-weight:700; fill:#ffffff; text-anchor:middle; dominant-baseline:middle; }
+      .bt { font-family: -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; font-size:13px; font-weight:700; fill:#1e293b; text-anchor:middle; dominant-baseline:middle; }
+      .bd { font-family: -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; font-size:11px; fill:#64748b; text-anchor:middle; dominant-baseline:middle; }
+      .dt { font-family: -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; font-size:13px; font-weight:700; fill:#92400e; text-anchor:middle; dominant-baseline:middle; }
+      .dd { font-family: -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; font-size:10.5px; font-weight:500; fill:#b45309; text-anchor:middle; dominant-baseline:middle; }
+      .el { font-family: -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; font-size:11px; font-weight:600; text-anchor:middle; dominant-baseline:middle; }
+      .sb { font-family: -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; font-size:10.5px; font-weight:700; fill:#ffffff; text-anchor:middle; dominant-baseline:middle; }
+      .st { font-family: -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; font-size:10.5px; font-weight:700; fill:#7c3aed; text-anchor:middle; dominant-baseline:middle; }
+      .lg { font-family: -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; font-size:11px; fill:#334155; dominant-baseline:middle; }
+      .pn2 { font-family: -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; font-size:12px; font-weight:700; fill:#334155; }
+      .pg { font-family: -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; font-size:10.5px; fill:#64748b; }
+      .cg { fill:none; stroke:#64748b; stroke-width:1.8; marker-end:url(#ag); }
+      .cb { fill:none; stroke:#2563eb; stroke-width:2; marker-end:url(#ab); }
+      .erd { fill:none; stroke:#ef4444; stroke-width:1.8; stroke-dasharray:5 3; marker-end:url(#ar); }
+      .otd { fill:none; stroke:#ea580c; stroke-width:1.8; stroke-dasharray:5 3; marker-end:url(#ab); }
+      .dta { fill:none; stroke:#94a3b8; stroke-width:1.8; stroke-dasharray:5 3; marker-end:url(#ag); }
+    </style>
+  </defs>
+  <rect width="1400" height="3680" fill="#f8fafc"/>
+  <text x="700" y="38" class="tt">跨境电商运营 Agent 排查与受控调价 · 多轮任务状态机泳道图</text>
+  <text x="700" y="62" class="ts">意图澄清 · 数据拉取 · 规则风控 · 受控改价 · 回读与回滚 · 效果归档</text>
+
+  <!-- 泳道 1: 一线运营人员 -->
+  <rect x="50" y="84" width="310" height="3390" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="50" y="84" width="310" height="44" rx="8" fill="#eff6ff"/>
+  <rect x="50" y="118" width="310" height="10" fill="#eff6ff"/>
+  <line x1="50" y1="128" x2="360" y2="128" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="205.0" y="101" class="lh" fill="#1e40af">1 · 一线运营人员</text>
+  <text x="205.0" y="117" class="ls">发起需求 · 人工确认 · 撤回决策</text>
+
+  <!-- 泳道 2: Agent 编排引擎 -->
+  <rect x="375" y="84" width="310" height="3390" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="375" y="84" width="310" height="44" rx="8" fill="#eff6ff"/>
+  <rect x="375" y="118" width="310" height="10" fill="#eff6ff"/>
+  <line x1="375" y1="128" x2="685" y2="128" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="530.0" y="101" class="lh" fill="#1e40af">2 · Agent 编排引擎</text>
+  <text x="530.0" y="117" class="ls">意图解析 · 归因 · 超时处理</text>
+
+  <!-- 泳道 3: 确定性计算层 -->
+  <rect x="700" y="84" width="310" height="3390" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="700" y="84" width="310" height="44" rx="8" fill="#f0fdf4"/>
+  <rect x="700" y="118" width="310" height="10" fill="#f0fdf4"/>
+  <line x1="700" y1="128" x2="1010" y2="128" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="855.0" y="101" class="lh" fill="#166534">3 · 确定性计算服务</text>
+  <text x="855.0" y="117" class="ls">指标计算 · 规则引擎 · 效果追踪</text>
+
+  <!-- 泳道 4: 数据与业务系统/ERP -->
+  <rect x="1025" y="84" width="325" height="3390" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="1025" y="84" width="325" height="44" rx="8" fill="#f1f5f9"/>
+  <rect x="1025" y="118" width="325" height="10" fill="#f1f5f9"/>
+  <line x1="1025" y1="128" x2="1350" y2="128" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="1187.5" y="101" class="lh" fill="#334155">4 · 数据与业务系统</text>
+  <text x="1187.5" y="117" class="ls">进销存 · 价格写/回读 · 审计</text>
+
+  <!-- ================= 阶段 1: 意图与槽位澄清 ================= -->
+  <rect x="50" y="140" width="1300" height="28" rx="5" fill="#f1f5f9"/>
+  <rect x="50" y="140" width="4" height="28" fill="#3b82f6"/>
+  <text x="66" y="159" class="pn2">阶段 1 · 意图与槽位澄清</text>
+  <text x="420" y="159" class="pg">目标：澄清到可执行参数 + 操作权限</text>
+
+  <!-- 起点胶囊 (内嵌已创建状态) -->
+  <rect x="105" y="195" width="200" height="38" rx="19" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="180" y="214" class="pn">● 发起排查任务</text>
+  <rect x="245" y="204" width="50" height="20" rx="10" fill="#ffffff"/>
+  <text x="270" y="214" class="st">已创建</text>
+
+  <!-- 连线: 起点 -> 输入需求 -->
+  <path d="M 205.0 233 L 205.0 270" class="cg"/>
+
+  <!-- 卡片: 输入业务排查需求 -->
+  <rect x="80" y="270" width="250" height="54" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="205.0" y="289.0" class="bt">输入业务排查需求</text>
+  <text x="205.0" y="307.0" class="bd">例：主力款库存周转与广告</text>
+
+  <!-- 调度连线: 泳道1 -> 泳道2 (Top-Entry) -->
+  <path d="M 330 297 L 530.0 297 L 530.0 345" class="cb"/>
+  <rect x="375" y="287" width="140" height="20" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="445" y="297" class="el" fill="#2563eb">交给 Agent · 排查需求</text>
+
+  <!-- 卡片: 解析排查意图与提取参数 (泳道2) -->
+  <rect x="405" y="345" width="250" height="54" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="530.0" y="364.0" class="bt" fill="#1e40af">解析排查意图与提取参数</text>
+  <text x="530.0" y="380.0" class="bd">店铺 · 商品 · 时间 · 可调价权限</text>
+
+  <!-- 连线: 解析卡 -> 菱形 -->
+  <path d="M 530.0 399 L 530.0 435" class="cg"/>
+
+  <!-- 菱形: 核心参数是否完整？ (y=435~505, center=470) -->
+  <polygon points="530,435 630,470 530,505 430,470" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="530" y="464" class="dt">核心参数是否完整？</text>
+  <text x="530" y="482" class="dd">（槽位 + 操作权限）</text>
+
+  <!-- 缺失信息分支: 菱形左顶点 (430, 470) -> 追问补全卡右中点 (330, 470) [水平严格对齐] -->
+  <path d="M 430 470 L 330 470" class="cb"/>
+  <rect x="352" y="460" width="56" height="20" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="380" y="470" class="el" fill="#2563eb">缺失信息</text>
+
+  <!-- 状态徽标: 独立挂在卡片上方 8px 处 -->
+  <rect x="157" y="415" width="96" height="20" rx="10" fill="#7c3aed"/>
+  <text x="205" y="425" class="sb">⏸ 等待补槽</text>
+
+  <!-- 卡片: 追问补全槽位信息 (泳道1, y=443~497, center=470) -->
+  <rect x="80" y="443" width="250" height="54" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="205.0" y="462.0" class="bt" fill="#9a3412">追问补全槽位信息</text>
+  <text x="205.0" y="478.0" class="bd">请确认规格/站点 · 调价权限</text>
+
+  <!-- 回传连线: 追问补全卡顶中点 (205, 443) -> 走廊 -> 泳道2解析卡左中点 (405, 372) -->
+  <path d="M 205.0 443 L 205 372 L 405 372" class="dta"/>
+  <rect x="250" y="362" width="130" height="20" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
+  <text x="315" y="372" class="el" fill="#64748b">补全后重析 · 含权限</text>
+
+  <!-- 参数完整分支: 菱形底角 (530, 505) -> 组装任务卡顶中点 (530, 545) -->
+  <path d="M 530.0 505 L 530.0 545" class="cb"/>
+  <rect x="545" y="515" width="62" height="20" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="576" y="525" class="el" fill="#2563eb">参数完整</text>
+
+  <!-- 卡片: 组装任务并持有 SKU 写锁 (泳道2, y=545~599) -->
+  <rect x="405" y="545" width="250" height="54" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="510.0" y="564.0" class="bt" fill="#15803d">组装任务并持有 SKU 写锁</text>
+  <text x="510.0" y="580.0" class="bd">状态落库 · 同一 SKU 单写互斥</text>
+  <rect x="600" y="551" width="46" height="18" rx="9" fill="#16a34a"/>
+  <text x="623" y="560" class="sb">规则</text>
+
+  <!-- ================= 阶段 2: 数据拉取与充分性 ================= -->
+  <rect x="50" y="640" width="1300" height="28" rx="5" fill="#f1f5f9"/>
+  <rect x="50" y="640" width="4" height="28" fill="#3b82f6"/>
+  <text x="66" y="659" class="pn2">阶段 2 · 数据拉取与充分性</text>
+  <text x="420" y="659" class="pg">目标：取到可用明细 · 未知结果回读</text>
+
+  <!-- 调度连线: 组装任务卡 (泳道2) -> 调度拉取 (泳道4 Top-Entry) -->
+  <path d="M 655 572 L 1187.5 572 L 1187.5 710" class="cb"/>
+  <rect x="850" y="562" width="190" height="20" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="945" y="572" class="el" fill="#2563eb">调度拉取 · 进销存+广告明细</text>
+
+  <!-- 状态徽标: 独立挂在拉取卡上方 -->
+  <rect x="1140" y="682" width="96" height="20" rx="10" fill="#7c3aed"/>
+  <text x="1188" y="692" class="sb">⏸ 等待数据</text>
+
+  <!-- 卡片: 拉取进销存与广告数据 (泳道4, y=710~764) -->
+  <rect x="1062.5" y="710" width="250" height="54" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="1187.5" y="729.0" class="bt">拉取进销存与广告数据</text>
+  <text x="1187.5" y="747.0" class="bd">多仓库存 · 历史销量 · 广告明细</text>
+
+  <!-- 失败出口 1: 拉取失败 -> 自动重试卡片 -->
+  <path d="M 1187.5 764 L 1187.5 830" class="erd"/>
+  <rect x="1155" y="785" width="65" height="20" rx="4" fill="#ffffff" stroke="#ef4444" stroke-width="1"/>
+  <text x="1187.5" y="795" class="el" fill="#ef4444">拉取失败</text>
+
+  <!-- 卡片: 自动重试 (泳道4, y=830~878) -->
+  <rect x="1062.5" y="830" width="250" height="48" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="1187.5" y="846.0" class="bt" fill="#b91c1c">自动重试（≤ 2 次）</text>
+  <text x="1187.5" y="862.0" class="bd">幂等查询 · 超限转人工</text>
+
+  <!-- 失败出口 2: 重试超限 -> 终态胶囊 -->
+  <path d="M 1187.5 878 L 1187.5 940" class="erd"/>
+  <rect x="1117" y="899" width="140" height="20" rx="4" fill="#ffffff" stroke="#ef4444" stroke-width="1"/>
+  <text x="1187" y="909" class="el" fill="#ef4444">重试超限 · 通知+工单</text>
+
+  <!-- 终态胶囊: 转人工处理 (泳道4, y=940~978) -->
+  <rect x="1082.5" y="940" width="210" height="38" rx="19" fill="#64748b" stroke="#475569" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="1170" y="959" class="pn">⏸ 结束：转人工处理</text>
+  <rect x="1235" y="949" width="50" height="20" rx="10" fill="#ffffff"/>
+  <text x="1260" y="959" class="st">转人工</text>
+
+  <!-- 正常回传连线: 拉取数据卡左中点 (1062.5, 737) -> 走廊 -> 充分性卡顶中点 (855, 800) -->
+  <path d="M 1062.5 737 L 855.0 737 L 855.0 800" class="dta"/>
+  <rect x="915" y="727" width="140" height="20" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
+  <text x="985" y="737" class="el" fill="#64748b">回传明细 · 核对口径</text>
+
+  <!-- 卡片: 数据充分性校验 (泳道3, y=800~854) -->
+  <rect x="730" y="800" width="250" height="54" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="835.0" y="819.0" class="bt" fill="#15803d">数据充分性校验</text>
+  <text x="835.0" y="835.0" class="bd">新品无历史 → 标低置信度</text>
+  <rect x="925" y="806" width="46" height="18" rx="9" fill="#16a34a"/>
+  <text x="948" y="815" class="sb">规则</text>
+
+  <!-- 连线: 充分性卡 -> 菱形 -->
+  <path d="M 855.0 854 L 855.0 890" class="cg"/>
+
+  <!-- 菱形: 数据是否可用？ (泳道3, y=890~960, center=925) -->
+  <polygon points="855,890 955,925 855,960 755,925" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="855" y="919" class="dt">数据是否可用？</text>
+  <text x="855" y="937" class="dd">（历史长度 · 口径）</text>
+
+  <!-- 不足分支: 菱形左顶点 (755, 925) -> 水平直连泳道1报表卡右中点 (330, 925) [绝对水平] -->
+  <path d="M 755 925 L 330 925" class="cb"/>
+  <rect x="500" y="915" width="96" height="20" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="548" y="925" class="el" fill="#2563eb">不足 · 转只读</text>
+
+  <!-- 卡片: 生成排查报表与建议 (泳道1, y=898~952, center=925) -->
+  <rect x="80" y="898" width="250" height="54" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="205.0" y="917.0" class="bt">生成排查报表与建议</text>
+  <text x="205.0" y="935.0" class="bd">风险卡片 · 标低置信度</text>
+
+  <!-- 连线: 报表卡 -> 结束胶囊 -->
+  <path d="M 205.0 952 L 205.0 990" class="cg"/>
+
+  <!-- 终态胶囊: 排查完成 (泳道1, y=990~1028) -->
+  <rect x="100" y="990" width="210" height="38" rx="19" fill="#16a34a" stroke="#15803d" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="185" y="1009" class="pn">✓ 结束：排查完成</text>
+  <rect x="250" y="999" width="50" height="20" rx="10" fill="#ffffff"/>
+  <text x="275" y="1009" class="st" fill="#16a34a">已成功</text>
+
+  <!-- ================= 阶段 3: 计算与归因 ================= -->
+  <rect x="50" y="1060" width="1300" height="28" rx="5" fill="#f1f5f9"/>
+  <rect x="50" y="1060" width="4" height="28" fill="#3b82f6"/>
+  <text x="66" y="1079" class="pn2">阶段 3 · 计算与归因</text>
+  <text x="420" y="1079" class="pg">目标：可信归因 · 低置信度降级只读</text>
+
+  <!-- 可用分支: 菱形底角 (855, 960) -> 确定性指标计算卡顶中点 (855, 1100) -->
+  <path d="M 855.0 960 L 855.0 1100" class="cb"/>
+  <rect x="865" y="1020" width="62" height="20" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="896" y="1030" class="el" fill="#2563eb">数据可用</text>
+
+  <!-- 卡片: 确定性指标计算 (泳道3, y=1100~1160, 高60) -->
+  <rect x="730" y="1100" width="250" height="60" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="835.0" y="1119.0" class="bt" fill="#15803d">确定性指标计算</text>
+  <text x="835.0" y="1140.0" class="bd">加权日销 · 周转天数 · ACOS/曝光</text>
+  <rect x="925" y="1106" width="46" height="18" rx="9" fill="#16a34a"/>
+  <text x="948" y="1115" class="sb">规则</text>
+
+  <!-- 连线: 指标计算卡左中点 (730, 1130) -> 走廊 -> 异常归因卡顶中点 (530, 1190) -->
+  <path d="M 730 1130 L 530.0 1130 L 530.0 1190" class="dta"/>
+  <rect x="560" y="1120" width="160" height="20" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
+  <text x="640" y="1130" class="el" fill="#64748b">回传基准指标 · 已剔除异常</text>
+
+  <!-- 卡片: 业务指标异常归因 (泳道2, y=1190~1246) -->
+  <rect x="405" y="1190" width="250" height="56" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="530.0" y="1210.0" class="bt" fill="#1e40af">业务指标异常归因</text>
+  <text x="530.0" y="1226.0" class="bd">流量→转化双层漏斗 · 输出置信度</text>
+
+  <!-- 连线: 归因卡 -> 菱形 -->
+  <path d="M 530.0 1246 L 530.0 1280" class="cg"/>
+
+  <!-- 菱形: 置信度是否达标？ (泳道2, y=1280~1350, center=1315) -->
+  <polygon points="530,1280 630,1315 530,1350 430,1315" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="530" y="1309" class="dt">置信度是否达标？</text>
+  <text x="530" y="1327" class="dd">（规则交叉复算）</text>
+
+  <!-- 低置信度分支: 菱形左顶点 (430, 1315) -> 水平直连泳道1报表卡右中点 (330, 1315) [绝对水平] -->
+  <path d="M 430 1315 L 330 1315" class="cb"/>
+  <rect x="345" y="1305" width="70" height="20" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="380" y="1315" class="el" fill="#2563eb">低置信度</text>
+
+  <!-- 卡片: 生成排查报表与建议 (泳道1, y=1288~1342, center=1315) -->
+  <rect x="80" y="1288" width="250" height="54" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="205.0" y="1307.0" class="bt">生成排查报表与建议</text>
+  <text x="205.0" y="1325.0" class="bd">风险卡片 · 标低置信度</text>
+
+  <!-- 连线: 报表卡 -> 结束胶囊 -->
+  <path d="M 205.0 1342 L 205.0 1380" class="cg"/>
+
+  <!-- 终态胶囊: 排查完成 (泳道1, y=1380~1418) -->
+  <rect x="100" y="1380" width="210" height="38" rx="19" fill="#16a34a" stroke="#15803d" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="185" y="1399" class="pn">✓ 结束：排查完成</text>
+  <rect x="250" y="1389" width="50" height="20" rx="10" fill="#ffffff"/>
+  <text x="275" y="1399" class="st" fill="#16a34a">已成功</text>
+
+  <!-- ================= 阶段 4: 决策与风控 ================= -->
+  <rect x="50" y="1450" width="1300" height="28" rx="5" fill="#f1f5f9"/>
+  <rect x="50" y="1450" width="4" height="28" fill="#ea580c"/>
+  <text x="66" y="1469" class="pn2">阶段 4 · 决策与风控</text>
+  <text x="420" y="1469" class="pg">目标：结论分型 + 规则引擎拦截风险调价</text>
+
+  <!-- 置信度达标分支: 菱形底角 (530, 1350) -> 归因结论菱形顶角 (530, 1490) -->
+  <path d="M 530.0 1350 L 530.0 1490" class="cb"/>
+  <rect x="540" y="1410" width="76" height="20" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="578" y="1420" class="el" fill="#2563eb">置信度达标</text>
+
+  <!-- 菱形: 归因结论类型？ (泳道2, y=1490~1560, center=1525) -->
+  <polygon points="530,1490 630,1525 530,1560 430,1525" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="530" y="1519" class="dt">归因结论类型？</text>
+  <text x="530" y="1537" class="dd">（断货 / 价格 / 无异常）</text>
+
+  <!-- 分支 1: 无异常 -> 水平直连泳道1报表卡右中点 (330, 1525) [绝对水平] -->
+  <path d="M 430 1525 L 330 1525" class="cb"/>
+  <rect x="352" y="1515" width="48" height="20" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="376" y="1525" class="el" fill="#2563eb">无异常</text>
+
+  <!-- 卡片: 生成排查报表与建议 (泳道1, y=1498~1552, center=1525) -->
+  <rect x="80" y="1498" width="250" height="54" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="205.0" y="1517.0" class="bt">生成排查报表与建议</text>
+  <text x="205.0" y="1535.0" class="bd">风险卡片 · 广告优化方向</text>
+
+  <!-- 连线: 报表卡 -> 结束胶囊 -->
+  <path d="M 205.0 1552 L 205.0 1590" class="cg"/>
+
+  <!-- 终态胶囊: 排查完成 (泳道1, y=1590~1628) -->
+  <rect x="100" y="1590" width="210" height="38" rx="19" fill="#16a34a" stroke="#15803d" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="185" y="1609" class="pn">✓ 结束：排查完成</text>
+  <rect x="250" y="1599" width="50" height="20" rx="10" fill="#ffffff"/>
+  <text x="275" y="1609" class="st" fill="#16a34a">已成功</text>
+
+  <!-- 分支 2: 断货风险 -> 正交折线进入泳道1补货卡顶中点 (205, 1680) -->
+  <path d="M 530.0 1560 L 530.0 1645 L 205.0 1645 L 205.0 1680" class="cb"/>
+  <rect x="335" y="1635" width="62" height="20" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="366" y="1645" class="el" fill="#2563eb">断货风险</text>
+
+  <!-- 卡片: 产出补货/调拨建议 (泳道1, y=1680~1734) -->
+  <rect x="80" y="1680" width="250" height="54" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="205.0" y="1699.0" class="bt" fill="#1e40af">产出补货/调拨建议</text>
+  <text x="205.0" y="1715.0" class="bd">对接采购 · 在途 ATP</text>
+
+  <!-- 连线: 补货卡 -> 结束胶囊 -->
+  <path d="M 205.0 1734 L 205.0 1770" class="cg"/>
+
+  <!-- 终态胶囊: 补货已产出 (泳道1, y=1770~1808) -->
+  <rect x="100" y="1770" width="210" height="38" rx="19" fill="#16a34a" stroke="#15803d" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="185" y="1789" class="pn">✓ 结束：补货已产出</text>
+  <rect x="250" y="1779" width="50" height="20" rx="10" fill="#ffffff"/>
+  <text x="275" y="1789" class="st" fill="#16a34a">已成功</text>
+
+  <!-- 分支 3: 价格问题 -> 菱形右顶点 (630, 1525) 正交折线进入泳道3调价建议卡顶中点 (855, 1580) -->
+  <path d="M 630 1525 L 855.0 1525 L 855.0 1580" class="cb"/>
+  <rect x="710" y="1515" width="62" height="20" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="741" y="1525" class="el" fill="#2563eb">价格问题</text>
+
+  <!-- 卡片: 生成调价建议 (泳道3, y=1580~1634) -->
+  <rect x="730" y="1580" width="250" height="54" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="855.0" y="1599.0" class="bt" fill="#1e40af">生成调价建议</text>
+  <text x="855.0" y="1615.0" class="bd">方向 · 幅度 · 含保本/竞品参考</text>
+
+  <!-- 连线: 调价建议卡 -> 规则引擎卡 -->
+  <path d="M 855.0 1634 L 855.0 1670" class="cg"/>
+
+  <!-- 卡片: 调价风控规则引擎 (泳道3, y=1670~1730, 高60) -->
+  <rect x="730" y="1670" width="250" height="60" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="835.0" y="1689.0" class="bt" fill="#166534">调价风控规则引擎</text>
+  <text x="835.0" y="1705.0" class="bd" fill="#15803d">保本价 · 竞品区间 · 促销预检</text>
+  <text x="835.0" y="1719.0" class="bd" fill="#15803d">方向 · 频控 · 幅度 ≤±20%</text>
+  <rect x="925" y="1676" width="46" height="18" rx="9" fill="#16a34a"/>
+  <text x="948" y="1685" class="sb">规则</text>
+
+  <!-- 连线: 规则引擎卡 -> 菱形 -->
+  <path d="M 855.0 1730 L 855.0 1765" class="cg"/>
+
+  <!-- 菱形: 全部规则通过？ (泳道3, y=1765~1835, center=1800) -->
+  <polygon points="855,1765 955,1800 855,1835 755,1800" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="855" y="1794" class="dt">全部规则通过？</text>
+  <text x="855" y="1812" class="dd">（任一违反即拦截）</text>
+
+  <!-- 违反分支: 菱形左顶点 (755, 1800) -> 水平直连泳道1拦截改价卡右中点 (330, 1800) [绝对水平] -->
+  <path d="M 755 1800 L 330 1800" class="cb"/>
+  <rect x="525" y="1790" width="40" height="20" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="545" y="1800" class="el" fill="#2563eb">违反</text>
+
+  <!-- 卡片: 拦截改价并告警 (泳道1, y=1773~1827, center=1800) -->
+  <rect x="80" y="1773" width="250" height="54" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="205.0" y="1792.0" class="bt" fill="#b91c1c">拦截改价并告警</text>
+  <text x="205.0" y="1808.0" class="bd">附违反项 · 建议转人工</text>
+
+  <!-- 连线: 拦截卡 -> 结束胶囊 -->
+  <path d="M 205.0 1827 L 205.0 1865" class="cg"/>
+
+  <!-- 终态胶囊: 超限拦截 (泳道1, y=1865~1903) -->
+  <rect x="100" y="1865" width="210" height="38" rx="19" fill="#ef4444" stroke="#dc2626" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="185" y="1884" class="pn">✕ 结束：超限拦截</text>
+  <rect x="250" y="1874" width="50" height="20" rx="10" fill="#ffffff"/>
+  <text x="275" y="1884" class="st" fill="#ef4444">已失败</text>
+
+  <!-- ================= 阶段 5: 审批与确认 ================= -->
+  <rect x="50" y="1935" width="1300" height="28" rx="5" fill="#f1f5f9"/>
+  <rect x="50" y="1935" width="4" height="28" fill="#ea580c"/>
+  <text x="66" y="1954" class="pn2">阶段 5 · 审批与确认</text>
+  <text x="420" y="1954" class="pg">目标：人工确认 + 超时/取消互斥分支</text>
+
+  <!-- 通过分支: 菱形底角 (855, 1835) -> 正交折线进入泳道1调价确认卡顶中点 (205, 2010) -->
+  <path d="M 855.0 1835 L 855.0 1975 L 205.0 1975 L 205.0 2010" class="cb"/>
+  <rect x="430" y="1965" width="200" height="20" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="530" y="1975" class="el" fill="#2563eb">交运营确认 · 卡含完整身份区</text>
+
+  <!-- 状态徽标: 独立挂在确认卡上方 -->
+  <rect x="157" y="1982" width="96" height="20" rx="10" fill="#7c3aed"/>
+  <text x="205" y="1992" class="sb">⏸ 等待审批</text>
+
+  <!-- 卡片: 弹出调价确认卡片 (泳道1, y=2010~2074, 高64) -->
+  <rect x="80" y="2010" width="250" height="64" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="205.0" y="2029.0" class="bt" fill="#9a3412">弹出调价确认卡片</text>
+  <text x="205.0" y="2045.0" class="bd">店铺 · 站点 · SKU · 币种 · 原价→新价</text>
+  <text x="205.0" y="2059.0" class="bd">含归因摘要 · 库存深度</text>
+
+  <!-- Timer 出边: 从确认卡左中点 (80, 2042) 走走廊进入泳道2自动关闭卡顶中点 (530, 2140) -->
+  <path d="M 80 2042 L 64 2042 L 64 2100 L 530.0 2100 L 530.0 2140" class="otd"/>
+  <rect x="250" y="2090" width="150" height="20" rx="4" fill="#ffffff" stroke="#ea580c" stroke-width="1"/>
+  <text x="325" y="2100" class="el" fill="#ea580c">审批超时（30 分钟）</text>
+
+  <!-- 卡片: 审批超时·自动关闭 (泳道2, y=2140~2188) -->
+  <rect x="405" y="2140" width="250" height="48" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="530.0" y="2156.0" class="bt" fill="#b91c1c">审批超时 · 自动关闭</text>
+  <text x="530.0" y="2172.0" class="bd">通知运营 · 记录审计 · 释放锁</text>
+
+  <!-- 连线: 超时关闭卡 -> 结束胶囊 -->
+  <path d="M 530.0 2188 L 530.0 2225" class="cg"/>
+
+  <!-- 终态胶囊: 确认超时 (泳道2, y=2225~2263) -->
+  <rect x="425" y="2225" width="210" height="38" rx="19" fill="#64748b" stroke="#475569" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="510" y="2244" class="pn">✕ 结束：确认超时</text>
+  <rect x="575" y="2234" width="50" height="20" rx="10" fill="#ffffff"/>
+  <text x="600" y="2244" class="st" fill="#64748b">已取消</text>
+
+  <!-- 连线: 确认卡 -> 菱形 -->
+  <path d="M 205.0 2074 L 205.0 2110" class="cg"/>
+
+  <!-- 菱形: 运营确认修改？ (泳道1, y=2110~2180, center=2145) -->
+  <polygon points="205,2110 305,2145 205,2180 105,2145" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="205" y="2139" class="dt">运营确认修改？</text>
+  <text x="205" y="2157" class="dd">（人工确认）</text>
+
+  <!-- 取消分支: 菱形底角 (205, 2180) -> 取消改价卡顶中点 (205, 2220) -->
+  <path d="M 205.0 2180 L 205.0 2220" class="cg"/>
+  <rect x="215" y="2190" width="44" height="20" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
+  <text x="237" y="2200" class="el" fill="#64748b">取消</text>
+
+  <!-- 卡片: 取消改价并记录原因 (泳道1, y=2220~2268) -->
+  <rect x="80" y="2220" width="250" height="48" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="205.0" y="2236.0" class="bt">取消改价并记录原因</text>
+  <text x="205.0" y="2252.0" class="bd">写入审计 · 释放 SKU 锁</text>
+
+  <!-- 连线: 取消卡 -> 结束胶囊 -->
+  <path d="M 205.0 2268 L 205.0 2305" class="cg"/>
+
+  <!-- 终态胶囊: 人工取消 (泳道1, y=2305~2343) -->
+  <rect x="100" y="2305" width="210" height="38" rx="19" fill="#64748b" stroke="#475569" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="185" y="2324" class="pn">✓ 结束：人工取消</text>
+  <rect x="250" y="2314" width="50" height="20" rx="10" fill="#ffffff"/>
+  <text x="275" y="2324" class="st" fill="#64748b">已取消</text>
+
+  <!-- ================= 阶段 6: 执行回读与回滚 ================= -->
+  <rect x="50" y="2370" width="1300" height="28" rx="5" fill="#f1f5f9"/>
+  <rect x="50" y="2370" width="4" height="28" fill="#ea580c"/>
+  <text x="66" y="2389" class="pn2">阶段 6 · 执行回读与回滚</text>
+  <text x="420" y="2389" class="pg">目标：SKU 锁 + 回读确认 + 回滚有失败出口</text>
+
+  <!-- 确认分支: 菱形右顶点 (305, 2145) -> 正交折线进入泳道3校验锁卡顶中点 (855, 2415) -->
+  <path d="M 305 2145 L 855.0 2145 L 855.0 2415" class="cb"/>
+  <rect x="470" y="2135" width="160" height="20" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="550" y="2145" class="el" fill="#2563eb">确认 · 交锁与幂等校验</text>
+
+  <!-- 卡片: 校验 SKU 锁与幂等键 (泳道3, y=2415~2475, 高60) -->
+  <rect x="730" y="2415" width="250" height="60" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="835.0" y="2434.0" class="bt" fill="#166534">校验 SKU 锁与幂等键</text>
+  <text x="835.0" y="2450.0" class="bd" fill="#15803d">乐观锁条件写 · 防重=task+SKU+目标价+版本</text>
+  <text x="835.0" y="2464.0" class="bd" fill="#15803d">状态落库 · 崩溃可恢复</text>
+  <rect x="925" y="2421" width="46" height="18" rx="9" fill="#16a34a"/>
+  <text x="948" y="2430" class="sb">规则</text>
+
+  <!-- 连线: 校验锁卡右中点 (980, 2445) -> 走廊 -> 泳道4改价卡顶中点 (1187.5, 2495) -->
+  <path d="M 980 2445 L 1187.5 2445 L 1187.5 2495" class="cb"/>
+  <rect x="1005" y="2435" width="160" height="20" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="1085" y="2445" class="el" fill="#2563eb">交业务系统 · 带幂等键</text>
+
+  <!-- 卡片: 调用业务系统/ERP接口改价 (泳道4, y=2495~2549) -->
+  <rect x="1062.5" y="2495" width="250" height="54" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="1187.5" y="2514.0" class="bt" fill="#1e40af">调用业务系统改价</text>
+  <text x="1187.5" y="2530.0" class="bd">附操作人 · 幂等键 · 价格API</text>
+
+  <!-- 正流连线: 改价卡底中点 -> 回读卡顶中点 (y=2615, 留出 66px 舒适呼吸间距) -->
+  <path d="M 1187.5 2549 L 1187.5 2615" class="cg"/>
+
+  <!-- 失败出口: 改价失败/超时 -> 走右侧走廊 (x=1325) -> 泳道2对账卡顶中点 (530, 2720) -->
+  <path d="M 1312.5 2522 L 1325.0 2522 L 1325.0 2680 L 530.0 2680 L 530.0 2720" class="erd"/>
+  <rect x="1225" y="2512" width="64" height="20" rx="4" fill="#ffffff" stroke="#ef4444" stroke-width="1"/>
+  <text x="1257" y="2522" class="el" fill="#ef4444">失败/超时</text>
+
+  <!-- 卡片: 回读确认平台实际价 (泳道4, y=2615~2669) -->
+  <rect x="1062.5" y="2615" width="250" height="54" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="1170.0" y="2634.0" class="bt" fill="#166534">回读确认平台实际价</text>
+  <text x="1170.0" y="2650.0" class="bd" fill="#15803d">成功/失败均回读核实 · 附返回码</text>
+  <rect x="1260" y="2621" width="46" height="18" rx="9" fill="#16a34a"/>
+  <text x="1283" y="2630" class="sb">规则</text>
+
+  <!-- 未生效分支: 回读卡左中点 (1062.5, 2642) -> 水平直连泳道3会话回滚卡右中点 (980, 2642) [绝对水平] -->
+  <path d="M 1062.5 2642 L 980 2642" class="erd"/>
+  <rect x="995" y="2632" width="120" height="20" rx="4" fill="#ffffff" stroke="#ef4444" stroke-width="1"/>
+  <text x="1055" y="2642" class="el" fill="#ef4444">未生效 · 保留原价</text>
+
+  <!-- 卡片: 改价失败·会话回滚 (泳道3, y=2618~2666, center=2642) -->
+  <rect x="730" y="2618" width="250" height="48" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="855.0" y="2634.0" class="bt" fill="#b91c1c">改价失败 · 会话回滚</text>
+  <text x="855.0" y="2650.0" class="bd">通知含平台返回码 · 释放锁</text>
+
+  <!-- 连线: 会话回滚卡 -> 结束胶囊 -->
+  <path d="M 855.0 2666 L 855.0 2700" class="cg"/>
+
+  <!-- 终态胶囊: 执行失败 (泳道3, y=2700~2738) -->
+  <rect x="750" y="2700" width="210" height="38" rx="19" fill="#ef4444" stroke="#dc2626" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="835" y="2719" class="pn">✕ 结束：执行失败</text>
+  <rect x="900" y="2709" width="50" height="20" rx="10" fill="#ffffff"/>
+  <text x="925" y="2719" class="st" fill="#ef4444">已失败</text>
+
+  <!-- 终态胶囊: 转人工对账 (泳道2, y=2720~2758) -->
+  <rect x="425" y="2720" width="210" height="38" rx="19" fill="#64748b" stroke="#475569" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="510" y="2739" class="pn">⏸ 结束：转人工对账</text>
+  <rect x="575" y="2729" width="50" height="20" rx="10" fill="#ffffff"/>
+  <text x="600" y="2739" class="st">转人工</text>
+
+  <!-- 已生效分支: 回读卡底中点 (1187.5, 2669) -> 走廊 -> 泳道1撤回窗口卡顶中点 (205, 2780) -->
+  <path d="M 1187.5 2669 L 1187.5 2710 L 205.0 2710 L 205.0 2780" class="cb"/>
+  <rect x="600" y="2700" width="190" height="20" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="695" y="2710" class="el" fill="#2563eb">已生效 · 交运营撤回决策</text>
+
+  <!-- 状态徽标: 独立挂在撤回窗口卡上方 -->
+  <rect x="157" y="2752" width="96" height="20" rx="10" fill="#7c3aed"/>
+  <text x="205" y="2762" class="sb">⏸ 撤回窗口</text>
+
+  <!-- 卡片: 改价生效·开启撤回窗口 (泳道1, y=2780~2834) -->
+  <rect x="80" y="2780" width="250" height="54" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="205.0" y="2799.0" class="bt" fill="#9a3412">改价生效 · 开启撤回窗口</text>
+  <text x="205.0" y="2815.0" class="bd">线上同步 · 快照 · 10 分钟</text>
+
+  <!-- 连线: 撤回卡 -> 菱形 -->
+  <path d="M 205.0 2834 L 205.0 2870" class="cg"/>
+
+  <!-- 菱形: 窗口内是否撤回？ (泳道1, y=2870~2940, center=2905) -->
+  <polygon points="205,2870 305,2905 205,2940 105,2905" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="205" y="2899" class="dt">窗口内是否撤回？</text>
+  <text x="205" y="2917" class="dd">（误操作补救）</text>
+
+  <!-- 撤回分支: 菱形右顶点 (305, 2905) -> 走廊 -> 泳道3乐观锁回滚卡顶中点 (855, 2950) -->
+  <path d="M 305 2905 L 855.0 2905 L 855.0 2950" class="cb"/>
+  <rect x="470" y="2895" width="160" height="20" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="550" y="2905" class="el" fill="#2563eb">点击撤回 · 二次确认</text>
+
+  <!-- 卡片: 乐观锁校验后回滚 (泳道3, y=2950~3010, 高60) -->
+  <rect x="730" y="2950" width="250" height="60" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="835.0" y="2969.0" class="bt" fill="#166534">乐观锁校验后回滚</text>
+  <text x="835.0" y="2985.0" class="bd" fill="#15803d">当前价=快照才回滚 · 冲突转人工</text>
+  <text x="835.0" y="2999.0" class="bd" fill="#15803d">回滚留痕 · 防重标识</text>
+  <rect x="925" y="2956" width="46" height="18" rx="9" fill="#16a34a"/>
+  <text x="948" y="2965" class="sb">规则</text>
+
+  <!-- 回滚失败分支 -> 泳道2回滚转人工胶囊 -->
+  <path d="M 730 2980 L 530.0 2980 L 530.0 3050" class="erd"/>
+  <rect x="580" y="2970" width="110" height="20" rx="4" fill="#ffffff" stroke="#ef4444" stroke-width="1"/>
+  <text x="635" y="2980" class="el" fill="#ef4444">回滚失败/冲突</text>
+
+  <!-- 终态胶囊: 回滚转人工 (泳道2, y=3050~3088) -->
+  <rect x="425" y="3050" width="210" height="38" rx="19" fill="#64748b" stroke="#475569" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="510" y="3069" class="pn">⏸ 结束：回滚转人工</text>
+  <rect x="575" y="3059" width="50" height="20" rx="10" fill="#ffffff"/>
+  <text x="600" y="3069" class="st">转人工</text>
+
+  <!-- 回滚成功分支: 垂直向下进入已回滚胶囊 -->
+  <path d="M 855.0 3010 L 855.0 3050" class="cg"/>
+  <rect x="865" y="3020" width="70" height="20" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1"/>
+  <text x="900" y="3030" class="el" fill="#16a34a">回滚成功</text>
+
+  <!-- 终态胶囊: 已回滚 (泳道3, y=3050~3088) -->
+  <rect x="750" y="3050" width="210" height="38" rx="19" fill="#64748b" stroke="#475569" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="835" y="3069" class="pn">✓ 结束：已回滚</text>
+  <rect x="900" y="3059" width="50" height="20" rx="10" fill="#ffffff"/>
+  <text x="925" y="3069" class="st" fill="#64748b">已回滚</text>
+
+  <!-- ================= 阶段 7: 效果追踪与归档 ================= -->
+  <rect x="50" y="3110" width="1300" height="28" rx="5" fill="#f1f5f9"/>
+  <rect x="50" y="3110" width="4" height="28" fill="#16a34a"/>
+  <text x="66" y="3129" class="pn2">阶段 7 · 效果追踪与归档</text>
+  <text x="420" y="3129" class="pg">目标：度量调价效果 · 全程留痕</text>
+
+  <!-- 不撤回分支: 菱形底角 (205, 2940) -> 走廊 -> 泳道3效果追踪卡顶中点 (855, 3160) -->
+  <path d="M 205.0 2940 L 205.0 3020 L 855.0 3020 L 855.0 3160" class="cg"/>
+  <rect x="180" y="2970" width="50" height="20" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
+  <text x="205" y="2980" class="el" fill="#64748b">不撤回</text>
+
+  <!-- 卡片: 定时效果追踪 T+3/T+7 (泳道3, y=3160~3220, 高60) -->
+  <rect x="730" y="3160" width="250" height="60" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="835.0" y="3179.0" class="bt" fill="#166534">定时效果追踪 T+3/T+7</text>
+  <text x="835.0" y="3195.0" class="bd" fill="#15803d">拉销量 · 周转 · 排名 · 回填调价历史</text>
+  <text x="835.0" y="3209.0" class="bd" fill="#15803d">异步定时任务</text>
+  <rect x="925" y="3166" width="46" height="18" rx="9" fill="#16a34a"/>
+  <text x="948" y="3175" class="sb">规则</text>
+
+  <!-- 连线: 效果追踪卡左中点 (730, 3190) -> 走廊 -> 泳道2报告卡顶中点 (530, 3250) -->
+  <path d="M 730 3190 L 530.0 3190 L 530.0 3250" class="dta"/>
+  <rect x="580" y="3180" width="100" height="20" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
+  <text x="630" y="3190" class="el" fill="#64748b">回传效果数据</text>
+
+  <!-- 卡片: 生成调价效果报告 (泳道2, y=3250~3304) -->
+  <rect x="405" y="3250" width="250" height="54" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="530.0" y="3269.0" class="bt" fill="#1e40af">生成调价效果报告</text>
+  <text x="530.0" y="3285.0" class="bd">效果 vs 目标 · 供下次归因</text>
+
+  <!-- 连线: 报告卡右中点 (655, 3277) -> 走廊 -> 泳道4归档卡顶中点 (1187.5, 3330) -->
+  <path d="M 655 3277 L 1187.5 3277 L 1187.5 3330" class="cb"/>
+  <rect x="850" y="3267" width="100" height="20" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="900" y="3277" class="el" fill="#2563eb">归档并留痕</text>
+
+  <!-- 卡片: 归档并留痕 (泳道4, y=3330~3390, 高60) -->
+  <rect x="1062.5" y="3330" width="250" height="60" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="1187.5" y="3349.0" class="bt" fill="#166534">归档并留痕</text>
+  <text x="1187.5" y="3365.0" class="bd" fill="#15803d">审计：操作人·审批人·前后价·平台码</text>
+  <text x="1187.5" y="3379.0" class="bd" fill="#15803d">变更日志 · 历史快照</text>
+
+  <!-- 连线: 归档卡 -> 最终结束胶囊 -->
+  <path d="M 1187.5 3390 L 1187.5 3425" class="cg"/>
+
+  <!-- 终态胶囊: 任务已归档 (泳道4, y=3425~3463) -->
+  <rect x="1082.5" y="3425" width="210" height="38" rx="19" fill="#16a34a" stroke="#15803d" stroke-width="1.2" filter="url(#cs)"/>
+  <text x="1170" y="3444" class="pn">✓ 结束：任务已归档</text>
+  <rect x="1235" y="3434" width="50" height="20" rx="10" fill="#ffffff"/>
+  <text x="1260" y="3444" class="st" fill="#16a34a">已成功</text>
+
+  <!-- ================= 底部精美卡片化图例区 ================= -->
+  <rect x="50" y="3500" width="1300" height="140" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="50" y="3500" width="1300" height="32" rx="8" fill="#f1f5f9"/>
+  <rect x="50" y="3522" width="1300" height="10" fill="#f1f5f9"/>
+  <line x1="50" y1="3532" x2="1350" y2="3532" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="70" y="3518" class="pn2">图例 · 标准规范与要素定义</text>
+
+  <!-- 第一行: 线型规范 -->
+  <line x1="70" y1="3554" x2="118" y2="3554" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+  <text x="128" y="3554" class="lg">控制流（跨道调度/派发）</text>
+
+  <line x1="330" y1="3554" x2="378" y2="3554" stroke="#64748b" stroke-width="1.8" marker-end="url(#ag)"/>
+  <text x="388" y="3554" class="lg">同泳道流转</text>
+
+  <line x1="530" y1="3554" x2="578" y2="3554" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#ag)"/>
+  <text x="588" y="3554" class="lg">数据回传（异步）</text>
+
+  <line x1="740" y1="3554" x2="788" y2="3554" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+  <text x="798" y="3554" class="lg">异常 · 失败出口</text>
+
+  <line x1="950" y1="3554" x2="998" y2="3554" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#ab)"/>
+  <text x="1008" y="3554" class="lg">超时 · 限时转移窗口</text>
+
+  <!-- 第二行: 图元语义 -->
+  <polygon points="94,3584 106,3590 94,3596 82,3590" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <text x="128" y="3590" class="lg">业务判断菱形</text>
+
+  <rect x="330" y="3581" width="46" height="18" rx="9" fill="#16a34a"/>
+  <text x="353" y="3590" class="sb" font-size="10.5">规则</text>
+  <text x="388" y="3590" class="lg">确定性规则计算节点</text>
+
+  <rect x="530" y="3581" width="46" height="18" rx="9" fill="#ea580c"/>
+  <text x="553" y="3590" class="sb" font-size="10.5">超时</text>
+  <text x="588" y="3590" class="lg">定时超时转移分支</text>
+
+  <rect x="740" y="3581" width="46" height="18" rx="9" fill="#ef4444"/>
+  <text x="763" y="3590" class="sb" font-size="10.5">失败</text>
+  <text x="798" y="3590" class="lg">异常边车失败出口</text>
+
+  <rect x="950" y="3581" width="70" height="18" rx="9" fill="#7c3aed"/>
+  <text x="985" y="3590" class="sb" font-size="10.5">⏸ 等待</text>
+  <text x="1030" y="3590" class="lg">状态机等待挂起点</text>
+
+  <!-- 第三行: 规范说明 -->
+  <text x="70" y="3622" class="lg" fill="#64748b">终态定义：已成功 / 已失败 / 已取消 / 已回滚 / 转人工</text>
+  <text x="450" y="3622" class="lg" fill="#64748b">状态机表：已创建 · 等待补槽 · 等待数据 · 等待审批 · 撤回窗口</text>
+  <text x="950" y="3622" class="lg" fill="#64748b">命名规范：动词 + 业务对象 · 全曼哈顿正交折线</text>
+</svg>

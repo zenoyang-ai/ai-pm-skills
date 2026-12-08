@@ -1,0 +1,72 @@
+diagram:
+  purpose: 客服如何分流 RAG 语义检索与 SQL 结构化查询两条链路并答复用户
+  audience: 产品 / 工程
+  target_surface: proposal
+  type: flowchart
+  detail_level: detail
+  notation_mode: editorial_product
+
+nodes:
+  - id: s0
+    type: start
+    title: 用户提问
+    importance: primary
+    path_role: happy_path
+  - id: c1
+    type: decision
+    title: 问题类型?
+    importance: primary
+    path_role: happy_path
+  - id: r1
+    type: task
+    title: 向量检索知识库
+    importance: primary
+    path_role: happy_path
+  - id: r2
+    type: task
+    title: LLM 生成答复
+    importance: primary
+    path_role: happy_path
+  - id: r3
+    type: task
+    title: 返回答复+引用
+    importance: primary
+    path_role: happy_path
+  - id: q1
+    type: task
+    title: 生成 SQL 查询
+    importance: primary
+    path_role: happy_path
+  - id: q2
+    type: task
+    title: 执行查询+校验
+    importance: primary
+    path_role: happy_path
+  - id: q3
+    type: task
+    title: 返回结果
+    importance: primary
+    path_role: happy_path
+  - id: f1
+    type: task
+    title: 置信低 → 转人工
+    importance: secondary
+    path_role: exception
+  - id: e1
+    type: end
+    title: 答复用户
+    importance: primary
+    path_role: happy_path
+
+edges:
+  - {from: s0, to: c1, type: control, label: "", handoff: false}
+  - {from: c1, to: r1, type: control, label: 文本/语义, handoff: false}
+  - {from: c1, to: q1, type: control, label: 结构化查询, handoff: false}
+  - {from: r1, to: r2, type: control, label: "", handoff: false}
+  - {from: r2, to: r3, type: control, label: "", handoff: false}
+  - {from: q1, to: q2, type: control, label: "", handoff: false}
+  - {from: q2, to: q3, type: control, label: "", handoff: false}
+  - {from: r3, to: e1, type: control, label: "", handoff: false}
+  - {from: q3, to: e1, type: control, label: "", handoff: false}
+  - {from: r2, to: f1, type: exception, label: 低置信, handoff: false}
+  - {from: f1, to: e1, type: exception, label: "", handoff: false}

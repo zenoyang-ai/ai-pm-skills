@@ -1,0 +1,73 @@
+{
+  "schema_version": "ai-competitive-analysis-course-source-map.v1",
+  "skill_name": "ai-competitive-analysis",
+  "source_locator": "https://my.feishu.cn/docx/OUUmdXd1soD0ihxFReLcfqkxnGh",
+  "source_document_id": "OUUmdXd1soD0ihxFReLcfqkxnGh",
+  "source_revision": 109,
+  "mappings": [
+    {
+      "topic": "主题九：竞品分析",
+      "section": "六步竞品分析流程",
+      "method_or_artifact": "six_step_framework",
+      "target_file": "references/competitor-selection-and-frameworks.md",
+      "adoption": "adopt",
+      "evidence_boundary": "强制执行第二步选品逻辑；不伪造课程原话，真实落地分析全流程。"
+    },
+    {
+      "topic": "主题九：竞品分析",
+      "section": "直接/间接/潜在竞品分类",
+      "method_or_artifact": "three_tier_classification",
+      "target_file": "references/competitor-selection-and-frameworks.md",
+      "adoption": "adopt",
+      "evidence_boundary": "潜在竞品强制绑定 future_threat_trigger 与 time_horizon。"
+    },
+    {
+      "topic": "主题九：竞品分析",
+      "section": "竞品分析六维度",
+      "method_or_artifact": "six_core_dimensions",
+      "target_file": "references/competitor-selection-and-frameworks.md",
+      "adoption": "adopt",
+      "evidence_boundary": "保留企业级安全/合规/TCO 扩展层，不降级为纯功能比拼。"
+    },
+    {
+      "topic": "主题九：竞品分析",
+      "section": "竞品画布九大模块",
+      "method_or_artifact": "nine_item_competitor_canvas",
+      "target_file": "references/competitor-selection-and-frameworks.md",
+      "adoption": "adapt",
+      "evidence_boundary": "注明 source_claimed_count: 9 与 source_enumerated_groups: 8，结构化适配为 9 项标准字段。"
+    },
+    {
+      "topic": "主题九：竞品分析",
+      "section": "SWOT/TOWS 与波特五力",
+      "method_or_artifact": "auxiliary_frameworks_boundary",
+      "target_file": "references/competitor-selection-and-frameworks.md",
+      "adoption": "adapt",
+      "evidence_boundary": "SWOT 支持 SO/ST/WO/WT 全矩阵；波特五力严格限定于行业结构，禁用于具体功能/UX 对比。"
+    },
+    {
+      "topic": "主题九：竞品分析",
+      "section": "雷达图使用规范与防虚假精确",
+      "method_or_artifact": "radar_chart_gate",
+      "target_file": "references/competitor-selection-and-frameworks.md",
+      "adoption": "adopt",
+      "evidence_boundary": "六大门禁不满足时强制自动降级为表格或热力图，未知禁填 0。"
+    },
+    {
+      "topic": "主题九：竞品分析",
+      "section": "面试回答示范",
+      "method_or_artifact": "interview_fewshot",
+      "target_file": "references/competitor-interview-fewshot.md",
+      "adoption": "adapt",
+      "evidence_boundary": "作为结构示范，标明非伪造声明，缺失数据必须标为待验证/估算/示例。"
+    },
+    {
+      "topic": "主题十：练习与产出",
+      "section": "产物交付与生命周期 F05 回流",
+      "method_or_artifact": "lifecycle_f05_delivery_contract",
+      "target_file": "SKILL.md",
+      "adoption": "adopt",
+      "evidence_boundary": "竞品画布满足 competitor_canvas，替代方案满足 alternative_decision，明确报告不等于完整 MRD。"
+    }
+  ]
+}

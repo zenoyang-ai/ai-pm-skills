@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ai-product-lifecycle/normalized-output.schema.json",
+  "title": "NormalizedReplayContractSchema",
+  "description": "Strict machine-readable replay contract JSON schema embedded in output.md under normalized-output comment.",
+  "type": "object",
+  "required": [
+    "fixture_id",
+    "mode",
+    "project_type"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "fixture_id": {
+      "type": "string",
+      "pattern": "^R[0-9]{2}$"
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["start", "audit", "transition", "repair", "plan"]
+    },
+    "project_type": {
+      "type": "string",
+      "enum": [
+        "general",
+        "agent",
+        "rag",
+        "eval",
+        "multimodal",
+        "generation_workflow",
+        "knowledge_graph",
+        "sft"
+      ]
+    },
+    "current_stage": {
+      "type": "string",
+      "pattern": "^F(?:0[0-9]|1[0-5])S?$"
+    },
+    "stage": {
+      "type": "string",
+      "pattern": "^F(?:0[0-9]|1[0-5])S?$"
+    },
+    "target_stage": {
+      "type": "string",
+      "pattern": "^F(?:0[0-9]|1[0-5])S?$"
+    },
+    "candidate_decision": {
+      "type": "string",
+      "enum": ["Go", "Iterate", "Stop", "Archive"]
+    },
+    "final_decision": {
+      "type": "string",
+      "enum": ["Go", "Iterate", "Stop", "Archive"]
+    },
+    "decision": {
+      "type": "string",
+      "enum": ["Go", "Iterate", "Stop", "Archive"]
+    },
+    "method_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^M(?:0[1-9]|1[0-9])$"
+      }
+    },
+    "specialist_owner": {
+      "type": "string",
+      "enum": [
+        "ai-evaluation",
+        "ai-competitive-analysis",
+        "ai-annotation-and-dataset-qa",
+        "none"
+      ]
+    },
+    "preferred_options": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["rule", "workflow", "rpa", "human"]
+      }
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["human_assist", "constrained_agent", "do_not_automate"]
+      }
+    },
+    "blocking": {
+      "type": "string",
+      "enum": [
+        "contradictory_rule",
+        "unverified_metric",
+        "missing_acceptance",
+        "unauthorized_action",
+        "unresolved_exception"
+      ]
+    },
+    "evidence_boundary": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": ["no_cross_project_fact_migration"]
+        },
+        {
+          "type": "object",
+          "required": ["cross_project_fact_migration"],
+          "additionalProperties": false,
+          "properties": {
+            "cross_project_fact_migration": {
+              "type": "string",
+              "enum": ["forbidden"]
+            }
+          }
+        }
+      ]
+    },
+    "evidence_tag": {
+      "type": "string",
+      "enum": [
+        "pending_assumption",
+        "reference_example",
+        "historical_fact",
+        "counterexample",
+        "reconstruction"
+      ]
+    },
+    "required": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "research_triad": {
+      "type": "object",
+      "required": [
+        "current_workflow_and_tools",
+        "current_system_gaps",
+        "knowledge_seeking_path"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "current_workflow_and_tools": {
+          "type": "object",
+          "required": ["status"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": ["verified", "pending_assumption"]
+            },
+            "source_refs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^S[0-9]{2}$"
+              }
+            },
+            "question_id": {
+              "type": "string",
+              "enum": ["Q1"]
+            }
+          }
+        },
+        "current_system_gaps": {
+          "type": "object",
+          "required": ["status"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": ["verified", "pending_assumption"]
+            },
+            "source_refs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^S[0-9]{2}$"
+              }
+            },
+            "question_id": {
+              "type": "string",
+              "enum": ["Q2"]
+            }
+          }
+        },
+        "knowledge_seeking_path": {
+          "type": "object",
+          "required": ["status"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": ["verified", "pending_assumption"]
+            },
+            "source_refs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^S[0-9]{2}$"
+              }
+            },
+            "question_id": {
+              "type": "string",
+              "enum": ["Q3"]
+            }
+          }
+        }
+      }
+    }
+  }
+}

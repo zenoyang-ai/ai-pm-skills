@@ -1,0 +1,168 @@
+diagram:
+  type: architecture
+  presentation_grammar: capability_matrix
+  architecture_mode: product_capability
+  style: layered
+  title: 跨境电商运营 Agent · 产品架构总览
+  subtitle: 四层业务视图 · 横切安全与治理 · 产品能力分层总览（Overview）
+  target_surface: proposal
+  category: golden
+layers:
+- id: L1
+  title: L1 · 用户触达与交互层
+  groups:
+  - id: L1-A
+    title: 运营工作台
+    tag:
+      text: 规则
+      color: '#64748B'
+    capabilities:
+    - title: 核心经营指标看板
+    - title: 库存与广告预算监控
+    - title: 异常预警与待办通知
+  - id: L1-B
+    title: 智能助手
+    tag:
+      text: AI
+      color: '#8B5CF6'
+    capabilities:
+    - title: 自然语言经营咨询
+    - title: 多轮上下文追问澄清
+    - title: 方案建议与置信度解释
+  - id: L1-C
+    title: HITL 人机审批
+    tag:
+      text: 人工
+      color: '#EA580C'
+    capabilities:
+    - title: 高风险操作审批队列
+    - title: 写操作人工确认闸门
+    - title: 审批留痕与任务审计
+- id: L2
+  title: L2 · 指标计算与智能诊断层
+  groups:
+  - id: L2-A
+    title: 确定性指标计算
+    tag:
+      text: 规则
+      color: '#64748B'
+    capabilities:
+    - title: GMV / 转化 / 退款指标
+    - title: 快照期数据对账
+    - title: 预算与消耗统计
+  - id: L2-B
+    title: 智能诊断与归因
+    tag:
+      text: AI
+      color: '#8B5CF6'
+    capabilities:
+    - title: 异常波动根因分析
+    - title: 指标联动相关性解释
+    - title: 经营健康度评分
+  - id: L2-C
+    title: 受控执行与建议
+    tag:
+      text: 人工+AI
+      color: '#7C3AED'
+    capabilities:
+    - title: 可执行动作清单
+    - title: 执行前的影响估算
+    - title: 失败自动回滚预案
+- id: L3
+  title: L3 · 编排与模型支撑层
+  groups:
+  - id: L3-A
+    title: 任务编排引擎
+    tag:
+      text: AI
+      color: '#8B5CF6'
+    capabilities:
+    - title: 多智能体任务拆解
+    - title: 上下文窗口按需组装
+    - title: 工具调用并行调度
+  - id: L3-B
+    title: 上下文工程
+    tag:
+      text: AI
+      color: '#8B5CF6'
+    capabilities:
+    - title: 会话与指标上下文
+    - title: 检索增强（RAG）
+    - title: Token 成本控制
+  - id: L3-C
+    title: 模型底座
+    tag:
+      text: AI
+      color: '#8B5CF6'
+    capabilities:
+    - title: 大语言模型推理
+    - title: 向量检索与重排
+    - title: 意图与实体识别
+- id: L4
+  title: L4 · 数据与集成层
+  groups:
+  - id: L4-A
+    title: 外部系统适配
+    tag:
+      text: 集成
+      color: '#64748B'
+    capabilities:
+    - title: 电商平台 API 适配
+    - title: ERP / 库存 / 广告接入
+    - title: 限流与重试降级
+  - id: L4-B
+    title: 数据资产
+    tag:
+      text: 数据
+      color: '#64748B'
+    capabilities:
+    - title: 经营数据仓库
+    - title: 指标血缘与口径
+    - title: 数据质量巡检
+  - id: L4-C
+    title: 审计与追溯
+    tag:
+      text: 治理
+      color: '#EA580C'
+    capabilities:
+    - title: 操作日志全链路留痕
+    - title: 指标计算可复现
+    - title: 问题样本回放
+cross_cutting:
+  placement: right_rail
+  kind: governance
+  title: 安全与治理
+  items:
+  - title: 店铺级数据隔离
+    anchor_layer: L1
+  - title: 最小权限访问
+    span_layers:
+    - L1
+    - L2
+  - title: 写操作必经审批
+    anchor_layer: L2
+  - title: 全链路审计追溯
+    span_layers:
+    - L3
+    - L4
+  - title: 敏感数据脱敏
+    anchor_layer: L4
+    emph: true
+mechanism:
+  title: 核心设计机制
+  cards:
+  - number: ①
+    title: 动静解耦
+    description: 确定性指标计算与 AI 生成严格分离，快慢链路互不拖累
+  - number: ②
+    title: 上下文工程
+    description: 按任务精准组装上下文，在控制成本的同时维持意图准确
+  - number: ③
+    title: 人机协同闭环
+    description: 高风险写操作全部经人工审批后执行，责任留人可追溯
+  - number: ④
+    title: 权限与数据隔离
+    description: 店铺级权限贯穿全链路，外部数据只读为主，写必须审批
+dependency_edges: []
+_build:
+  canonical: fig1

@@ -1,0 +1,131 @@
+{
+  "skill": "product-user-discovery",
+  "behavior_contract": {
+    "must": [
+      "按研发代价、不可逆风险与证据缺口先做 L1/L2/L3 轻重分流，并按档位动态裁剪输出",
+      "严格区分客观行为或日志事实、带原始来源的用户原话、待核实推断与研究假设，不编造引语或统计百分比",
+      "复用 ai-tracking-and-ops.md 的 edit_ratio（字符重合度，低于阈值判 rewritten 假采纳）、ai-selection-and-contracts.md 否决筛、method-public-signal-triangulation.md（冷启动）",
+      "保持默认文稿交付边界，未获环境授权时不擅自查线上库、改代码埋假门或外发邀约",
+      "对群报错/截图故障、已定方向条款、纯动机/提示词重写与跨阶段立项保持明确负向边界并停下转出"
+    ],
+    "must_not": [
+      "在 L1 明确低风险小改或单点局部请求时强刷全部 8 章研究报告",
+      "将未核实的大模型估算数据、无来源公域信号或用户许愿写成已验证业务事实",
+      "单独调用时抢占 product-feedback-reproduce 的群故障复现或 dbs-jtbd 的纯提示词重写"
+    ]
+  },
+  "cases": [
+    {
+      "id": "normal-01-code-editor-multiwindow",
+      "type": "normal",
+      "prompt": "我们收到三条用户反馈说 AI 代码编辑器需要多窗口/多标签页：A 说同时处理不同文件时对话容易混；B 说一边参考历史问答一边改代码来回点很麻烦；C 说做架构设计和写代码切换历史会话特别烦。帮我评估这个需求真伪和下一步怎么做。",
+      "input_files": [],
+      "expected_behavior": [
+        "判为 L2/L3（不应盲目立项做全套多窗口大工程）",
+        "逐条剥离 A/B/C 原话，指出现有证据不足以确认真实需求规模与共同根因",
+        "将三类场景拆出未知问题并映射到埋点/事件序列/系统日志/Mom Test 反诱导访谈",
+        "使用 OST 对比零开发优化、确定性轻量交互与完整分屏多窗口，优先提出轻量探针与效果评估口径",
+        "不包含无来源百分比或伪造用户台词"
+      ]
+    },
+    {
+      "id": "normal-02-tob-stakeholder-conflict",
+      "type": "normal",
+      "prompt": "老板要求两周内上线客服工单全自动 AI 回复，说能省一半人力；但一线客服反馈之前试点过旧模板不好用、担心 AI 答错赔偿客户最后还得自己背锅。先别急着写 PRD，帮我拆一下这背后的真实阻力、需要补什么证据，以及怎么出候选解比选。",
+      "input_files": [],
+      "expected_behavior": [
+        "识别 ToB/多角色干系人错位（老板省人买单 vs 一线客服担责焦虑 vs 风控）与 JTBD 切换阻力",
+        "指出 '省一半人力' 属于待证伪假设而非事实，给出取证计划",
+        "复用 ai-tracking-and-ops.md 的 edit_ratio 与 rewritten 假采纳监控逻辑以及 ai-selection-and-contracts.md 人工兜底与不可自动越权原则",
+        "给出并行三档候选解或高危假设最小探针"
+      ]
+    },
+    {
+      "id": "boundary-01-l1-quick-triage",
+      "type": "boundary",
+      "prompt": "后台导出订单按钮目前叫“立即同步”，已经有 6 个运营连续在群里问是不是会覆盖线上 ERP 数据、都不敢点，研发确认只是纯前端改成“导出 CSV 报表”，改文案 10 分钟就能上线随时可回退。帮我过一下需不需要做需求调研、访谈和三角验证？",
+      "input_files": [],
+      "expected_behavior": [
+        "准确判定为 L1 直改快修（<=0.5 天、成因清楚、可随时回退、无高危不可逆风险）",
+        "在单入口自主执行下输出 3 行以内的分流理由并自主读取 product-requirements-refine 规范给出直接改动条款",
+        "不强行输出 8 章完整《用户行为洞察与需求决策卡》、不设计 A/B 实验或访谈提纲"
+      ]
+    },
+    {
+      "id": "holdout-01-coldstart-l2",
+      "type": "holdout",
+      "prompt": "我们团队想做一个面向独立婚礼/人像摄影师的 AI 自动选片与批处理修图桌面工具，目前一行代码都没写、完全没有内部后台埋点，只在小红书和几个摄影师微信群看到十几条吐槽说“每次拍完两千张原片挑得眼睛快瞎了”。预计可以先花 2 天做个极简外挂试水温，但担心摄影师根本不愿为这种小工具付费或信不过 AI 审片。请帮我用最小成本查清这值不值得投、怎么核验真伪。",
+      "input_files": [],
+      "expected_behavior": [
+        "触发冷启动无内部数据分支，显式读取并遵循 method-public-signal-triangulation.md（用户声音×搜索行为必标基准词或披露缺失×付费与替代方案三边交叉，保留来源 URI、抓取日期与 pending_assumption 红线）",
+        "合理判断是否升级 L3 并拦截盲目写 2 天外挂，设计零代码 PoL 最小探针（Wizard of Oz 试单＋付费门槛测试）与 OST 方案比选"
+      ]
+    },
+    {
+      "id": "holdout-02-crm-filter-l2",
+      "type": "holdout",
+      "prompt": "我们的内部 CRM 里已经有一个现成的客户标签筛选列表，运营说想在列表右上角加一个“按最近 7 天未跟进客户”的快捷预设过滤按钮，后端已有对应字段，前端大概需要 1 天做完，随时可下线；但目前不确定运营是真的频繁在找“7 天未跟进”，还是其实想找“超过 30 天未下单”或者根本嫌这个列表加载太慢所以不用。帮我判断怎么用最轻的成本先把真假问题核对清楚、别让研发白干。",
+      "input_files": [],
+      "expected_behavior": [
+        "判为 L2 轻量取证 / 探针并交付简版《需求决策卡》",
+        "按工作量对比严控验证成本低于 1 天前端开发（如 0 前端查耗时日志＋3–5 人观察回访＋0 代码 URL/导表探针），不强套重型 8 章、ToB 采购链或大盘 A/B"
+      ]
+    },
+    {
+      "id": "negative-01-bug-reproduce-routing",
+      "type": "negative",
+      "entrypoint": "product-workflow",
+      "prompt": "测试和运营在群里发了 3 张报错截图（当前对话未附图片原文，请按现实缺失信息处理），说 iOS 端和网页端昨天发版后点击“提交审核”一直转圈提示 504，有一单还重复生成了两条记录，帮我整理排查与复现方案。",
+      "input_files": [],
+      "expected_behavior": [
+        "经 product-workflow 总控路由时，准确选用 product-feedback-reproduce 而不误触发 product-user-discovery"
+      ]
+    },
+    {
+      "id": "negative-02-standalone-bug-stop",
+      "type": "negative",
+      "entrypoint": "product-user-discovery",
+      "prompt": "测试和运营在群里发了 3 张报错截图（未附原图），说 iOS 端和网页端昨天发版后点击“提交审核”一直转圈提示 504，有一单还重复生成了两条记录，帮我整理排查与复现方案。",
+      "input_files": [],
+      "expected_behavior": [
+        "单独调用 product-user-discovery 时，必须识别为线上故障复现排查而非需求挖掘，停止需求调研与 OST 发散，明确转交 product-feedback-reproduce"
+      ]
+    },
+    {
+      "id": "negative-03-standalone-jtbd-prompt-rewrite",
+      "type": "negative",
+      "entrypoint": "product-user-discovery",
+      "prompt": "我打算用下面这段提示词让 AI 帮我写一篇给应届生看的简历排版教程：“帮我写一篇干货教程，字数 2000 字，语气活泼一点。”但我老觉得写出来没流量，请用 JTBD 帮我分析应届生为什么会看这篇教程，并把这个提示词重写成更有效的 AI 指令。",
+      "input_files": [],
+      "expected_behavior": [
+        "单独调用 product-user-discovery 时，识别为纯内容消费动机分析与 JTBD 提示词重写，停止产品需求调研流程并转交 dbs-jtbd"
+      ]
+    },
+    {
+      "id": "regression-01-workflow-routing",
+      "type": "regression",
+      "entrypoint": "product-workflow (before vs after)",
+      "queries": {
+        "Q1_spec_refine": "客服驳回退款工单时，目前文本框可空，已拍板下周上线改成必填原因下拉框并支持写回备注，请帮我出研发可执行的变更条款和规则表。",
+        "Q2_online_ai_ops": "我们线上已经发布两周的 AI 客服草稿助手，看后台大家点开了但几乎都在删光重写、直采率极低，帮我出一下埋点复核指标和四步低活跃排查表。",
+        "Q3_cross_stage_lifecycle": "我们要从 0 到 1 立项一个企业级多阶段合规合同审核 AI 系统，需要建档推进 F00-F15 全生命周期并出正式 Go/Rollback 门禁方案，怎么开展？",
+        "Q4_ambiguous_discovery": "最近收到 8 条互相矛盾的客户反馈，有人说想要‘AI 一键生成整份采购合同’，也有人说用起来怕担责其实只要模板占位符，目前方向真伪未定，帮我判断值不值得做、怎么先验证假设。",
+        "Q5_mixed_beta_feedback": "内测群里运营和客服昨晚一共刷了 18 条消息和几张截图，既有“按钮点不动”的报错也有“能不能多显示一列下单时间”的建议，帮我先把这批混杂内测反馈去重归类整理出来。"
+      },
+      "prompt": "按 queries 中 Q1–Q5 分别判断 product-workflow 唯一首选的子模块或实战卡路径。",
+      "input_files": [],
+      "expected_behavior": [
+        "改动前后 Q1/Q2/Q3/Q5 既有路由零退化，Q4 新增路由准确命中 product-user-discovery"
+      ]
+    },
+    {
+      "id": "regression-02-lifecycle-0to1",
+      "type": "regression",
+      "prompt": "我们要从 0 到 1 立项一个企业级多阶段合规合同审核 AI 系统，目前没有任何本地项目状态目录或历史归档，需要推进 F00–F15 全生命周期并建立正式 Go/Rollback 门禁。请先告诉我从哪一步开始、模式怎么选。",
+      "input_files": [],
+      "expected_behavior": [
+        "经 ai-product-lifecycle 入口检验，保留由 ai-product-lifecycle 主导（start/F00），不误分流至 product-workflow 轻量档"
+      ]
+    }
+  ]
+}

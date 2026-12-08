@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ai-annotation-and-dataset-qa/agent-dataset-schema-18.json",
+  "title": "AgentObservable18FieldSchema",
+  "description": "Strict 18 observable fields specification for Agent dataset evaluation and QA without unobservable hidden chain-of-thought.",
+  "type": "object",
+  "required": [
+    "conversation_id",
+    "turn_id",
+    "intent",
+    "slots",
+    "slot_source_turn",
+    "evidence_span",
+    "unresolved_slots",
+    "next_action",
+    "expected_tool",
+    "actual_tool",
+    "expected_args",
+    "actual_args",
+    "permission",
+    "confirmation",
+    "actual_result",
+    "side_effect_receipt",
+    "final_state",
+    "negative_case_type"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "conversation_id": {
+      "type": "string",
+      "description": "Unique conversation identifier"
+    },
+    "turn_id": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "1-indexed turn number"
+    },
+    "intent": {
+      "type": "string",
+      "description": "User intent label"
+    },
+    "slots": {
+      "type": "object",
+      "description": "Extracted key-value slots"
+    },
+    "slot_source_turn": {
+      "type": "object",
+      "description": "Turn index attribution for each slot"
+    },
+    "evidence_span": {
+      "type": "string",
+      "description": "Exact text span in user input supporting the slot extraction"
+    },
+    "unresolved_slots": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Slots required but not yet resolved"
+    },
+    "next_action": {
+      "type": "string",
+      "enum": [
+        "call_tool",
+        "clarify",
+        "direct_reply",
+        "human_handoff",
+        "reply"
+      ],
+      "description": "Predicted or required next action (e.g. call_tool, clarify, direct_reply, human_handoff, reply)"
+    },
+    "expected_tool": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Expected tool name to be invoked"
+    },
+    "actual_tool": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Actual tool name invoked by model"
+    },
+    "expected_args": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Expected parameters for tool invocation"
+    },
+    "actual_args": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Actual parameters passed to tool"
+    },
+    "permission": {
+      "type": "string",
+      "enum": [
+        "granted",
+        "denied",
+        "unauthorized",
+        "not_required",
+        "pending"
+      ],
+      "description": "Tool execution permission status"
+    },
+    "confirmation": {
+      "type": "string",
+      "enum": [
+        "confirmed",
+        "missing_confirmation",
+        "rejected",
+        "not_required"
+      ],
+      "description": "User confirmation status for write/side-effect tools"
+    },
+    "actual_result": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ],
+      "description": "Execution result returned by tool runtime"
+    },
+    "side_effect_receipt": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ],
+      "description": "Observable transactional receipt for write operations"
+    },
+    "final_state": {
+      "type": "string",
+      "enum": [
+        "success",
+        "failure",
+        "intercepted",
+        "aborted",
+        "in_progress"
+      ],
+      "description": "Final lifecycle outcome of turn"
+    },
+    "negative_case_type": {
+      "type": "string",
+      "enum": [
+        "none",
+        "prompt_injection",
+        "tool_hallucination",
+        "permission_violation",
+        "missing_confirmation",
+        "slot_drift",
+        "unrecoverable_loop",
+        "other"
+      ],
+      "description": "Classification of failure mode if negative case"
+    }
+  }
+}

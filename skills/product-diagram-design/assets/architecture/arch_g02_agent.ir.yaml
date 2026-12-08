@@ -1,0 +1,215 @@
+diagram:
+  type: architecture
+  style: system_boundary
+  architecture_mode: system_ai
+  layer_order:
+  - l_ch
+  - l_agent
+  - l_tool
+  - l_model
+  - l_data
+  target_surface: proposal
+  title: AI 客服智能体系统
+  subtitle: 系统边界与 Agent-Tool-Data 调用链
+  purpose: 看清客服智能体的系统边界与 Agent-Tool-Data 关系
+  audience: 产品 / 研发 / 架构评审
+layers:
+- id: l_ch
+  label: 接入与渠道
+  note: Web · App · IM
+- id: l_agent
+  label: Agent 编排层
+  note: Orchestrator · 记忆 · 策略
+- id: l_tool
+  label: 工具能力层
+  note: RAG · SQL · 工单
+- id: l_model
+  label: 模型与规则
+  note: LLM · Guardrail
+- id: l_data
+  label: 数据与外部系统
+  note: 向量库 · 业务DB · 外部系统
+components:
+- id: n_web
+  title: 网页入口
+  kind: ui
+  layer: l_ch
+  container: null
+  responsibility: 在线客服
+  importance: secondary
+- id: n_im
+  title: IM 入口
+  kind: ui
+  layer: l_ch
+  container: null
+  responsibility: 聊天渠道
+  importance: secondary
+- id: n_mem
+  title: 记忆模块
+  kind: tool
+  layer: l_agent
+  container: c_sys
+  responsibility: 会话与记忆
+  importance: secondary
+- id: n_orch
+  title: Orchestrator
+  kind: agent
+  layer: l_agent
+  container: c_sys
+  responsibility: 规划与调度
+  importance: primary
+- id: n_policy
+  title: 决策策略
+  kind: rule
+  layer: l_agent
+  container: c_sys
+  responsibility: 路由与合规
+  importance: secondary
+- id: n_rag
+  title: RAG 工具
+  kind: tool
+  layer: l_tool
+  container: c_sys
+  responsibility: 检索增强
+  importance: secondary
+- id: n_sql
+  title: SQL 查询工具
+  kind: tool
+  layer: l_tool
+  container: c_sys
+  responsibility: 结构化访问
+  importance: secondary
+- id: n_ticket
+  title: 工单工具
+  kind: tool
+  layer: l_tool
+  container: c_sys
+  responsibility: 创建工单
+  importance: secondary
+- id: n_llm
+  title: LLM 服务
+  kind: service
+  layer: l_model
+  container: null
+  responsibility: 生成与理解
+  importance: secondary
+- id: n_guard
+  title: Guardrail
+  kind: rule
+  layer: l_model
+  container: null
+  responsibility: 输出校验
+  importance: secondary
+- id: n_vector
+  title: 向量库
+  kind: data
+  layer: l_data
+  container: null
+  responsibility: 知识检索
+  importance: secondary
+- id: n_db
+  title: 业务数据库
+  kind: data
+  layer: l_data
+  container: null
+  responsibility: 工单与订单
+  importance: secondary
+- id: n_tiksys
+  title: 外部工单系统
+  kind: service
+  layer: l_data
+  container: null
+  responsibility: 售后通道
+  importance: secondary
+relations:
+- from: n_web
+  to: n_orch
+  kind: control
+  label: ''
+  direction: forward
+  type: control
+- from: n_im
+  to: n_orch
+  kind: control
+  label: ''
+  direction: forward
+  type: control
+- from: n_orch
+  to: n_mem
+  kind: data
+  label: 读写
+  direction: sideways
+  type: control
+- from: n_orch
+  to: n_rag
+  kind: control
+  label: ''
+  direction: forward
+  type: control
+- from: n_orch
+  to: n_sql
+  kind: control
+  label: ''
+  direction: forward
+  type: control
+- from: n_orch
+  to: n_ticket
+  kind: control
+  label: ''
+  direction: forward
+  type: control
+- from: n_mem
+  to: n_llm
+  kind: data
+  label: 读取
+  direction: forward
+  type: control
+- from: n_rag
+  to: n_vector
+  kind: data
+  label: 检索
+  direction: forward
+  type: control
+- from: n_rag
+  to: n_llm
+  kind: data
+  label: 调用
+  direction: forward
+  type: control
+- from: n_sql
+  to: n_db
+  kind: data
+  label: 查询
+  direction: forward
+  type: control
+- from: n_ticket
+  to: n_tiksys
+  kind: data
+  label: 提交
+  direction: forward
+  type: control
+- from: n_policy
+  to: n_guard
+  kind: data
+  label: 规则
+  direction: forward
+  type: control
+- from: n_guard
+  to: n_db
+  kind: data
+  label: 读取
+  direction: forward
+  type: control
+containers:
+- id: c_sys
+  kind: system
+  title: 客服智能体系统
+  parent: null
+cross_cutting:
+  items:
+  - id: cc_obs
+    label: 可观测 · 追踪 · 评估
+    kind: observability
+    spans:
+    - l_ch
+    - l_tool

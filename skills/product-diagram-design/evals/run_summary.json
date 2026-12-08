@@ -1,0 +1,1183 @@
+{
+  "cases": [
+    {
+      "name": "golden01_swimlane",
+      "type": "swimlane",
+      "category": "golden",
+      "svg": "assets/golden/golden01_swimlane.svg",
+      "ir": "assets/golden/golden01_swimlane.ir.yaml",
+      "layers": {
+        "geometry": {
+          "pass": true
+        },
+        "semantic": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "visual_surface": {
+          "pass": true,
+          "target_surface": "proposal",
+          "target_w": 1200,
+          "target_h": null,
+          "target_height": null,
+          "scaled_h": 480.0,
+          "scaled_height": 480.0,
+          "fits_box": true,
+          "scale": 0.8571428571428571,
+          "design_w": 1400,
+          "design_h": 560,
+          "roles": {
+            "node_title": {
+              "min_rendered": 12.0,
+              "threshold": 11,
+              "ok": true
+            },
+            "edge_label": {
+              "min_rendered": 9.0,
+              "threshold": 9,
+              "ok": true
+            },
+            "lane_sub": {
+              "min_rendered": 9.0,
+              "threshold": 9,
+              "ok": true
+            }
+          }
+        },
+        "relations": {
+          "pass": true,
+          "required": true
+        },
+        "overall": true
+      },
+      "pass": true
+    },
+    {
+      "name": "golden02_duallink",
+      "type": "flowchart",
+      "category": "golden",
+      "svg": "assets/golden/golden02_duallink.svg",
+      "ir": "assets/golden/golden02_duallink.ir.yaml",
+      "layers": {
+        "geometry": {
+          "pass": true
+        },
+        "semantic": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "visual_surface": {
+          "pass": true,
+          "target_surface": "proposal",
+          "target_w": 1200,
+          "target_h": null,
+          "target_height": null,
+          "scaled_h": 600.0,
+          "scaled_height": 600.0,
+          "fits_box": true,
+          "scale": 0.8571428571428571,
+          "design_w": 1400,
+          "design_h": 700,
+          "roles": {
+            "node_title": {
+              "min_rendered": 12.0,
+              "threshold": 11,
+              "ok": true
+            },
+            "node_desc": {
+              "min_rendered": 9.86,
+              "threshold": 9.5,
+              "ok": true
+            },
+            "edge_label": {
+              "min_rendered": 9.0,
+              "threshold": 9,
+              "ok": true
+            }
+          }
+        },
+        "relations": {
+          "pass": true,
+          "required": false,
+          "skipped": true,
+          "note": "relation_traceability is optional"
+        },
+        "overall": true
+      },
+      "pass": true
+    },
+    {
+      "name": "neg01_flowchart",
+      "type": "flowchart",
+      "category": "negative",
+      "svg": "assets/negative/neg-01-stage4/after/after_neg01_flowchart.svg",
+      "ir": "assets/negative/neg-01-stage4/after/after_neg01.ir.yaml",
+      "layers": {
+        "geometry": {
+          "pass": true
+        },
+        "semantic": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "visual_surface": {
+          "pass": true,
+          "target_surface": "proposal",
+          "target_w": 1200,
+          "target_h": null,
+          "target_height": null,
+          "scaled_h": 754.2857142857142,
+          "scaled_height": 754.2857142857142,
+          "fits_box": true,
+          "scale": 0.8571428571428571,
+          "design_w": 1400,
+          "design_h": 880,
+          "roles": {
+            "node_title": {
+              "min_rendered": 12.0,
+              "threshold": 11,
+              "ok": true
+            },
+            "node_desc": {
+              "min_rendered": 9.86,
+              "threshold": 9.5,
+              "ok": true
+            },
+            "edge_label": {
+              "min_rendered": 9.0,
+              "threshold": 9,
+              "ok": true
+            }
+          }
+        },
+        "relations": {
+          "pass": true,
+          "required": false,
+          "skipped": true,
+          "note": "relation_traceability is optional"
+        },
+        "overall": true
+      },
+      "pass": true
+    },
+    {
+      "name": "neg02_swimlane",
+      "type": "swimlane",
+      "category": "negative",
+      "svg": "assets/negative/neg-02-stage6/after/after_neg02_swimlane.svg",
+      "ir": "assets/negative/neg-02-stage6/after/after_neg02.ir.yaml",
+      "layers": {
+        "geometry": {
+          "pass": true
+        },
+        "semantic": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "visual_surface": {
+          "pass": true,
+          "target_surface": "proposal",
+          "target_w": 1200,
+          "target_h": null,
+          "target_height": null,
+          "scaled_h": 685.7142857142857,
+          "scaled_height": 685.7142857142857,
+          "fits_box": true,
+          "scale": 0.8571428571428571,
+          "design_w": 1400,
+          "design_h": 800,
+          "roles": {
+            "node_title": {
+              "min_rendered": 12.0,
+              "threshold": 11,
+              "ok": true
+            },
+            "node_desc": {
+              "min_rendered": 9.86,
+              "threshold": 9.5,
+              "ok": true
+            },
+            "edge_label": {
+              "min_rendered": 9.0,
+              "threshold": 9,
+              "ok": true
+            },
+            "lane_sub": {
+              "min_rendered": 9.0,
+              "threshold": 9,
+              "ok": true
+            }
+          }
+        },
+        "relations": {
+          "pass": true,
+          "required": false,
+          "skipped": true,
+          "note": "relation_traceability is optional"
+        },
+        "overall": true
+      },
+      "pass": true
+    },
+    {
+      "name": "neg03_overview",
+      "type": "flowchart",
+      "category": "negative",
+      "svg": "assets/negative/neg-03-overview/after/after_neg03_overview.svg",
+      "ir": "assets/negative/neg-03-overview/after/after_neg03.ir.yaml",
+      "layers": {
+        "geometry": {
+          "pass": true
+        },
+        "semantic": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "visual_surface": {
+          "pass": true,
+          "target_surface": "proposal",
+          "target_w": 1200,
+          "target_h": null,
+          "target_height": null,
+          "scaled_h": 579.4285714285714,
+          "scaled_height": 579.4285714285714,
+          "fits_box": true,
+          "scale": 0.8571428571428571,
+          "design_w": 1400,
+          "design_h": 676,
+          "roles": {
+            "title": {
+              "min_rendered": 17.14,
+              "threshold": 16,
+              "ok": true
+            },
+            "node_title": {
+              "min_rendered": 12.0,
+              "threshold": 11,
+              "ok": true
+            },
+            "node_desc": {
+              "min_rendered": 9.86,
+              "threshold": 9.5,
+              "ok": true
+            },
+            "edge_label": {
+              "min_rendered": 9.0,
+              "threshold": 9,
+              "ok": true
+            },
+            "lane_sub": {
+              "min_rendered": 9.0,
+              "threshold": 9,
+              "ok": true
+            }
+          }
+        },
+        "relations": {
+          "pass": true,
+          "required": false,
+          "skipped": true,
+          "note": "relation_traceability is optional"
+        },
+        "overall": true
+      },
+      "pass": true
+    },
+    {
+      "name": "u01_moderation",
+      "type": "flowchart",
+      "category": "unseen",
+      "svg": "assets/unseen/u01_moderation/u01_moderation.svg",
+      "ir": "assets/unseen/u01_moderation/u01.ir.yaml",
+      "layers": {
+        "geometry": {
+          "pass": true
+        },
+        "semantic": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "visual_surface": {
+          "pass": true,
+          "target_surface": "proposal",
+          "target_w": 1200,
+          "target_h": null,
+          "target_height": null,
+          "scaled_h": 428.57142857142856,
+          "scaled_height": 428.57142857142856,
+          "fits_box": true,
+          "scale": 0.8571428571428571,
+          "design_w": 1400,
+          "design_h": 500,
+          "roles": {
+            "node_title": {
+              "min_rendered": 12.0,
+              "threshold": 11,
+              "ok": true
+            },
+            "node_desc": {
+              "min_rendered": 9.86,
+              "threshold": 9.5,
+              "ok": true
+            },
+            "edge_label": {
+              "min_rendered": 9.0,
+              "threshold": 9,
+              "ok": true
+            }
+          }
+        },
+        "relations": {
+          "pass": true,
+          "required": false,
+          "skipped": true,
+          "note": "relation_traceability is optional"
+        },
+        "overall": true
+      },
+      "pass": true
+    },
+    {
+      "name": "u02_ingest",
+      "type": "flowchart",
+      "category": "unseen",
+      "svg": "assets/unseen/u02_ingest/u02_ingest.svg",
+      "ir": "assets/unseen/u02_ingest/u02.ir.yaml",
+      "layers": {
+        "geometry": {
+          "pass": true
+        },
+        "semantic": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "visual_surface": {
+          "pass": true,
+          "target_surface": "proposal",
+          "target_w": 1200,
+          "target_h": null,
+          "target_height": null,
+          "scaled_h": 702.8571428571428,
+          "scaled_height": 702.8571428571428,
+          "fits_box": true,
+          "scale": 0.8571428571428571,
+          "design_w": 1400,
+          "design_h": 820,
+          "roles": {
+            "node_title": {
+              "min_rendered": 12.0,
+              "threshold": 11,
+              "ok": true
+            },
+            "node_desc": {
+              "min_rendered": 9.86,
+              "threshold": 9.5,
+              "ok": true
+            },
+            "edge_label": {
+              "min_rendered": 9.0,
+              "threshold": 9,
+              "ok": true
+            }
+          }
+        },
+        "relations": {
+          "pass": true,
+          "required": false,
+          "skipped": true,
+          "note": "relation_traceability is optional"
+        },
+        "overall": true
+      },
+      "pass": true
+    },
+    {
+      "name": "u03_refund",
+      "type": "flowchart",
+      "category": "unseen",
+      "svg": "assets/unseen/u03_refund/u03_refund.svg",
+      "ir": "assets/unseen/u03_refund/u03.ir.yaml",
+      "layers": {
+        "geometry": {
+          "pass": true
+        },
+        "semantic": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "visual_surface": {
+          "pass": true,
+          "target_surface": "proposal",
+          "target_w": 1200,
+          "target_h": null,
+          "target_height": null,
+          "scaled_h": 548.5714285714286,
+          "scaled_height": 548.5714285714286,
+          "fits_box": true,
+          "scale": 0.8571428571428571,
+          "design_w": 1400,
+          "design_h": 640,
+          "roles": {
+            "node_title": {
+              "min_rendered": 12.0,
+              "threshold": 11,
+              "ok": true
+            },
+            "edge_label": {
+              "min_rendered": 9.0,
+              "threshold": 9,
+              "ok": true
+            }
+          }
+        },
+        "relations": {
+          "pass": true,
+          "required": false,
+          "skipped": true,
+          "note": "relation_traceability is optional"
+        },
+        "overall": true
+      },
+      "pass": true
+    },
+    {
+      "name": "u04_tools",
+      "type": "swimlane",
+      "category": "unseen",
+      "svg": "assets/unseen/u04_tools/u04_tools.svg",
+      "ir": "assets/unseen/u04_tools/u04.ir.yaml",
+      "layers": {
+        "geometry": {
+          "pass": true
+        },
+        "semantic": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "visual_surface": {
+          "pass": true,
+          "target_surface": "proposal",
+          "target_w": 1200,
+          "target_h": null,
+          "target_height": null,
+          "scaled_h": 582.8571428571428,
+          "scaled_height": 582.8571428571428,
+          "fits_box": true,
+          "scale": 0.8571428571428571,
+          "design_w": 1400,
+          "design_h": 680,
+          "roles": {
+            "node_title": {
+              "min_rendered": 12.0,
+              "threshold": 11,
+              "ok": true
+            },
+            "node_desc": {
+              "min_rendered": 9.86,
+              "threshold": 9.5,
+              "ok": true
+            },
+            "edge_label": {
+              "min_rendered": 9.0,
+              "threshold": 9,
+              "ok": true
+            },
+            "lane_sub": {
+              "min_rendered": 9.0,
+              "threshold": 9,
+              "ok": true
+            }
+          }
+        },
+        "relations": {
+          "pass": true,
+          "required": true
+        },
+        "overall": true
+      },
+      "pass": true
+    },
+    {
+      "name": "u05_procure",
+      "type": "flowchart",
+      "category": "unseen",
+      "svg": "assets/unseen/u05_procure/u05_procure.svg",
+      "ir": "assets/unseen/u05_procure/u05.ir.yaml",
+      "layers": {
+        "geometry": {
+          "pass": true
+        },
+        "semantic": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "visual_surface": {
+          "pass": true,
+          "target_surface": "proposal",
+          "target_w": 1200,
+          "target_h": null,
+          "target_height": null,
+          "scaled_h": 737.1428571428571,
+          "scaled_height": 737.1428571428571,
+          "fits_box": true,
+          "scale": 0.8571428571428571,
+          "design_w": 1400,
+          "design_h": 860,
+          "roles": {
+            "node_title": {
+              "min_rendered": 12.0,
+              "threshold": 11,
+              "ok": true
+            },
+            "edge_label": {
+              "min_rendered": 9.0,
+              "threshold": 9,
+              "ok": true
+            }
+          }
+        },
+        "relations": {
+          "pass": true,
+          "required": false,
+          "skipped": true,
+          "note": "relation_traceability is optional"
+        },
+        "overall": true
+      },
+      "pass": true
+    },
+    {
+      "name": "u06_simple_approval",
+      "type": "swimlane",
+      "category": "unseen",
+      "svg": "assets/unseen/u06_simple_approval/u06_simple_approval.svg",
+      "ir": "assets/unseen/u06_simple_approval/u06_simple_approval.ir.yaml",
+      "layers": {
+        "geometry": {
+          "pass": true
+        },
+        "semantic": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "visual_surface": {
+          "pass": true,
+          "target_surface": "proposal",
+          "target_w": 1200,
+          "target_h": null,
+          "target_height": null,
+          "scaled_h": 582.8571428571428,
+          "scaled_height": 582.8571428571428,
+          "fits_box": true,
+          "scale": 0.8571428571428571,
+          "design_w": 1400,
+          "design_h": 680,
+          "roles": {
+            "node_title": {
+              "min_rendered": 12.0,
+              "threshold": 11,
+              "ok": true
+            },
+            "node_desc": {
+              "min_rendered": 9.86,
+              "threshold": 9.5,
+              "ok": true
+            },
+            "edge_label": {
+              "min_rendered": 9.0,
+              "threshold": 9,
+              "ok": true
+            },
+            "lane_sub": {
+              "min_rendered": 9.0,
+              "threshold": 9,
+              "ok": true
+            }
+          }
+        },
+        "relations": {
+          "pass": true,
+          "required": true
+        },
+        "overall": true
+      },
+      "pass": true
+    },
+    {
+      "name": "u07_fanout_feedback",
+      "type": "swimlane",
+      "category": "unseen",
+      "svg": "assets/unseen/u07_fanout_feedback/u07_fanout_feedback.svg",
+      "ir": "assets/unseen/u07_fanout_feedback/u07_fanout_feedback.ir.yaml",
+      "layers": {
+        "geometry": {
+          "pass": true
+        },
+        "semantic": {
+          "pass": true
+        },
+        "layout": {
+          "pass": true
+        },
+        "visual_surface": {
+          "pass": true,
+          "target_surface": "proposal",
+          "target_w": 1200,
+          "target_h": null,
+          "target_height": null,
+          "scaled_h": 960.0,
+          "scaled_height": 960.0,
+          "fits_box": true,
+          "scale": 0.8571428571428571,
+          "design_w": 1400,
+          "design_h": 1120,
+          "roles": {
+            "node_title": {
+              "min_rendered": 12.0,
+              "threshold": 11,
+              "ok": true
+            },
+            "node_desc": {
+              "min_rendered": 9.86,
+              "threshold": 9.5,
+              "ok": true
+            },
+            "lane_sub": {
+              "min_rendered": 9.0,
+              "threshold": 9,
+              "ok": true
+            }
+          }
+        },
+        "relations": {
+          "pass": true,
+          "required": true
+        },
+        "overall": true
+      },
+      "pass": true
+    },
+    {
+      "name": "arch_g01_product",
+      "type": "architecture",
+      "category": "golden",
+      "svg": "assets/architecture/arch_g01_product.svg",
+      "ir": "assets/architecture/arch_g01_product.ir.yaml",
+      "layers": {
+        "geometry": {
+          "pass": true
+        },
+        "architectural": {
+          "pass": true
+        },
+        "semantic": {
+          "pass": null,
+          "note": "n/a (architecture)"
+        },
+        "layout": {
+          "pass": null,
+          "note": "n/a (architecture)"
+        },
+        "visual_surface": {
+          "pass": true,
+          "target_surface": "proposal",
+          "target_w": 1200,
+          "target_h": null,
+          "target_height": null,
+          "scaled_h": 1510.0,
+          "scaled_height": 1510.0,
+          "fits_box": true,
+          "scale": 1.0,
+          "design_w": 1200,
+          "design_h": 1510,
+          "roles": {
+            "title": {
+              "min_rendered": 20.0,
+              "threshold": 16,
+              "ok": true
+            },
+            "node_title": {
+              "min_rendered": 14.0,
+              "threshold": 11,
+              "ok": true
+            },
+            "node_desc": {
+              "min_rendered": 11.5,
+              "threshold": 9.5,
+              "ok": true
+            },
+            "edge_label": {
+              "min_rendered": 11.5,
+              "threshold": 9,
+              "ok": true
+            },
+            "lane_sub": {
+              "min_rendered": 10.5,
+              "threshold": 9,
+              "ok": true
+            }
+          }
+        },
+        "relations": {
+          "pass": true,
+          "required": false,
+          "skipped": true,
+          "note": "relation_traceability is optional"
+        },
+        "overall": true
+      },
+      "pass": true
+    },
+    {
+      "name": "arch_g02_agent",
+      "type": "architecture",
+      "category": "golden",
+      "svg": "assets/architecture/arch_g02_agent.svg",
+      "ir": "assets/architecture/arch_g02_agent.ir.yaml",
+      "layers": {
+        "geometry": {
+          "pass": true
+        },
+        "architectural": {
+          "pass": true
+        },
+        "semantic": {
+          "pass": null,
+          "note": "n/a (architecture)"
+        },
+        "layout": {
+          "pass": null,
+          "note": "n/a (architecture)"
+        },
+        "visual_surface": {
+          "pass": true,
+          "target_surface": "proposal",
+          "target_w": 1200,
+          "target_h": null,
+          "target_height": null,
+          "scaled_h": 1438.0,
+          "scaled_height": 1438.0,
+          "fits_box": true,
+          "scale": 1.0,
+          "design_w": 1200,
+          "design_h": 1438,
+          "roles": {
+            "title": {
+              "min_rendered": 20.0,
+              "threshold": 16,
+              "ok": true
+            },
+            "node_title": {
+              "min_rendered": 14.0,
+              "threshold": 11,
+              "ok": true
+            },
+            "node_desc": {
+              "min_rendered": 11.5,
+              "threshold": 9.5,
+              "ok": true
+            },
+            "edge_label": {
+              "min_rendered": 11.5,
+              "threshold": 9,
+              "ok": true
+            },
+            "lane_sub": {
+              "min_rendered": 10.5,
+              "threshold": 9,
+              "ok": true
+            }
+          }
+        },
+        "relations": {
+          "pass": true,
+          "required": false,
+          "skipped": true,
+          "note": "relation_traceability is optional"
+        },
+        "overall": true
+      },
+      "pass": true
+    },
+    {
+      "name": "arch_neg_a_after",
+      "type": "architecture",
+      "category": "negative",
+      "svg": "assets/architecture/arch_neg_a/after_nohierarchy.svg",
+      "ir": "assets/architecture/arch_neg_a/after_nohierarchy.ir.yaml",
+      "layers": {
+        "geometry": {
+          "pass": true
+        },
+        "architectural": {
+          "pass": true
+        },
+        "semantic": {
+          "pass": null,
+          "note": "n/a (architecture)"
+        },
+        "layout": {
+          "pass": null,
+          "note": "n/a (architecture)"
+        },
+        "visual_surface": {
+          "pass": true,
+          "target_surface": "prd",
+          "target_w": 1100,
+          "target_h": null,
+          "target_height": null,
+          "scaled_h": 742.5,
+          "scaled_height": 742.5,
+          "fits_box": true,
+          "scale": 0.9166666666666666,
+          "design_w": 1200,
+          "design_h": 810,
+          "roles": {
+            "title": {
+              "min_rendered": 18.33,
+              "threshold": 16,
+              "ok": true
+            },
+            "node_title": {
+              "min_rendered": 12.83,
+              "threshold": 11,
+              "ok": true
+            },
+            "node_desc": {
+              "min_rendered": 10.54,
+              "threshold": 9.5,
+              "ok": true
+            },
+            "edge_label": {
+              "min_rendered": 10.54,
+              "threshold": 9,
+              "ok": true
+            },
+            "lane_sub": {
+              "min_rendered": 9.62,
+              "threshold": 9,
+              "ok": true
+            }
+          }
+        },
+        "relations": {
+          "pass": true,
+          "required": false,
+          "skipped": true,
+          "note": "relation_traceability is optional"
+        },
+        "overall": true
+      },
+      "pass": true
+    },
+    {
+      "name": "arch_neg_b_after",
+      "type": "architecture",
+      "category": "negative",
+      "svg": "assets/architecture/arch_neg_b/after_saturated.svg",
+      "ir": "assets/architecture/arch_neg_b/after_saturated.ir.yaml",
+      "layers": {
+        "geometry": {
+          "pass": true
+        },
+        "architectural": {
+          "pass": true
+        },
+        "semantic": {
+          "pass": null,
+          "note": "n/a (architecture)"
+        },
+        "layout": {
+          "pass": null,
+          "note": "n/a (architecture)"
+        },
+        "visual_surface": {
+          "pass": true,
+          "target_surface": "proposal",
+          "target_w": 1200,
+          "target_h": null,
+          "target_height": null,
+          "scaled_h": 810.0,
+          "scaled_height": 810.0,
+          "fits_box": true,
+          "scale": 1.0,
+          "design_w": 1200,
+          "design_h": 810,
+          "roles": {
+            "title": {
+              "min_rendered": 20.0,
+              "threshold": 16,
+              "ok": true
+            },
+            "node_title": {
+              "min_rendered": 14.0,
+              "threshold": 11,
+              "ok": true
+            },
+            "node_desc": {
+              "min_rendered": 11.5,
+              "threshold": 9.5,
+              "ok": true
+            },
+            "edge_label": {
+              "min_rendered": 11.5,
+              "threshold": 9,
+              "ok": true
+            },
+            "lane_sub": {
+              "min_rendered": 10.5,
+              "threshold": 9,
+              "ok": true
+            }
+          }
+        },
+        "relations": {
+          "pass": true,
+          "required": false,
+          "skipped": true,
+          "note": "relation_traceability is optional"
+        },
+        "overall": true
+      },
+      "pass": true
+    },
+    {
+      "name": "arch_u1_cs",
+      "type": "architecture",
+      "category": "unseen",
+      "svg": "assets/architecture/arch_u1_cs.svg",
+      "ir": "assets/architecture/arch_u1_cs.ir.yaml",
+      "layers": {
+        "geometry": {
+          "pass": true
+        },
+        "architectural": {
+          "pass": true
+        },
+        "semantic": {
+          "pass": null,
+          "note": "n/a (architecture)"
+        },
+        "layout": {
+          "pass": null,
+          "note": "n/a (architecture)"
+        },
+        "visual_surface": {
+          "pass": true,
+          "target_surface": "prd",
+          "target_w": 1100,
+          "target_h": null,
+          "target_height": null,
+          "scaled_h": 990.0,
+          "scaled_height": 990.0,
+          "fits_box": true,
+          "scale": 0.9166666666666666,
+          "design_w": 1200,
+          "design_h": 1080,
+          "roles": {
+            "title": {
+              "min_rendered": 18.33,
+              "threshold": 16,
+              "ok": true
+            },
+            "node_title": {
+              "min_rendered": 12.83,
+              "threshold": 11,
+              "ok": true
+            },
+            "node_desc": {
+              "min_rendered": 10.54,
+              "threshold": 9.5,
+              "ok": true
+            },
+            "edge_label": {
+              "min_rendered": 10.54,
+              "threshold": 9,
+              "ok": true
+            },
+            "lane_sub": {
+              "min_rendered": 9.62,
+              "threshold": 9,
+              "ok": true
+            }
+          }
+        },
+        "relations": {
+          "pass": true,
+          "required": false,
+          "skipped": true,
+          "note": "relation_traceability is optional"
+        },
+        "overall": true
+      },
+      "pass": true
+    },
+    {
+      "name": "arch_u2_research",
+      "type": "architecture",
+      "category": "unseen",
+      "svg": "assets/architecture/arch_u2_research.svg",
+      "ir": "assets/architecture/arch_u2_research.ir.yaml",
+      "layers": {
+        "geometry": {
+          "pass": true
+        },
+        "architectural": {
+          "pass": true
+        },
+        "semantic": {
+          "pass": null,
+          "note": "n/a (architecture)"
+        },
+        "layout": {
+          "pass": null,
+          "note": "n/a (architecture)"
+        },
+        "visual_surface": {
+          "pass": true,
+          "target_surface": "proposal",
+          "target_w": 1200,
+          "target_h": null,
+          "target_height": null,
+          "scaled_h": 1080.0,
+          "scaled_height": 1080.0,
+          "fits_box": true,
+          "scale": 1.0,
+          "design_w": 1200,
+          "design_h": 1080,
+          "roles": {
+            "title": {
+              "min_rendered": 20.0,
+              "threshold": 16,
+              "ok": true
+            },
+            "node_title": {
+              "min_rendered": 14.0,
+              "threshold": 11,
+              "ok": true
+            },
+            "node_desc": {
+              "min_rendered": 11.5,
+              "threshold": 9.5,
+              "ok": true
+            },
+            "edge_label": {
+              "min_rendered": 11.5,
+              "threshold": 9,
+              "ok": true
+            },
+            "lane_sub": {
+              "min_rendered": 10.5,
+              "threshold": 9,
+              "ok": true
+            }
+          }
+        },
+        "relations": {
+          "pass": true,
+          "required": false,
+          "skipped": true,
+          "note": "relation_traceability is optional"
+        },
+        "overall": true
+      },
+      "pass": true
+    },
+    {
+      "name": "arch_u3_qc",
+      "type": "architecture",
+      "category": "unseen",
+      "svg": "assets/architecture/arch_u3_qc.svg",
+      "ir": "assets/architecture/arch_u3_qc.ir.yaml",
+      "layers": {
+        "geometry": {
+          "pass": true
+        },
+        "architectural": {
+          "pass": true
+        },
+        "semantic": {
+          "pass": null,
+          "note": "n/a (architecture)"
+        },
+        "layout": {
+          "pass": null,
+          "note": "n/a (architecture)"
+        },
+        "visual_surface": {
+          "pass": true,
+          "target_surface": "prd",
+          "target_w": 1100,
+          "target_h": null,
+          "target_height": null,
+          "scaled_h": 990.0,
+          "scaled_height": 990.0,
+          "fits_box": true,
+          "scale": 0.9166666666666666,
+          "design_w": 1200,
+          "design_h": 1080,
+          "roles": {
+            "title": {
+              "min_rendered": 18.33,
+              "threshold": 16,
+              "ok": true
+            },
+            "node_title": {
+              "min_rendered": 12.83,
+              "threshold": 11,
+              "ok": true
+            },
+            "node_desc": {
+              "min_rendered": 10.54,
+              "threshold": 9.5,
+              "ok": true
+            },
+            "edge_label": {
+              "min_rendered": 10.54,
+              "threshold": 9,
+              "ok": true
+            },
+            "lane_sub": {
+              "min_rendered": 9.62,
+              "threshold": 9,
+              "ok": true
+            }
+          }
+        },
+        "relations": {
+          "pass": true,
+          "required": false,
+          "skipped": true,
+          "note": "relation_traceability is optional"
+        },
+        "overall": true
+      },
+      "pass": true
+    }
+  ],
+  "total": 19,
+  "passed": 19,
+  "failed": 0
+}

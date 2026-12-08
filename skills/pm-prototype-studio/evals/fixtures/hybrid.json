@@ -1,0 +1,29 @@
+{
+  "id": "hybrid",
+  "input_mode": "hybrid_reference_requirement",
+  "prompt": "结合参考 A 的页面骨架、参考 B 的卡片样式和下面的 PRD，生成一个可点击的团队知识审批原型；遇到冲突要记录取舍。",
+  "references": [
+    {
+      "source": "user_attached:reference-a-layout.png",
+      "inherit": ["sidebar_width", "header_alignment", "content_region_order"],
+      "exclude": ["reference_a_copy", "unverified_interaction"],
+      "observations": [{"property": "layout", "value": "persistent navigation and wide detail region", "confidence": "observed"}]
+    },
+    {
+      "source": "user_attached:reference-b-cards.png",
+      "inherit": ["card_padding", "badge_treatment", "summary_density"],
+      "exclude": ["reference_b_brand_color", "decorative_illustration"],
+      "observations": [{"property": "card_density", "value": "three summary cards above a table", "confidence": "observed"}]
+    }
+  ],
+  "requirements": {
+    "platform": "web",
+    "primary_user": "知识库管理员",
+    "primary_task": "审核一篇知识文档并发布到团队空间",
+    "required_states": ["default", "detail_drawer", "confirming", "published", "rejected"],
+    "human_confirmations": ["发布文档"],
+    "conflict_policy": "PRD 的任务与权限优先；参考图只继承明确观察到的布局和视觉属性"
+  },
+  "expected_focus": ["reference-map", "conflict-log", "visual-regression", "figma-modao-handoff"],
+  "fixture_status": "test_input_only"
+}

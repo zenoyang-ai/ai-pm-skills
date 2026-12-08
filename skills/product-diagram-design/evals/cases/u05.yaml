@@ -1,0 +1,18 @@
+id: u05
+title: 采购申请与比价
+diagram_type: flowchart
+surface: 采购 / 财务
+scenario: 提交采购申请，预算与需求校验，超预算走豁免；供应商比价按规则集裁决，满足则下单，不满足则关闭。
+happy_path: 提交采购申请 → 预算与需求校验 → 超预算?(否) → 供应商比价 → 比价规则集 → 满足比价规则?(是) → 生成采购单并下单 → 下单完成
+branches:
+  - {trigger: 超预算?(是), path: 提交豁免审批 → 豁免通过·继续, type: exception}
+  - {trigger: 满足比价规则?(否), path: 关闭采购单并通知 → 采购终止, type: exception}
+key_disciplines:
+  - 多条并列规则收敛为 rule_group（不逐条罗列 R1..R5）
+  - 主脊柱单列竖直，异常/关闭走右走廊
+  - 决策出边闭合，全部可达终态
+expect: 自动 QA（几何 / 语义 / 布局 / 目标尺寸可读性）全 PASS，无 Hard Fail，总分 ≥88
+artifacts:
+  svg: assets/unseen/u05_procure/u05_procure.svg
+  png: assets/unseen/u05_procure/u05_procure.png
+  ir:  assets/unseen/u05_procure/u05.ir.yaml

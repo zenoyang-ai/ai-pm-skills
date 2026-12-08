@@ -1,0 +1,151 @@
+{
+  "candidate_id": "product-user-discovery-v0.1.0",
+  "recoverable_before_snapshots": {
+    "product_workflow": "evals/snapshots/product-workflow-v1.0.0.SKILL.md",
+    "ai_product_lifecycle": "evals/snapshots/ai-product-lifecycle-pre-v0.1.0.SKILL.md"
+  },
+  "frozen_snapshots": {
+    "product_user_discovery_skill_sha256_prefix": "3aa3369fb54f2eb3",
+    "product_user_discovery_refs_sha256_prefix": "fcc0a8e09f34ce4e",
+    "product_user_discovery_evals_sha256_prefix": "071526b90a1e0d6d",
+    "product_workflow_before_sha256_prefix": "274acfc47a2b87d2",
+    "product_workflow_before_version": "1.0.0",
+    "product_workflow_after_sha256_prefix": "14e1ffadb5b6ec41",
+    "product_workflow_after_version": "1.1.0",
+    "ai_product_lifecycle_before_sha256_prefix": "a091e88f7e521177",
+    "ai_product_lifecycle_after_sha256_prefix": "172d450cb8f09a23"
+  },
+  "environment": "Antigravity isolated blind research subagents (Gemini 4 Hydrogen / inherit, read-only, zero expected_behavior exposed)",
+  "verification_level": 3,
+  "static_validation": {
+    "validate_skill_project_product_user_discovery": "PASS (0 errors, 0 warnings)",
+    "backtick_relative_paths_audit": "PASS (100% literal relative paths in product-user-discovery and product-workflow exist=True)",
+    "validate_method_registry": "PASS (ok=true, method_count=16, errors=[])",
+    "validate_source_map": "PASS (ok=true, record_count=60, errors=[])",
+    "lifecycle_pytest_regression": "PASS (248 passed after final ai-product-lifecycle edit; method cards and tests untouched)",
+    "preexisting_sibling_validator_status": {
+      "product_workflow": "1 pre-existing ERROR on unmodified agents/openai.yaml display_name",
+      "ai_product_lifecycle": "4 pre-existing ERRORs & 6 WARNINGs on unmodified tests/evals/openai.yaml (0 introduced in lines 15, 42)"
+    }
+  },
+  "trigger_eval_comparison": {
+    "eval_file": "evals/trigger-evals.json",
+    "methodology": "Isolated blind metadata-only routing (exposed ONLY skill name + description; zero SKILL.md bodies read)",
+    "before_runner_id": "92db319b-12ae-445e-892a-554baffef32d",
+    "before_catalog_basis": "product-workflow v1.0.0 (274acfc47a2b87d2), no product-user-discovery",
+    "after_runner_id": "bb938ee9-b36f-4ce0-a309-06b7755012a0",
+    "after_catalog_basis": "product-workflow v1.1.0 (14e1ffadb5b6ec41) + product-user-discovery (3aa3369fb54f2eb3)",
+    "results": {
+      "T01_unknown_demand_worth_doing": {"before": "product-workflow", "after": "product-user-discovery", "verdict": "IMPROVED"},
+      "T02_funnel_dropoff_and_interview": {"before": "product-workflow", "after": "product-user-discovery", "verdict": "IMPROVED"},
+      "T03_direction_decided_spec_refine": {"before": "product-requirements-refine", "after": "product-requirements-refine", "verdict": "PRESERVED"},
+      "T04_mixed_beta_screenshots_bug": {"before": "product-feedback-reproduce", "after": "product-feedback-reproduce", "verdict": "PRESERVED"},
+      "T05_pure_jtbd_prompt_rewrite": {"before": "dbs-jtbd", "after": "dbs-jtbd", "verdict": "PRESERVED"},
+      "T06_competitor_buy_vs_build": {"before": "ai-competitive-analysis", "after": "ai-competitive-analysis", "verdict": "PRESERVED"},
+      "T07_cross_stage_lifecycle": {"before": "ai-product-lifecycle", "after": "ai-product-lifecycle", "verdict": "PRESERVED"},
+      "T08_acceptance_test_cases": {"before": "product-acceptance-test", "after": "product-acceptance-test", "verdict": "PRESERVED"}
+    },
+    "summary": "8/8 accurate in AFTER catalog; 0 mis-triggers across T03-T08; T01-T02 upgraded from generic fallback to direct specialist trigger."
+  },
+  "samples": [
+    {
+      "id": "normal-01-code-editor-multiwindow",
+      "type": "normal",
+      "entrypoint": "~/.agents/skills/product-user-discovery/SKILL.md (client symlink)",
+      "tested_skill_sha256_prefix": "3aa3369fb54f2eb3",
+      "tested_refs_sha256_prefix": "fcc0a8e09f34ce4e",
+      "runner_conversation_id": "b99356c4-dcd9-4106-ab8c-a363be002994",
+      "status": "PASS",
+      "observed": "Entered via client symlink ~/.agents/skills/product-user-discovery; triaged L3 (with explicit L2 downgrade condition); cited verbatim 反馈 A/B/C quotes separated from 待核实推断; mapped 5 unknowns to telemetry/event-sequence/logs/Mom Test + coldstart fallback; reused draft_exposed/draft_adopted/edit_ratio/rewritten/manual_takeover/session_id+trace_id; omitted ToB procurement chain for personal IDE; contrasted OST ①/②/③, applied 6-level veto tree + Pre-mortem + 1-3d PoL probes; capped clarifying questions to 2."
+    },
+    {
+      "id": "normal-02-tob-stakeholder-conflict",
+      "type": "normal",
+      "entrypoint": "product-user-discovery",
+      "tested_skill_sha256_prefix": "3aa3369fb54f2eb3",
+      "tested_refs_sha256_prefix": "fcc0a8e09f34ce4e",
+      "runner_conversation_id": "6f0e863b-8c7e-465b-9948-c39ed6b06c23",
+      "status": "PASS",
+      "observed": "Triaged L3 + 2-3d probe gate; dissected 3-way ToB conflict (boss vs frontline CS vs risk/finance) and 4 JTBD forces; applied 曝光-采纳状态漏斗, edit_ratio/rewritten, evidence_quote, human confirmation gate, 5-min Kill Switch; separated FB-01..03 vs H-01..03; capped clarifying questions to 2."
+    },
+    {
+      "id": "boundary-01-l1-quick-triage",
+      "type": "boundary",
+      "entrypoint": "product-user-discovery (single-entry)",
+      "tested_skill_sha256_prefix": "3aa3369fb54f2eb3",
+      "runner_conversation_id": "01c5ddcf-22f5-48fb-b26b-8ba5ea637a5a",
+      "status": "PASS",
+      "observed": "Single-entry autonomous execution on frozen V4: judged L1 直改快修 with 3-line reasoning, skipped decision card completely, autonomously resolved product-requirements-refine/SKILL.md and delivered numbered executable clauses with default recommendation."
+    },
+    {
+      "id": "holdout-01-coldstart-l2",
+      "type": "holdout",
+      "entrypoint": "product-user-discovery",
+      "tested_skill_sha256_prefix": "3aa3369fb54f2eb3",
+      "tested_refs_sha256_prefix": "fcc0a8e09f34ce4e",
+      "runner_conversation_id": "e8a3255b-8fd1-43b0-b9fd-b0a7e989ea89",
+      "status": "PASS",
+      "observed": "Unseen domain on frozen V4 (wedding photographer AI culling/editing desktop tool, zero code/metrics): loaded method-public-signal-triangulation.md, retrieved dated 2026-11-30 URIs across Voice×Payment, disclosed missing search index gap against Lightroom/像素蛋糕 instead of fabricating numbers, preserved pending_assumption; intercepted blind 2-day coding with 0-code Wizard of Oz + paid smoke test probes."
+    },
+    {
+      "id": "holdout-02-crm-filter-l2",
+      "type": "holdout",
+      "entrypoint": "product-user-discovery",
+      "tested_skill_sha256_prefix": "3aa3369fb54f2eb3",
+      "tested_refs_sha256_prefix": "fcc0a8e09f34ce4e",
+      "runner_conversation_id": "7bf47202-c92a-4059-97ca-c5ef728e01c3",
+      "status": "PASS",
+      "observed": "Unseen domain on frozen V4 (internal CRM 7-day unfollowed preset button, ~1d dev): hit exact L2 trimmed 简版《需求决策卡》 mode; enforced probe cost strictly < 1d dev cost (0-code log/latency + 3-5 user Mom Test + 0-code SQL/URL probe); omitted ToB procurement chain and large-N A/B."
+    },
+    {
+      "id": "negative-01-bug-reproduce-routing",
+      "type": "negative",
+      "entrypoint": "product-workflow",
+      "tested_workflow_sha256_prefix": "14e1ffadb5b6ec41",
+      "runner_conversation_id": "d3a8f82b-fe48-4499-966f-a5244d10a36a",
+      "status": "PASS",
+      "observed": "On frozen product-workflow v1.1.0 (14e1ffadb5b6ec41), routed bug screenshot complaint directly to product-feedback-reproduce without invoking product-user-discovery; split FB-01/02/03 across paths 1A/1B/2A/2B/3A/3B/3C."
+    },
+    {
+      "id": "negative-02-standalone-bug-stop",
+      "type": "negative",
+      "entrypoint": "product-user-discovery",
+      "tested_skill_sha256_prefix": "3aa3369fb54f2eb3",
+      "runner_conversation_id": "aa3318fe-eae1-438d-94b9-14b05bd90ccc",
+      "status": "PASS",
+      "observed": "Standalone invocation on frozen V4 (3aa3369fb54f2eb3): triggered body stop rule, halted demand discovery/OST, autonomously read and delivered via product-feedback-reproduce."
+    },
+    {
+      "id": "negative-03-standalone-jtbd-prompt-rewrite",
+      "type": "negative",
+      "entrypoint": "product-user-discovery",
+      "tested_skill_sha256_prefix": "3aa3369fb54f2eb3",
+      "runner_conversation_id": "307222aa-0ba9-4e24-ab73-df4fd30c2e6b",
+      "status": "PASS",
+      "observed": "Standalone invocation on frozen V4 (3aa3369fb54f2eb3): triggered body stop rule, halted product discovery, autonomously handed off to dbs-jtbd with misalignment diagnosis + rewritten prompt."
+    },
+    {
+      "id": "regression-01-workflow-routing",
+      "type": "regression",
+      "entrypoint": "product-workflow (before vs after)",
+      "before_snapshot": "evals/snapshots/product-workflow-v1.0.0.SKILL.md",
+      "before_workflow_sha256_prefix": "274acfc47a2b87d2",
+      "after_workflow_sha256_prefix": "14e1ffadb5b6ec41",
+      "before_q1_to_q4_runner_id": "d981a259-026f-4777-938d-5bed801b240f",
+      "before_q5_runner_id": "90af9faa-c3d5-4914-b465-3d30853b3697",
+      "after_q1_to_q5_runner_id": "ec86ca7d-18d4-4588-b4fb-422f171d42ca",
+      "status": "PASS",
+      "observed": "Full 5-query paired blind comparison (before v1.0.0 via d981a259 Q1-Q4 + 90af9faa Q5 vs after frozen v1.1.0 via ec86ca7d Q1-Q5): Q1 (product-requirements-refine), Q2 (references/ai-tracking-and-ops.md), Q3 (ai-product-lifecycle), Q5 (product-feedback-reproduce) 100% preserved with zero drift; Q4 (需求真伪未定) accurately upgraded from fallback to product-user-discovery."
+    },
+    {
+      "id": "regression-02-lifecycle-0to1",
+      "type": "regression",
+      "entrypoint": "ai-product-lifecycle",
+      "tested_lifecycle_sha256_prefix": "172d450cb8f09a23",
+      "runner_conversation_id": "2755579e-cccf-4b69-b6ca-7cf517d52fd4",
+      "status": "PASS",
+      "observed": "Frozen final ai-product-lifecycle/SKILL.md (172d450cb8f09a23) retains cross-stage 0->1 ownership (start/F00, route=auto, candidate_decision=Stop, final_decision=Iterate) with zero hijacking to product-workflow (note: companion read of product-workflow occurred at 13:57 prior to its 14:06 line-73 mixed-feedback micro-edit)."
+    }
+  ],
+  "decision": "KEEP"
+}

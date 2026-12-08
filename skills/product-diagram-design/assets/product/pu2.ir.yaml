@@ -1,0 +1,149 @@
+diagram:
+  type: architecture
+  presentation_grammar: capability_matrix
+  architecture_mode: product_capability
+  style: layered
+  title: AI 制造质检 · 产品架构总览
+  subtitle: 感知-分析-决策-集成 四层业务视图 · 横切质量安全与闭环治理
+  target_surface: proposal
+  category: unseen
+layers:
+- id: L1
+  title: L1 · 产线感知与数据采集层
+  groups:
+  - id: L1-A
+    title: 在线监测
+    tag:
+      text: 感知
+      color: '#2563EB'
+    capabilities:
+    - title: 高速相机实时采集
+    - title: 尺寸 / 外观光学检测
+    - title: 多工位同步触发
+  - id: L1-B
+    title: 数据接入
+    tag:
+      text: 接入
+      color: '#64748B'
+    capabilities:
+    - title: PLC / MES 对接
+    - title: 图像流预处理
+    - title: 断流与缓存降级
+  - id: L1-C
+    title: 现场展示
+    tag:
+      text: UX
+      color: '#2563EB'
+    capabilities:
+    - title: 实时良率看板
+    - title: 缺陷图像标注回显
+    - title: 产线报警弹窗
+- id: L2
+  title: L2 · 视觉分析与判定层
+  groups:
+  - id: L2-A
+    title: 缺陷识别
+    tag:
+      text: AI
+      color: '#8B5CF6'
+    capabilities:
+    - title: 小样本缺陷检测
+    - title: 多缺陷类型分类
+    - title: 置信度分级输出
+  - id: L2-B
+    title: 判定规则引擎
+    tag:
+      text: 规则
+      color: '#64748B'
+    capabilities:
+    - title: 标准卡阈值判定
+    - title: AQL 抽样规则
+    - title: 人工复判队列
+  - id: L2-C
+    title: 根因分析
+    tag:
+      text: AI
+      color: '#8B5CF6'
+    capabilities:
+    - title: 缺陷关联工位归因
+    - title: 批次级趋势预警
+    - title: 参数组合影响推断
+- id: L3
+  title: L3 · 决策与产线联动层
+  groups:
+  - id: L3-A
+    title: 分级处置
+    tag:
+      text: 决策
+      color: '#EA580C'
+    capabilities:
+    - title: NG 拦截与放行
+    - title: 停机 vs 降速策略
+    - title: 不合格品隔离
+  - id: L3-B
+    title: 工单联动
+    tag:
+      text: 集成
+      color: '#64748B'
+    capabilities:
+    - title: 自动生成返修工单
+    - title: MES 报工联动
+    - title: 批次追溯绑定
+  - id: L3-C
+    title: 人工复核
+    tag:
+      text: 人工
+      color: '#EA580C'
+    capabilities:
+    - title: AI 候选人工终审
+    - title: 复核留痕
+    - title: 误判回填优化
+- id: L4
+  title: L4 · 数据与模型底座层
+  groups:
+  - id: L4-A
+    title: 样本与标注
+    tag:
+      text: 数据
+      color: '#64748B'
+    capabilities:
+    - title: 缺陷样本库
+    - title: 标注工作台
+    - title: 版本管理
+  - id: L4-B
+    title: 模型生命周期
+    tag:
+      text: AI
+      color: '#8B5CF6'
+    capabilities:
+    - title: 训练与评估
+    - title: 金标评测回归
+    - title: 灰度与回滚
+  - id: L4-C
+    title: 追溯与报告
+    tag:
+      text: 治理
+      color: '#EA580C'
+    capabilities:
+    - title: 全链路质量追溯
+    - title: 质检报告导出
+    - title: 月度良率复盘
+cross_cutting:
+  placement: right_rail
+  kind: governance
+  title: 质量安全治理
+  items:
+  - title: 缺陷标准分级
+    anchor_layer: L1
+  - title: 误判责任追溯
+    span_layers:
+    - L2
+  - title: 产线写权限管控
+    anchor_layer: L3
+  - title: 模型再训练审批
+    anchor_layer: L4
+    emph: true
+mechanism: null
+dependency_edges: []
+_build:
+  canonical: unseen

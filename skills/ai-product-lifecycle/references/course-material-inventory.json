@@ -1,0 +1,859 @@
+{
+  "schema_version": "ai-product-lifecycle-course-material-inventory.v1",
+  "catalog": {
+    "source_locator": "https://my.feishu.cn/drive/folder/VDbYfkIOZloYnodRIV5cCRYnnod",
+    "retrieved_at": "2026-08-15",
+    "read_only": true,
+    "total_materials": 36,
+    "complete_topic_notes": 14,
+    "pdfs": 21,
+    "catalog_entries": 1,
+    "evidence_boundary": "目录元数据来自飞书资料库只读清单；材料中的客户、金额、模型、价格、效果和职业经历不自动成为当前项目事实。"
+  },
+  "materials": [
+    {
+      "material_id": "01",
+      "title": "01｜AI产品经理岗位及就业规划｜完整主题笔记",
+      "format": "docx",
+      "source_locator": "https://my.feishu.cn/docx/AZZEdze3moAFhaxFEn4cAcJ8nUf",
+      "relationship": "primary",
+      "content_class": "career",
+      "review_status": "reviewed",
+      "review_scope": "local_transcript_full_read",
+      "disposition": "exclude",
+      "mapped_source_ids": [],
+      "method_ids": [],
+      "target_stages": [],
+      "evidence_boundary": "仅登记材料元数据；岗位和就业内容交给职业专项 Skill，不写入生命周期方法。",
+      "reason": "职业规划不属于生命周期主干，避免把求职建议当作产品方法。"
+    },
+    {
+      "material_id": "02",
+      "title": "02、-AI产品及AI产品经理岗位、就业规划补充知识.pdf",
+      "format": "pdf",
+      "source_locator": "https://my.feishu.cn/file/KGVRb8AL4oGKrdxPeHKcn9y8npT",
+      "relationship": "companion",
+      "content_class": "career",
+      "review_status": "reviewed",
+      "review_scope": "local_pdf_extract_full_read",
+      "disposition": "exclude",
+      "mapped_source_ids": [],
+      "method_ids": [],
+      "target_stages": [],
+      "evidence_boundary": "不把岗位画像、薪资或案例经历当作生命周期事实。",
+      "reason": "职业补充材料由职业专项处理，本轮只保留排除记录。"
+    },
+    {
+      "material_id": "03",
+      "title": "03｜大模型技术原理与训练过程｜完整主题笔记",
+      "format": "docx",
+      "source_locator": "https://my.feishu.cn/docx/H9bodJXfvooO0Oxkpd8c3fAvn8e",
+      "relationship": "primary",
+      "content_class": "technical_reference",
+      "review_status": "reviewed",
+      "review_scope": "local_transcript_full_read",
+      "disposition": "reference",
+      "mapped_source_ids": [],
+      "method_ids": [],
+      "target_stages": [
+        "F06",
+        "F10",
+        "F13"
+      ],
+      "evidence_boundary": "技术概念只作为检索入口；模型、训练方法、能力和版本需在当前项目重新核验。",
+      "reason": "可作为技术背景参考，但不把课程技术结论固化成选型事实。"
+    },
+    {
+      "material_id": "04",
+      "title": "04、-大模型关键技术知识补充知识.pdf",
+      "format": "pdf",
+      "source_locator": "https://my.feishu.cn/file/Zk9BbJ9Ozo93i3xep0xce4M1nUh",
+      "relationship": "companion",
+      "content_class": "technical_reference",
+      "review_status": "reviewed",
+      "review_scope": "local_pdf_extract_full_read",
+      "disposition": "reference",
+      "mapped_source_ids": [],
+      "method_ids": [],
+      "target_stages": [
+        "F06",
+        "F10",
+        "F13"
+      ],
+      "evidence_boundary": "不迁移具体模型、参数、榜单或价格；仅保留待核验问题。",
+      "reason": "时效技术资料适合作为问题清单，不适合成为永久规则。"
+    },
+    {
+      "material_id": "05",
+      "title": "05｜RAG全流程详细拆解与问题优化｜完整主题笔记",
+      "format": "docx",
+      "source_locator": "https://my.feishu.cn/docx/ZCxcdsioxogcjmxwyPcc4sh3nYc",
+      "relationship": "primary",
+      "content_class": "method",
+      "review_status": "reviewed",
+      "review_scope": "local_transcript_full_read",
+      "disposition": "adapt",
+      "mapped_source_ids": [
+        "S16"
+      ],
+      "method_ids": [
+        "M06",
+        "M13"
+      ],
+      "target_stages": [
+        "F09",
+        "F10",
+        "F13",
+        "F14"
+      ],
+      "evidence_boundary": "只适配 RAG 的链路、失败诊断和评测问题；不固化平台、算法或质量比例。",
+      "reason": "RAG 主干可进入 retrieval_spec 和专项评测，但节点是否适用要由项目决定。"
+    },
+    {
+      "material_id": "06",
+      "title": "06、-RAG第一部分知识库构建补充知识.pdf",
+      "format": "pdf",
+      "source_locator": "https://my.feishu.cn/file/CTb9bJSCyoR4ALxDDh8cMp7UnJf",
+      "relationship": "companion",
+      "content_class": "technical_reference",
+      "review_status": "reviewed",
+      "review_scope": "local_pdf_extract_full_read",
+      "disposition": "adapt",
+      "mapped_source_ids": [
+        "S17"
+      ],
+      "method_ids": [
+        "M06"
+      ],
+      "target_stages": [
+        "F06",
+        "F09",
+        "F10",
+        "F14"
+      ],
+      "evidence_boundary": "知识接入、解析、版本、权限和删除只作为契约候选，不能替代当前数据权利核验。",
+      "reason": "补充知识库构建链路，适配为来源、版本和权限字段。"
+    },
+    {
+      "material_id": "07",
+      "title": "07｜RAG第二部分检索增强生成适用场景｜完整主题笔记",
+      "format": "docx",
+      "source_locator": "https://my.feishu.cn/docx/EV7TdhRX7oHgs5x1mpycgbbJn9d",
+      "relationship": "primary",
+      "content_class": "method",
+      "review_status": "reviewed",
+      "review_scope": "local_transcript_full_read",
+      "disposition": "adapt",
+      "mapped_source_ids": [
+        "S18"
+      ],
+      "method_ids": [
+        "M06",
+        "M13"
+      ],
+      "target_stages": [
+        "F04",
+        "F06",
+        "F10",
+        "F13"
+      ],
+      "evidence_boundary": "适用场景判断必须回到用户任务、知识时效、权限和失败代价；不因出现 RAG 关键词自动选型。",
+      "reason": "补充 RAG 适用性和不适用性判断，纳入 AI/非 AI 替代比较。"
+    },
+    {
+      "material_id": "08",
+      "title": "08、-RAG第二部分检索增强生成补充知识.pdf",
+      "format": "pdf",
+      "source_locator": "https://my.feishu.cn/file/LDlGbcGDgoc0f1x6HOrcVo5vn5k",
+      "relationship": "companion",
+      "content_class": "technical_reference",
+      "review_status": "reviewed",
+      "review_scope": "local_pdf_extract_full_read",
+      "disposition": "adapt",
+      "mapped_source_ids": [
+        "S19"
+      ],
+      "method_ids": [
+        "M06",
+        "M13"
+      ],
+      "target_stages": [
+        "F10",
+        "F13"
+      ],
+      "evidence_boundary": "检索策略、引用和拒答需要当前任务评测，不把补充材料的技术观点当作生产事实。",
+      "reason": "作为检索契约和评测切片的参考，不固化单一技术实现。"
+    },
+    {
+      "material_id": "09",
+      "title": "09｜Agent的原理介绍与应用举例｜完整主题笔记",
+      "format": "docx",
+      "source_locator": "https://my.feishu.cn/docx/HRHvdg6OOoDqIVx1DmkcZ4x8nJy",
+      "relationship": "primary",
+      "content_class": "method",
+      "review_status": "reviewed",
+      "review_scope": "local_transcript_full_read",
+      "disposition": "adapt",
+      "mapped_source_ids": [
+        "S20"
+      ],
+      "method_ids": [
+        "M05",
+        "M08"
+      ],
+      "target_stages": [
+        "F04",
+        "F06",
+        "F09",
+        "F10",
+        "F13"
+      ],
+      "evidence_boundary": "Agent 只作为待比较的自动化形态；工具权限、确认、回执、状态和失败必须重新定义。",
+      "reason": "吸收 Agent 任务拆解和工具治理思路，不把案例应用写成已上线系统。"
+    },
+    {
+      "material_id": "10",
+      "title": "10、-Agent补充知识.pdf",
+      "format": "pdf",
+      "source_locator": "https://my.feishu.cn/file/NxMVbCqdAo2mAZxQ4FQcU3JLn4c",
+      "relationship": "companion",
+      "content_class": "technical_reference",
+      "review_status": "reviewed",
+      "review_scope": "local_pdf_extract_full_read",
+      "disposition": "reference",
+      "mapped_source_ids": [],
+      "method_ids": [],
+      "target_stages": [
+        "F06",
+        "F09",
+        "F10"
+      ],
+      "evidence_boundary": "平台、协议、模型和 Agent 能力只作为当前核查线索。",
+      "reason": "时效性 Agent 技术资料不进入固定生命周期规则。"
+    },
+    {
+      "material_id": "11",
+      "title": "11｜笔记点评-答疑-6-1｜完整主题笔记",
+      "format": "docx",
+      "source_locator": "https://my.feishu.cn/docx/N3XQdnlx6oZNyVxl3SocHlfNn2c",
+      "relationship": "primary",
+      "content_class": "method",
+      "review_status": "reviewed",
+      "review_scope": "local_transcript_full_read",
+      "disposition": "reference",
+      "mapped_source_ids": [],
+      "method_ids": [],
+      "target_stages": [],
+      "evidence_boundary": "答疑内容只作为问题发现和反例线索，不转成未经项目验证的通用规则。",
+      "reason": "答疑材料主题混合，当前只登记边界，避免选择性摘取造成过度泛化。"
+    },
+    {
+      "material_id": "12",
+      "title": "12｜AI能落地的行业与案例｜完整主题笔记",
+      "format": "docx",
+      "source_locator": "https://my.feishu.cn/docx/QiwzdOWbPoWJwHxP68ic0dY6nWc",
+      "relationship": "primary",
+      "content_class": "case",
+      "review_status": "reviewed",
+      "review_scope": "local_transcript_full_read",
+      "disposition": "reference",
+      "mapped_source_ids": [],
+      "method_ids": [],
+      "target_stages": [
+        "F01",
+        "F04",
+        "F05"
+      ],
+      "evidence_boundary": "行业案例只用于发散候选场景；客户、收益、部署状态和可复制性必须独立核验。",
+      "reason": "案例材料可以启发问题，不足以证明当前市场、需求或商业价值。"
+    },
+    {
+      "material_id": "13",
+      "title": "13、-AI行业落地案例补充知识.pdf",
+      "format": "pdf",
+      "source_locator": "https://my.feishu.cn/file/SzRDbe7TpolpeMxgQBacmhkSncg",
+      "relationship": "companion",
+      "content_class": "case",
+      "review_status": "reviewed",
+      "review_scope": "local_pdf_extract_full_read",
+      "disposition": "reference",
+      "mapped_source_ids": [],
+      "method_ids": [],
+      "target_stages": [
+        "F01",
+        "F04",
+        "F05"
+      ],
+      "evidence_boundary": "不迁移案例中的客户、金额、效果、模型和上线结论。",
+      "reason": "保留为场景发现参考，不直接进入生命周期产物。"
+    },
+    {
+      "material_id": "14",
+      "title": "14｜AI测肤图像判断与报告生成｜完整主题笔记",
+      "format": "docx",
+      "source_locator": "https://my.feishu.cn/docx/ZmUTdvWJso3hWyxH1rpco8ETn8c",
+      "relationship": "primary",
+      "content_class": "case",
+      "review_status": "reviewed",
+      "review_scope": "local_transcript_full_read",
+      "disposition": "adapt",
+      "mapped_source_ids": [
+        "S21"
+      ],
+      "method_ids": [
+        "M03",
+        "M06",
+        "M13"
+      ],
+      "target_stages": [
+        "F06",
+        "F09",
+        "F10",
+        "F13",
+        "F14"
+      ],
+      "evidence_boundary": "只提取图像输入质量、隐私、置信度、人工复核和分模态评测问题；不迁移诊断或效果结论。",
+      "reason": "为多模态 Overlay 提供场景入口，保留医疗/皮肤判断的高风险人工边界。"
+    },
+    {
+      "material_id": "15",
+      "title": "15、-AI测肤coze落地文档知识.pdf",
+      "format": "pdf",
+      "source_locator": "https://my.feishu.cn/file/CHqWbyJuLod1KsxdfcrcqrZhnef",
+      "relationship": "companion",
+      "content_class": "technical_reference",
+      "review_status": "reviewed",
+      "review_scope": "local_pdf_extract_full_read",
+      "disposition": "reference",
+      "mapped_source_ids": [],
+      "method_ids": [],
+      "target_stages": [
+        "F09",
+        "F10"
+      ],
+      "evidence_boundary": "Coze、节点和接口能力必须运行时复核；不把平台示例当作默认架构。",
+      "reason": "平台落地资料时效性强，只保留接口/流程核查线索。"
+    },
+    {
+      "material_id": "16",
+      "title": "16｜智能客服机器人项目背景｜完整主题笔记",
+      "format": "docx",
+      "source_locator": "https://my.feishu.cn/docx/SY03dccYaoZVHoxRXDAcHz0Hn8f",
+      "relationship": "primary",
+      "content_class": "case",
+      "review_status": "reviewed",
+      "review_scope": "local_transcript_full_read",
+      "disposition": "adapt",
+      "mapped_source_ids": [
+        "S22"
+      ],
+      "method_ids": [
+        "M05",
+        "M06",
+        "M13"
+      ],
+      "target_stages": [
+        "F04",
+        "F10",
+        "F13",
+        "F14"
+      ],
+      "evidence_boundary": "客服案例只迁移回答/匹配/解决/转人工的指标定义和接管问题，不迁移效果数字。",
+      "reason": "为客服解决方案模式提供场景约束和人工接管边界。"
+    },
+    {
+      "material_id": "17",
+      "title": "17｜AI产品经理工作方法论｜完整主题笔记",
+      "format": "docx",
+      "source_locator": "https://my.feishu.cn/docx/OUUmdXd1soD0ihxFReLcfqkxnGh",
+      "relationship": "primary",
+      "content_class": "method",
+      "review_status": "reviewed",
+      "review_scope": "local_transcript_full_read",
+      "disposition": "adopt",
+      "mapped_source_ids": [
+        "S01"
+      ],
+      "method_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M11",
+        "M12"
+      ],
+      "target_stages": [
+        "F01",
+        "F03",
+        "F06",
+        "F08",
+        "F13",
+        "F15"
+      ],
+      "evidence_boundary": "只采用方法结构和判断顺序；课程案例、客户、数字、模型、榜单和结果不迁移。",
+      "reason": "核心主题笔记是现有 S01 方法来源，已拆入方法注册表并保留时效性边界。"
+    },
+    {
+      "material_id": "18",
+      "title": "18、-产品经理核心工作方法.pdf",
+      "format": "pdf",
+      "source_locator": "https://my.feishu.cn/file/D3r0bpsW8ozmnMxijZZclH7Pnie",
+      "relationship": "companion",
+      "content_class": "method",
+      "review_status": "reviewed",
+      "review_scope": "local_pdf_extract_full_read",
+      "disposition": "adapt",
+      "mapped_source_ids": [
+        "S01"
+      ],
+      "method_ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M11",
+        "M12"
+      ],
+      "target_stages": [
+        "F01",
+        "F03",
+        "F06",
+        "F08",
+        "F13",
+        "F15"
+      ],
+      "evidence_boundary": "仅作为 S01 的 companion 方法参考；当前项目事实仍需单独取证。",
+      "reason": "与完整主题笔记互为补充，采用同一方法边界，不新增生命周期阶段。"
+    },
+    {
+      "material_id": "19",
+      "title": "19、-【PRD】智能文档撰写平台基于大模型.pdf",
+      "format": "pdf",
+      "source_locator": "https://my.feishu.cn/file/RQ8zbVpGvoKar8xh0nYcPPvDniw",
+      "relationship": "primary",
+      "content_class": "case",
+      "review_status": "reviewed",
+      "review_scope": "local_pdf_extract_full_read",
+      "disposition": "adapt",
+      "mapped_source_ids": [
+        "S02"
+      ],
+      "method_ids": [
+        "M06",
+        "M09",
+        "M10"
+      ],
+      "target_stages": [
+        "F09",
+        "F11",
+        "F12"
+      ],
+      "evidence_boundary": "只提取 PRD、文档智能和架构表达结构；不复制客户、产品名、模型、数字和结果。",
+      "reason": "已脱敏为 Few-shot 和文档智能模式，作为结构参考而非历史项目证据。"
+    },
+    {
+      "material_id": "20",
+      "title": "20、【亚慧线下课】金融智能文档写作平台补充知识.pdf",
+      "format": "pdf",
+      "source_locator": "https://my.feishu.cn/file/QSumbHCjGovO44x3rkOcrK5Un3g",
+      "relationship": "primary",
+      "content_class": "case",
+      "review_status": "reviewed",
+      "review_scope": "local_pdf_extract_full_read",
+      "disposition": "adapt",
+      "mapped_source_ids": [
+        "S03"
+      ],
+      "method_ids": [
+        "M06",
+        "M07",
+        "M10"
+      ],
+      "target_stages": [
+        "F06S",
+        "F09",
+        "F10",
+        "F11",
+        "F13",
+        "F14"
+      ],
+      "evidence_boundary": "金融案例只迁移来源、引用、拒答、规则和人工审核结构；法律/金融结论必须专家复核。",
+      "reason": "提供文档智能、RAG 和合规人机协同的结构参考。"
+    },
+    {
+      "material_id": "21",
+      "title": "21、-案例问询数据评测集_Sheet1.pdf",
+      "format": "pdf",
+      "source_locator": "https://my.feishu.cn/file/HnxGbW1ygotdqwxoOq8cey1pn0b",
+      "relationship": "asset",
+      "content_class": "evaluation_asset",
+      "review_status": "reviewed",
+      "review_scope": "local_pdf_visual_table_read",
+      "disposition": "adapt",
+      "mapped_source_ids": [
+        "S04"
+      ],
+      "method_ids": [
+        "M04",
+        "M13"
+      ],
+      "target_stages": [
+        "F08",
+        "F13"
+      ],
+      "evidence_boundary": "只采用评测字段、评分结构和反例意识；样例问题、输出和分数不代表当前质量。",
+      "reason": "评测资产可以适配为当前任务的字段模板，但必须重采样、重标注和重算分母。"
+    },
+    {
+      "material_id": "22",
+      "title": "22、-法律法规数据评测集.pdf",
+      "format": "pdf",
+      "source_locator": "https://my.feishu.cn/file/PnY1bQIUTon3NoxtNKWckVnynVh",
+      "relationship": "asset",
+      "content_class": "evaluation_asset",
+      "review_status": "reviewed",
+      "review_scope": "local_pdf_visual_table_read",
+      "disposition": "adapt",
+      "mapped_source_ids": [
+        "S15"
+      ],
+      "method_ids": [
+        "M07",
+        "M13"
+      ],
+      "target_stages": [
+        "F06S",
+        "F08",
+        "F13"
+      ],
+      "evidence_boundary": "法律法规材料只用于评测切片、规则版本和人工审阅契约；不形成法律结论或当前合规判断。",
+      "reason": "必须登记到来源映射，适配为高风险评测资产，并要求法律/行业专家复核。"
+    },
+    {
+      "material_id": "23",
+      "title": "23、-主题生成数据评测集.pdf",
+      "format": "pdf",
+      "source_locator": "https://my.feishu.cn/file/Zxf4bXsQmoAcrbxJ7tqcve33n4e",
+      "relationship": "asset",
+      "content_class": "evaluation_asset",
+      "review_status": "reviewed",
+      "review_scope": "local_pdf_visual_table_read",
+      "disposition": "adapt",
+      "mapped_source_ids": [
+        "S05"
+      ],
+      "method_ids": [
+        "M04",
+        "M13"
+      ],
+      "target_stages": [
+        "F08",
+        "F13"
+      ],
+      "evidence_boundary": "只迁移主题匹配、准确、相关、完整、语言、合规、引用等评测维度，不迁移样例结果。",
+      "reason": "适配为生成任务的分维度评测模板。"
+    },
+    {
+      "material_id": "24",
+      "title": "24、-对外核查检查5个场景需求.pdf",
+      "format": "pdf",
+      "source_locator": "https://my.feishu.cn/file/CpSvb2QfAofQ8Bxzi2IcgoiNnmd",
+      "relationship": "primary",
+      "content_class": "method",
+      "review_status": "reviewed",
+      "review_scope": "local_pdf_extract_full_read",
+      "disposition": "adapt",
+      "mapped_source_ids": [
+        "S06"
+      ],
+      "method_ids": [
+        "M02"
+      ],
+      "target_stages": [
+        "F03",
+        "F04"
+      ],
+      "evidence_boundary": "只迁移场景—材料—字段—动作—人工责任的拆解方式，不迁移审计结论、客户流程或监管事实。",
+      "reason": "直接支持 ToB 复杂流程调研底稿的字段级设计。"
+    },
+    {
+      "material_id": "25",
+      "title": "25、-对外投行核查审查穿行测试需求调研报告.pdf",
+      "format": "pdf",
+      "source_locator": "https://my.feishu.cn/file/WgDcbzV0moW1CyxCTMfcmFj1nXe",
+      "relationship": "primary",
+      "content_class": "method",
+      "review_status": "reviewed",
+      "review_scope": "local_pdf_extract_full_read",
+      "disposition": "adapt",
+      "mapped_source_ids": [
+        "S07"
+      ],
+      "method_ids": [
+        "M02",
+        "M08"
+      ],
+      "target_stages": [
+        "F03",
+        "F04",
+        "F09",
+        "F10",
+        "F14"
+      ],
+      "evidence_boundary": "只采用流程、资料、字段、规则、异常、人工交接和归档结构；不把案例监管判断当作通用规则。",
+      "reason": "是 structured_research_dossier 和规则协同的主要案例来源。"
+    },
+    {
+      "material_id": "26",
+      "title": "26｜AI营销内容素材审核-第一天｜完整主题笔记",
+      "format": "docx",
+      "source_locator": "https://my.feishu.cn/docx/K6VAd1eUuoyJUkx7xrAcDgeEngf",
+      "relationship": "primary",
+      "content_class": "method",
+      "review_status": "reviewed",
+      "review_scope": "local_transcript_full_read",
+      "disposition": "adapt",
+      "mapped_source_ids": [
+        "S08"
+      ],
+      "method_ids": [
+        "M07",
+        "M08"
+      ],
+      "target_stages": [
+        "F03",
+        "F06S",
+        "F09",
+        "F10",
+        "F13",
+        "F14"
+      ],
+      "evidence_boundary": "只迁移审核生命周期、规则/模型/人工分工和风险分层；不迁移团队规模、处理量和效果数字。",
+      "reason": "适配为合规审核和规则—模型—数据源协同模式。"
+    },
+    {
+      "material_id": "27",
+      "title": "27｜AI营销内容素材审核-第二天｜完整主题笔记",
+      "format": "docx",
+      "source_locator": "https://my.feishu.cn/docx/NU8pdFa3hoEaRwxE1xEcuz5FnEc",
+      "relationship": "primary",
+      "content_class": "method",
+      "review_status": "reviewed",
+      "review_scope": "local_transcript_full_read",
+      "disposition": "adapt",
+      "mapped_source_ids": [
+        "S09"
+      ],
+      "method_ids": [
+        "M08",
+        "M10"
+      ],
+      "target_stages": [
+        "F07",
+        "F09",
+        "F10",
+        "F11",
+        "F12",
+        "F14"
+      ],
+      "evidence_boundary": "架构、规则、权限、NFR 和路线图只是表达参考；当前系统边界和优先级需重新确认。",
+      "reason": "适配为规则治理、架构和版本化需求参考。"
+    },
+    {
+      "material_id": "28",
+      "title": "28、-智能审核第一课.pdf",
+      "format": "pdf",
+      "source_locator": "https://my.feishu.cn/file/QKolbdC8AoaETMxSUOccwkTCnmg",
+      "relationship": "primary",
+      "content_class": "method",
+      "review_status": "reviewed",
+      "review_scope": "local_pdf_extract_full_read",
+      "disposition": "adapt",
+      "mapped_source_ids": [
+        "S10"
+      ],
+      "method_ids": [
+        "M07"
+      ],
+      "target_stages": [
+        "F03",
+        "F06S",
+        "F10",
+        "F13"
+      ],
+      "evidence_boundary": "审核框架和风险分层可参考；法律判断、客户事实和效果必须专家/项目复核。",
+      "reason": "作为 M07 的补充方法材料。"
+    },
+    {
+      "material_id": "29",
+      "title": "29、-智能审核第二课.pdf",
+      "format": "pdf",
+      "source_locator": "https://my.feishu.cn/file/UGHZbN03mojRkTxskcnc69UOnGc",
+      "relationship": "primary",
+      "content_class": "method",
+      "review_status": "reviewed",
+      "review_scope": "local_pdf_extract_full_read",
+      "disposition": "adapt",
+      "mapped_source_ids": [
+        "S11"
+      ],
+      "method_ids": [
+        "M08"
+      ],
+      "target_stages": [
+        "F09",
+        "F10",
+        "F13",
+        "F14"
+      ],
+      "evidence_boundary": "只迁移规则生命周期、权限、接口和人审入口；不迁移模型效果或上线结果。",
+      "reason": "作为 M08 的补充产品化治理材料。"
+    },
+    {
+      "material_id": "30",
+      "title": "30｜MCP-Manus在客服机器人中的运用｜完整主题笔记",
+      "format": "docx",
+      "source_locator": "https://my.feishu.cn/docx/BZmkdqpRoo5yp6xbrVbcETaLnqf",
+      "relationship": "primary",
+      "content_class": "method",
+      "review_status": "reviewed",
+      "review_scope": "local_transcript_full_read",
+      "disposition": "adapt",
+      "mapped_source_ids": [
+        "S12"
+      ],
+      "method_ids": [
+        "M05",
+        "M08"
+      ],
+      "target_stages": [
+        "F04",
+        "F05",
+        "F06",
+        "F09",
+        "F10",
+        "F14"
+      ],
+      "evidence_boundary": "MCP 只表示工具接入，不表示 Agent、外部动作或生产效果；客服指标必须按分母定义。",
+      "reason": "适配为自动化选型、工具契约和客服接管模式的来源。"
+    },
+    {
+      "material_id": "31",
+      "title": "31｜AI产品经理高阶能力产品架构与商业化评估｜完整主题笔记",
+      "format": "docx",
+      "source_locator": "https://my.feishu.cn/docx/AIrKdr2YAoVH8lxoudzcRIVGnzh",
+      "relationship": "primary",
+      "content_class": "method",
+      "review_status": "reviewed",
+      "review_scope": "local_transcript_full_read",
+      "disposition": "adapt",
+      "mapped_source_ids": [
+        "S13"
+      ],
+      "method_ids": [
+        "M09",
+        "M11"
+      ],
+      "target_stages": [
+        "F01",
+        "F05",
+        "F06",
+        "F09",
+        "F11",
+        "F15"
+      ],
+      "evidence_boundary": "只采用架构视图、商业模式、成本和单位经济公式；价格、收入、利润和客户结果必须当前验证。",
+      "reason": "补强商业评估和架构表达，但不把课程案例金额固化。"
+    },
+    {
+      "material_id": "32",
+      "title": "32、-AI产品经理简历内容框架社招.pdf",
+      "format": "pdf",
+      "source_locator": "https://my.feishu.cn/file/MZVkbtuqMoCYlGx4n2YcP0bxnHd",
+      "relationship": "primary",
+      "content_class": "career",
+      "review_status": "reviewed",
+      "review_scope": "local_pdf_extract_full_read",
+      "disposition": "reference",
+      "mapped_source_ids": [],
+      "method_ids": [],
+      "target_stages": [
+        "F15"
+      ],
+      "evidence_boundary": "简历结构只通过 F15 交接，不直接生成简历，也不吸收模板中的个人事实。",
+      "reason": "由职业专项 Skill 处理；生命周期只保留证据安全交接。"
+    },
+    {
+      "material_id": "33",
+      "title": "33、-AI产品经理面试.pdf",
+      "format": "pdf",
+      "source_locator": "https://my.feishu.cn/file/ZWzZbIAn4oi9MRxODA2cxmbcnzc",
+      "relationship": "primary",
+      "content_class": "career",
+      "review_status": "reviewed",
+      "review_scope": "local_pdf_extract_full_read",
+      "disposition": "reference",
+      "mapped_source_ids": [],
+      "method_ids": [],
+      "target_stages": [
+        "F15"
+      ],
+      "evidence_boundary": "面试问题可作为追问线索，不把答案模板或案例数据写成个人经历。",
+      "reason": "职业表达不进入生命周期方法注册表。"
+    },
+    {
+      "material_id": "34",
+      "title": "34、-线下课-AI产品经理简历面试.pdf",
+      "format": "pdf",
+      "source_locator": "https://my.feishu.cn/file/VyJDbIMgioZ8XIxzkIGcWETMnfg",
+      "auxiliary_parse": "html_auxiliary_parse_available_without_local_path",
+      "relationship": "primary",
+      "content_class": "career",
+      "review_status": "reviewed",
+      "review_scope": "local_pdf_extract_and_html_full_read",
+      "disposition": "reference",
+      "mapped_source_ids": [],
+      "method_ids": [],
+      "target_stages": [
+        "F15"
+      ],
+      "evidence_boundary": "HTML 仅作为辅助解析；只进入 F15 职业表达交接，不把模板、案例数字或参与经历升级为个人事实。",
+      "reason": "该材料属于简历/面试体系，不能污染生命周期主干。"
+    },
+    {
+      "material_id": "35",
+      "title": "35、-高薪简历模板-工作3年产品经理xx行业产品经理.pdf",
+      "format": "pdf",
+      "source_locator": "https://my.feishu.cn/file/FtPmbmDqRoDMsPxCtPjcr6XCn8d",
+      "auxiliary_parse": "html_auxiliary_parse_available_without_local_path",
+      "relationship": "primary",
+      "content_class": "career",
+      "review_status": "reviewed",
+      "review_scope": "local_pdf_extract_and_html_full_read",
+      "disposition": "reference",
+      "mapped_source_ids": [],
+      "method_ids": [],
+      "target_stages": [
+        "F15"
+      ],
+      "evidence_boundary": "HTML 仅作为辅助解析；模板中的经历、指标、公司、行业和结果都不是当前项目事实。",
+      "reason": "只支持 F15 的安全表达交接，正式简历由职业专项 Skill 另行处理。"
+    },
+    {
+      "material_id": "36",
+      "title": "亚慧AI产品经理｜飞书资料总目录",
+      "format": "catalog",
+      "source_locator": "https://my.feishu.cn/docx/JXEfd00DKo0zITxiqdEcxiBHnNf",
+      "relationship": "catalog",
+      "content_class": "catalog",
+      "review_status": "reviewed",
+      "review_scope": "catalog_only",
+      "disposition": "reference",
+      "mapped_source_ids": [],
+      "method_ids": [],
+      "target_stages": [],
+      "evidence_boundary": "目录只用于确认材料总数、编号和定位，不作为方法、案例或业务事实来源。",
+      "reason": "作为材料级审计的闭环索引，不能被当作课程正文。"
+    }
+  ]
+}
